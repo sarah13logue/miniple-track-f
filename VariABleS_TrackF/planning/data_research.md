@@ -67,6 +67,17 @@ Our need is ~1B tokens (largest run ~500M + pilots + headroom; dev and test ≥ 
   groups from a file without downloading all of it (row-group size not checked yet; needs `pyarrow`).
 - `datasets.load_dataset(..., streaming=True)` reads in file order, so its first N rows are biased (see above). Don't use "first N rows".
 
+## Slice vs split (documents always stay whole)
+
+- **Slice** = which documents we download. One parquet row is one whole document, so sampling row groups never cuts a document.
+- **Split** = assigning each whole document to train, dev or test, after deduplication and before tokenizing. A document is never in two splits.
+- The course did the same for English (`miniple-challenge_original/prepare_data.py`, `pack_stream_across_targets`): one seeded,
+  shuffled stream fills validation, then training files, and the tail of the document that fills a file is dropped rather than
+  carried into the next file, "so slices cannot contain different fragments of the same source document".
+- Cutting train into 2048-token windows during training splits documents, but every piece stays in train, so this is not leakage.
+- We don't copy the course's 20,000-document streaming shuffle: with FineWeb-2's blocks of rows from one crawl dump, such a buffer
+  would still be dominated by a few dumps.
+
 ## Recommendations for task 21 (to decide with the group)
 
 1. **Sample row groups at random (fixed seed) across all 85 train files**, not the start of one file, so the slice covers all years
