@@ -9,3 +9,4 @@ The course allows AI help provided it is acknowledged. This log records every se
 |---|---|---|---|---|
 | 2026-12-05 | (planning chat) | Explained concepts (tokens, cross-entropy, perplexity, forgetting, data splits); helped draft the Track F experiment design and analysis plan; wrote `TRACK_F_HANDOFF.md`. | `TRACK_F_HANDOFF.md` (kept outside the repo) | |
 | 2026-12-05 | Claude Code | Cloned the course repo at commit `99aa2da`; ran `check_starter.py` and `verify_artifacts.py --checkpoints none` (both passed); read and summarised the repo rules; created the tracking files. | `track_f/AI_USE_LOG.md`, `track_f/EXPERIMENT_LEDGER.md`, `track_f/PROPOSAL.md` (copy of the template) | |
+| 2026-12-05 | Claude Code | Set the git identity; created the private group repo `sarah13logue/miniple-track-f` with `gh`; course repo kept as `upstream` with pushing disabled; pushed the first commit. | git configuration only | |
