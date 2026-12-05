@@ -30,8 +30,8 @@ import time
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "scripts"))
+ROOT = Path(__file__).resolve().parents[1]  # course repo root; our code lives in track_f/
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
 from model import MiniPLE, MiniPLEConfig
 from train import (
