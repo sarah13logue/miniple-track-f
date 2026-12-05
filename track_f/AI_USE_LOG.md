@@ -1,0 +1,11 @@
+# AI use log
+
+The course allows AI help provided it is acknowledged. This log records every session in which AI (Claude) helped with the project: what it did, and which files it produced or changed. Group members check and take responsibility for all submitted work.
+
+- Tool: Claude (Anthropic): planning chat on claude.ai, then Claude Code (model Claude Opus 5.5) in VS Code.
+- Exact wording of the course's current AI guideline: _TODO: paste here when available._
+
+| Date | Who | What the AI did | Files produced or changed | Checked by a human? |
+|---|---|---|---|---|
+| 2026-12-05 | (planning chat) | Explained concepts (tokens, cross-entropy, perplexity, forgetting, data splits); helped draft the Track F experiment design and analysis plan; wrote `TRACK_F_HANDOFF.md`. | `TRACK_F_HANDOFF.md` (kept outside the repo) | |
+| 2026-12-05 | Claude Code | Cloned the course repo at commit `99aa2da`; ran `check_starter.py` and `verify_artifacts.py --checkpoints none` (both passed); read and summarised the repo rules; created the tracking files. | `track_f/AI_USE_LOG.md`, `track_f/EXPERIMENT_LEDGER.md`, `track_f/PROPOSAL.md` (copy of the template) | |
