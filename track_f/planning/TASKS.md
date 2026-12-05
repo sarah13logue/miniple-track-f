@@ -8,7 +8,7 @@ Everything needed to finish the project, in order. Rules and background are in `
 2. **When it is finished:** set **Status** to `done` and fill in **Done (who, date)**. In **Evidence**, write where the proof is: a commit hash, a ledger row (`L3`), or a file.
 3. **If you are stuck,** set `blocked` and write why in Evidence.
 4. Commit the task-list update together with the work itself, then update `dynamic_context.md` at the end of the session.
-5. **To see what is open:** `grep -E "\| (todo|doing|blocked) \|" planning/TASKS.md`.
+5. **To see what is open:** `grep -E "\| (todo|doing|blocked) \|" track_f/planning/TASKS.md`.
 
 Statuses: `todo`, `doing`, `blocked`, `done`.
 
@@ -30,7 +30,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | 6 | Find the presentation date; add it to `dynamic_context.md` | — | | todo | | |
 | 7 | Vast.ai account, credit, SSH key added | — | Sarah | done | Sarah, 5 Dec | |
 | 8 | Agree a group cost ceiling (e.g. $40) and how to split it; record it in `dynamic_context.md` | — | all | todo | | |
-| 9 | Each teammate: clone the repo with `--recurse-submodules` (see README), read `fixed_context.md` and `dynamic_context.md`, run `python -m unittest discover -s tests` | 3 | all | todo | | |
+| 9 | Each teammate: clone the repo with `--recurse-submodules` (see README), read `fixed_context.md` and `dynamic_context.md`, run `python -m unittest discover -s track_f/tests` | 3 | all | todo | | |
 | 10 | Decide who has GPU access (Vast account owner, shared SSH keys) and how results are backed up off the instance | 7 | all | todo | | |
 
 ## GPU setup and reproducing M0 (target: 8 Dec) (costs money: start the instance only for a work block)
@@ -53,7 +53,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 |---|---|---|---|---|---|---|
 | 20 | Research FineWeb-2 `ita_Latn`: size, licence (ODC-By 1.0), file layout, revision hash to pin, fields available (URL, language score) | — | | todo | | |
 | 21 | Decide the slice and filters: source files, document count, a token target with headroom (train ≥ largest budget + pilots; dev and test ≥ 262,145 tokens each, larger is better for test); any quality filter | 20 | | todo | | |
-| 22 | Download script in `src/` (pinned revision, bounded slice, provenance manifest with file names and hashes) | 21 | | todo | | |
+| 22 | Download script in `track_f/src/` (pinned revision, bounded slice, provenance manifest with file names and hashes) | 21 | | todo | | |
 | 23 | Exact deduplication (hash of normalised text) **before** splitting; record documents removed | 22 | | todo | | |
 | 24 | Split by whole document into train/dev/test with a fixed seed; shuffle train document order; record document and token counts | 23 | | todo | | |
 | 25 | Tokenize with the frozen tokenizer, `<\|bos\|>` before each document (as `prepare_data.py` does); pack as uint16 `train.bin`/`dev.bin`/`test.bin` in a new `data/` folder; write `metadata.json` (`track_f_italian_v1`) and SHA256s | 24 | | todo | | |
@@ -68,10 +68,10 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
 | 31 | Find Italian benchmarks that actually run with our model (ITA-Bench, Evalita-LLM tasks via lm-eval-harness); pick a fixed set; record task versions, prompts, metrics, n and chance level | 18 | | todo | | |
-| 32 | Italian benchmark evaluator in `src/` (separate from `scripts/evaluate.py`) saving **per-question** results | 31 | | todo | | |
-| 33 | Save per-question results for the English benchmarks too (`scripts/evaluate.py` stores only totals; wrap it from `src/` without changing the scoring) | 18 | | todo | | |
+| 32 | Italian benchmark evaluator in `track_f/src/` (separate from `scripts/evaluate.py`) saving **per-question** results | 31 | | todo | | |
+| 33 | Save per-question results for the English benchmarks too (`scripts/evaluate.py` stores only totals; wrap it from `track_f/src/` without changing the scoring) | 18 | | todo | | |
 | 34 | Per-sequence CE evaluator for the Italian test set and English validation (for error bars); must match `evaluate()`'s mean exactly | — | | todo | | |
-| 35 | `src/prompts.json`: ~5 Italian and 1–2 English prompts, sampling settings and seed. **Commit before any adaptation run; never edit afterwards** | — | | todo | | |
+| 35 | `track_f/src/prompts.json`: ~5 Italian and 1–2 English prompts, sampling settings and seed. **Commit before any adaptation run; never edit afterwards** | — | | todo | | |
 | 36 | M0 baselines: full English benchmarks, Italian benchmarks, Italian dev CE, generations from `prompts.json` | 32, 33, 35, 25 | | todo | | |
 
 ## Proposal (target: 10 Dec, before the pilots)

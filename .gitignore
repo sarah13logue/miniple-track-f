@@ -3,9 +3,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .DS_Store
-/data/
-/runs/
-/checkpoints/
+/track_f/data/
+/track_f/runs/
+/track_f/checkpoints/
 *.pt
 *.bin
 *.tmp

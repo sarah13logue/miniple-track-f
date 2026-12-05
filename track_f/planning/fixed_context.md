@@ -1,7 +1,7 @@
 # Fixed context: Track F (things that do not change)
 
 Read this first, then `dynamic_context.md` for where the project stands now and `TASKS.md` for the full task list. If you are an AI assistant, also read
-`course/AGENTS.md` and follow it. Change this file only when a rule or decision is permanently changed, and note why.
+`course/AGENTS.md` (its paths are relative to `course/`) and follow it. Change this file only when a rule or decision is permanently changed, and note why.
 
 ## Course and deadlines
 
@@ -39,7 +39,7 @@ Read this first, then `dynamic_context.md` for where the project stands now and 
 ## Rules (from the course; do not break)
 
 - Never modify `course/` (in particular `course/baselines/`: frozen validation, tokenizer, reference checkpoints) or `course/data/ultrafineweb_3b/`.
-- Never use `--resume` on the reference checkpoint to start the Italian stage. Load the weights only, then start a fresh optimizer and schedule (that is what `src/continue_pretraining.py` does).
+- Never use `--resume` on the reference checkpoint to start the Italian stage. Load the weights only, then start a fresh optimizer and schedule (that is what `track_f/src/continue_pretraining.py` does).
 - Use the existing tokenizer (32,768 vocabulary) and context 2048. Seed 1337 for the controlled comparison.
 - Italian train/dev/test: deduplicated, then split by **whole documents**, from a pinned and bounded source. Never train on dev or test. Use the test set exactly once.
 - English replay: from the course's prepared 3B corpus training streams, never `val_l2.bin` or `course/baselines/validation`. Record the exact files, offsets and share.
@@ -80,8 +80,8 @@ Planned figures and tables:
 
 ## Repository conventions
 
-- The repo root is our work: `planning/` (context, tasks), `submission/` (proposal, ledger, AI log), `src/` (code, `prompts.json`), `tests/`.
+- The top level holds only `README.md`, `track_f/` (our work: `planning/`, `submission/`, `src/` with code and `prompts.json`, `tests/`) and `course/`.
 - The course repo is the git submodule `course/`, pinned at `99aa2da` and never edited. Check with `git -C course status` (nothing to commit).
-- Italian data go in a new folder under `data/` at the repo root (never committed). Each run gets a fresh `runs/<descriptive_name>/` at the repo root.
+- Italian data go in a new folder under `track_f/data/` (never committed). Each run gets a fresh `track_f/runs/<descriptive_name>/`.
 - Remotes: `origin` is the group's private repo. Inside `course/`, `origin` is the course repo (pushing to it is disabled).
-- Our commands run from the repo root; course commands (`train.py`, `scripts/...`) run inside `course/`. Tests: `python -m unittest discover -s tests` from the root and from `course/`.
+- Our commands run from the repo root; course commands (`train.py`, `scripts/...`) run inside `course/`. Tests: `python -m unittest discover -s track_f/tests` from the root, and `python -m unittest discover -s tests` inside `course/`.

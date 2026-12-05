@@ -23,7 +23,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
     - reviewed it and fixed three issues: atomic output folder, timer from launch, evaluation time excluded from throughput;
     - added per-language training loss, early evaluations (1M/2M/5M/10M tokens) and library-version logging.
   - Moved all group work into `track_f/`.
-  - 6 Dec: swapped the layout: our work at the repo root (`planning/`, `submission/`, `src/`, `tests/`), course repo as the submodule `course/` (pinned `99aa2da`, unchanged). All tests and course checks pass.
+  - 6 Dec: swapped the layout: our work at the repo root (`planning/`, `submission/`, `src/`, `tests/`), course repo as the submodule `course/` (pinned `99aa2da`, unchanged). All tests and course checks pass. Then moved our four folders into `track_f/` so the top level has only `README.md`, `track_f/` and `course/`.
 
 ## Current resources
 
@@ -35,7 +35,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 ## Code state
 
-`src/continue_pretraining.py` does the following:
+`track_f/src/continue_pretraining.py` does the following:
 
 - loads the weights only, then builds a fresh Muon+AdamW optimizer with a WSD schedule (warmup, stable, linear decay to 0);
 - trains on Italian `train.bin`, optionally interleaved with English replay (`--english-share`, `--english-replay FILE[:OFFSET]`), with exact Italian/English token accounting and no data reuse;
@@ -60,7 +60,7 @@ Known limits:
 | 5 Dec | English replay from the course's 3B corpus (default: cooldown files `decay_l2`/`decay_l3_qa`/`decay_l3_style` at 50/25/25; fallback: L2 only) | same source as the 50B training, so no second variable; final choice goes in the proposal |
 | 5 Dec | Pilots are short runs (~40–50M tokens each, own short schedule) to choose the learning rate | cheap (~$0.05 each) |
 | 5 Dec | All group files live in `track_f/` (superseded 6 Dec) | course files stay mergeable with upstream |
-| 6 Dec | Our work at the repo root; course repo as submodule `course/` | cleaner top level; course stays unchanged and updates are a submodule bump |
+| 6 Dec | Top level = `README.md` + `track_f/` (our work) + `course/` (course repo as submodule) | clean top level; course stays unchanged and updates are a submodule bump |
 
 ## Open decisions (settle in the proposal or the pilots)
 
@@ -75,8 +75,8 @@ Known limits:
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
 1. **Italian dataset research** (no GPU): FineWeb-2 Italian size, licence, revision to pin, how to download a bounded slice.
-2. Build the Italian data pipeline in `src/`: download, deduplicate, split by document, tokenize, pack into `track_f_italian_v1`. Then compute tokenizer statistics (T3).
-3. Write `src/prompts.json` (fixed prompts for T4) and commit it before any run.
+2. Build the Italian data pipeline in `track_f/src/`: download, deduplicate, split by document, tokenize, pack into `track_f_italian_v1`. Then compute tokenizer statistics (T3).
+3. Write `track_f/src/prompts.json` (fixed prompts for T4) and commit it before any run.
 4. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus.
 5. Fill in `PROPOSAL.md` with the group.
 6. Run the pilots (learning rate, speed, memory), then M1, then M2.

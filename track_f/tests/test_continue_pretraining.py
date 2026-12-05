@@ -12,8 +12,8 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[1] / "course"  # course submodule
-sys.path[:0] = [str(ROOT), str(ROOT.parent / "src")]
+ROOT = Path(__file__).resolve().parents[2] / "course"  # course submodule
+sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parents[1] / "src")]
 import continue_pretraining as cp
 from model import MiniPLE, MiniPLEConfig
 from train import MemmapTokenLoader, evaluate, make_optimizer
