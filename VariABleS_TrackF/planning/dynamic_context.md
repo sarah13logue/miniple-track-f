@@ -23,7 +23,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
     - reviewed it and fixed three issues: atomic output folder, timer from launch, evaluation time excluded from throughput;
     - added per-language training loss, early evaluations (1M/2M/5M/10M tokens) and library-version logging.
   - Moved all group work into `track_f/`.
-  - 6 Dec: swapped the layout: our work at the repo root (`planning/`, `submission/`, `src/`, `tests/`), course repo as the submodule `course/` (pinned `99aa2da`, unchanged). All tests and course checks pass. Then moved our four folders into `VariABleS_TrackF/` so the top level has only `README.md`, `VariABleS_TrackF/` and `course/`. Folder renamed from `track_f/` to `VariABleS_TrackF/` the same day.
+  - 6 Dec: swapped the layout: our work at the repo root (`planning/`, `submission/`, `src/`, `tests/`), course repo as the submodule `course/` (pinned `99aa2da`, unchanged). All tests and course checks pass. Then moved our four folders into `VariABleS_TrackF/` so the top level has only `README.md`, `VariABleS_TrackF/` and `course/`. Folder renamed from `track_f/` to `VariABleS_TrackF/` the same day, and `course/` renamed to `miniple-challenge_original/`.
 
 ## Current resources
 
@@ -31,7 +31,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   - **Stopped**: storage is still billed, and the GPU may be taken by someone else when restarted.
   - The SSH port may change on restart; copy the SSH command fresh each time.
   - Nothing is installed on it yet.
-- Local Mac: `.venv` at the repo root (CPU PyTorch) for running tests; not used for training. `course/scripts/check_starter.py` fails with this venv (exit 126) because the folder path contains spaces; run it with a Python whose path has none, e.g. `/opt/anaconda3/bin/python`.
+- Local Mac: `.venv` at the repo root (CPU PyTorch) for running tests; not used for training. `miniple-challenge_original/scripts/check_starter.py` fails with this venv (exit 126) because the folder path contains spaces; run it with a Python whose path has none, e.g. `/opt/anaconda3/bin/python`.
 
 ## Code state
 
@@ -60,7 +60,7 @@ Known limits:
 | 5 Dec | English replay from the course's 3B corpus (default: cooldown files `decay_l2`/`decay_l3_qa`/`decay_l3_style` at 50/25/25; fallback: L2 only) | same source as the 50B training, so no second variable; final choice goes in the proposal |
 | 5 Dec | Pilots are short runs (~40–50M tokens each, own short schedule) to choose the learning rate | cheap (~$0.05 each) |
 | 5 Dec | All group files live in `track_f/` (superseded 6 Dec) | course files stay mergeable with upstream |
-| 6 Dec | Top level = `README.md` + `VariABleS_TrackF/` (our work) + `course/` (course repo as submodule) | clean top level; course stays unchanged and updates are a submodule bump |
+| 6 Dec | Top level = `README.md` + `VariABleS_TrackF/` (our work) + `miniple-challenge_original/` (course repo as submodule) | clean top level; course stays unchanged and updates are a submodule bump |
 
 ## Open decisions (settle in the proposal or the pilots)
 

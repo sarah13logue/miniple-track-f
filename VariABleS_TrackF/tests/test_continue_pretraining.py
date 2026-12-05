@@ -12,7 +12,7 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[2] / "course"  # course submodule
+ROOT = Path(__file__).resolve().parents[2] / "miniple-challenge_original"  # course submodule
 sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parents[1] / "src")]
 import continue_pretraining as cp
 from model import MiniPLE, MiniPLEConfig

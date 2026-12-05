@@ -1,7 +1,7 @@
 # Fixed context: Track F (things that do not change)
 
 Read this first, then `dynamic_context.md` for where the project stands now and `TASKS.md` for the full task list. If you are an AI assistant, also read
-`course/AGENTS.md` (its paths are relative to `course/`) and follow it. Change this file only when a rule or decision is permanently changed, and note why.
+`miniple-challenge_original/AGENTS.md` (its paths are relative to `miniple-challenge_original/`) and follow it. Change this file only when a rule or decision is permanently changed, and note why.
 
 ## Course and deadlines
 
@@ -21,7 +21,7 @@ Read this first, then `dynamic_context.md` for where the project stands now and 
 
 | Model | What it is | Purpose |
 |---|---|---|
-| M0 | supplied 50B checkpoint `course/baselines/50b/final_l3_mix.pt`, unchanged | control; evaluated only |
+| M0 | supplied 50B checkpoint `miniple-challenge_original/baselines/50b/final_l3_mix.pt`, unchanged | control; evaluated only |
 | M1 | M0 + continued pretraining on Italian only | Italian gain vs English forgetting |
 | M2 | M0 + same **total** token budget as M1, part Italian and part English replay (share to decide, e.g. 20%) | does replay reduce forgetting, and at what Italian cost? |
 
@@ -38,11 +38,11 @@ Read this first, then `dynamic_context.md` for where the project stands now and 
 
 ## Rules (from the course; do not break)
 
-- Never modify `course/` (in particular `course/baselines/`: frozen validation, tokenizer, reference checkpoints) or `course/data/ultrafineweb_3b/`.
+- Never modify `miniple-challenge_original/` (in particular `miniple-challenge_original/baselines/`: frozen validation, tokenizer, reference checkpoints) or `miniple-challenge_original/data/ultrafineweb_3b/`.
 - Never use `--resume` on the reference checkpoint to start the Italian stage. Load the weights only, then start a fresh optimizer and schedule (that is what `VariABleS_TrackF/src/continue_pretraining.py` does).
 - Use the existing tokenizer (32,768 vocabulary) and context 2048. Seed 1337 for the controlled comparison.
 - Italian train/dev/test: deduplicated, then split by **whole documents**, from a pinned and bounded source. Never train on dev or test. Use the test set exactly once.
-- English replay: from the course's prepared 3B corpus training streams, never `val_l2.bin` or `course/baselines/validation`. Record the exact files, offsets and share.
+- English replay: from the course's prepared 3B corpus training streams, never `val_l2.bin` or `miniple-challenge_original/baselines/validation`. Record the exact files, offsets and share.
 - Count every training token honestly, including repeats and failed runs. Record every run in `EXPERIMENT_LEDGER.md`, including failed pilots and cost.
 - Never invent scores, timings or runs. Distinguish proposed, running, completed and verified results.
 - One RTX 3090 (24 GB). Never put access tokens or keys in code, logs or commits.
@@ -80,8 +80,8 @@ Planned figures and tables:
 
 ## Repository conventions
 
-- The top level holds only `README.md`, `VariABleS_TrackF/` (our work: `planning/`, `submission/`, `src/` with code and `prompts.json`, `tests/`) and `course/`.
-- The course repo is the git submodule `course/`, pinned at `99aa2da` and never edited. Check with `git -C course status` (nothing to commit).
+- The top level holds only `README.md`, `VariABleS_TrackF/` (our work: `planning/`, `submission/`, `src/` with code and `prompts.json`, `tests/`) and `miniple-challenge_original/`.
+- The course repo is the git submodule `miniple-challenge_original/`, pinned at `99aa2da` and never edited. Check with `git -C miniple-challenge_original status` (nothing to commit).
 - Italian data go in a new folder under `VariABleS_TrackF/data/` (never committed). Each run gets a fresh `VariABleS_TrackF/runs/<descriptive_name>/`.
-- Remotes: `origin` is the group's private repo. Inside `course/`, `origin` is the course repo (pushing to it is disabled).
-- Our commands run from the repo root; course commands (`train.py`, `scripts/...`) run inside `course/`. Tests: `python -m unittest discover -s VariABleS_TrackF/tests` from the root, and `python -m unittest discover -s tests` inside `course/`.
+- Remotes: `origin` is the group's private repo. Inside `miniple-challenge_original/`, `origin` is the course repo (pushing to it is disabled).
+- Our commands run from the repo root; course commands (`train.py`, `scripts/...`) run inside `miniple-challenge_original/`. Tests: `python -m unittest discover -s VariABleS_TrackF/tests` from the root, and `python -m unittest discover -s tests` inside `miniple-challenge_original/`.
