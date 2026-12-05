@@ -1,6 +1,6 @@
 # Fixed context: Track F (things that do not change)
 
-Read this first, then `dynamic_context.md` for where the project stands now and `TASKS.md` for the full task list. If you are an AI assistant, also read
+Read this first, then `dynamic_context.md` for where the project stands now (its "Pick up here" section says what to do next) and `TASKS.md` for the full task list. If you are an AI assistant, also read
 `miniple-challenge_original/AGENTS.md` (its paths are relative to `miniple-challenge_original/`) and follow it. Change this file only when a rule or decision is permanently changed, and note why.
 
 ## Course and deadlines
@@ -14,7 +14,8 @@ Read this first, then `dynamic_context.md` for where the project stands now and 
 
 ## Source documents (read the originals before relying on a rule)
 
-- Repo: `AGENTS.md`, `README.md`, `docs/SETUP.md`, `docs/PROTOCOL.md`, `docs/TRACKS.md` (section F), `docs/DELIVERABLES.md`, `templates/`.
+- Course repo, in `miniple-challenge_original/`: `AGENTS.md`, `README.md`, `docs/SETUP.md`, `docs/PROTOCOL.md`, `docs/TRACKS.md` (section F), `docs/DELIVERABLES.md`, `templates/`.
+- Italian data source: FineWeb-2 `ita_Latn` dataset card at the pinned revision; our summary is `data_research.md`.
 - Course slides `MiniPLE_Challenge.pdf` and the TA's `vast_quickstart_updated.pdf` (outside the repo, shared by the course).
 
 ## Experiment design
