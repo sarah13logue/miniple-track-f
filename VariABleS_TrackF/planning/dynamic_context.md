@@ -64,7 +64,7 @@ Known limits:
 
 ## Open decisions (settle in the proposal or the pilots)
 
-- Italian source details: FineWeb-2 `ita_Latn` revision to pin, slice size, filtering.
+- Italian slice and filters (task 21): research done, recommendations in `data_research.md` (random row groups across all files, ~1.2B tokens before dedup, no rehydration, no extra filter).
 - Exact token budget for M1/M2 (300–500M) and the English replay share for M2 (e.g. 20%).
 - Peak learning rate (full 8e-4/6e-4 vs lower), warmup and decay lengths.
 - Which Italian benchmarks are actually runnable (ITA-Bench, Evalita-LLM).
@@ -74,13 +74,14 @@ Known limits:
 
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
-1. **Italian dataset research** (no GPU): FineWeb-2 Italian size, licence, revision to pin, how to download a bounded slice.
-2. Build the Italian data pipeline in `VariABleS_TrackF/src/`: download, deduplicate, split by document, tokenize, pack into `track_f_italian_v1`. Then compute tokenizer statistics (T3).
-3. Write `VariABleS_TrackF/src/prompts.json` (fixed prompts for T4) and commit it before any run.
-4. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus.
-5. Fill in `PROPOSAL.md` with the group.
-6. Run the pilots (learning rate, speed, memory), then M1, then M2.
-7. Evaluate (test set once), make the figures and tables, write the report, slides and demo.
+1. ~~Italian dataset research~~ done 6 Dec: `data_research.md` (FineWeb-2 `ita_Latn` pinned at `af9c133`, ODC-By 1.0, rows not shuffled, ~0.36 tokens/byte estimate).
+2. Decide the slice with the group (task 21, recommendations in `data_research.md`).
+3. Build the Italian data pipeline in `VariABleS_TrackF/src/`: download, deduplicate, split by document, tokenize, pack into `track_f_italian_v1`. Then compute tokenizer statistics (T3).
+4. Write `VariABleS_TrackF/src/prompts.json` (fixed prompts for T4) and commit it before any run.
+5. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus.
+6. Fill in `PROPOSAL.md` with the group.
+7. Run the pilots (learning rate, speed, memory), then M1, then M2.
+8. Evaluate (test set once), make the figures and tables, write the report, slides and demo.
 
 ## Open questions
 
