@@ -70,6 +70,8 @@ Known limits:
 
 ## Next (in order)
 
+The full, detailed list with owners and status is `TASKS.md`; this is the short version.
+
 1. **Italian dataset research** (no GPU): FineWeb-2 Italian size, licence, revision to pin, how to download a bounded slice.
 2. Build the Italian data pipeline in `track_f/`: download, deduplicate, split by document, tokenize, pack into `track_f_italian_v1`. Then compute tokenizer statistics (T3).
 3. Write `prompts.json` (fixed prompts for T4) and commit it before any run.

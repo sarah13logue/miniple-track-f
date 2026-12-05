@@ -1,6 +1,6 @@
 # Fixed context: Track F (things that do not change)
 
-Read this first, then `dynamic_context.md` for where the project stands now. If you are an AI assistant, also read the repo's
+Read this first, then `dynamic_context.md` for where the project stands now and `TASKS.md` for the full task list. If you are an AI assistant, also read the repo's
 `AGENTS.md` and follow it. Change this file only when a rule or decision is permanently changed, and note why.
 
 ## Course and deadlines
