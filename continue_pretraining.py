@@ -6,10 +6,12 @@ The optimizer, learning-rate schedule and data order start fresh. The reference 
 reused so the measured CE is computed exactly as for the reference models.
 
 Logged to <out-dir>/metrics.jsonl:
-  start      configuration, init-checkpoint SHA256, data metadata, git revision
-  train      training objective (full-vocabulary CE on training batches), lr, throughput
+  start      configuration, init-checkpoint SHA256, data metadata, git revision, library versions
+  train      training objective (full-vocabulary CE on training batches), overall and split into
+             Italian and English-replay batches; lr, throughput
   eval       Italian dev CE and English frozen-validation CE at the same step, with bits per byte;
-             always at step 0 (before any update; must equal the init checkpoint's numbers) and at the end
+             always at step 0 (before any update; must equal the init checkpoint's numbers), at
+             1M/2M/5M/10M tokens (EARLY_EVAL_TOKENS), every --eval-every-tokens, and at the end
   snapshot   weights-only checkpoint at fixed token milestones
   complete   wall-clock time, GPU-hours and cost
 """
@@ -17,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import asdict
+from importlib import metadata
 import json
 import math
 from pathlib import Path
@@ -39,6 +42,15 @@ from evaluate_loss import validation_files
 from validation_reference import TOKENIZER_SHA256
 
 ITALIAN_FORMAT = "track_f_italian_v1"
+# Extra evaluations right after the LR re-warm, where Italian gain and English forgetting move fastest.
+EARLY_EVAL_TOKENS = (1_000_000, 2_000_000, 5_000_000, 10_000_000)
+
+
+def package_version(name: str) -> str | None:
+    try:
+        return metadata.version(name)
+    except metadata.PackageNotFoundError:
+        return None
 
 
 def parse_args(argv=None):
@@ -234,6 +246,7 @@ def main(argv=None):
                 english_replay=[{k: v for k, v in r.items() if k != "loader"} for r in replay],
                 english_val_sha256=en_val_sha, eval_targets=targets, eval_bytes=eval_bytes,
                 device=str(device), torch_version=torch.__version__,
+                versions={n: package_version(n) for n in ("torch", "numpy", "flash_attn", "liger_kernel")},
                 gpu=torch.cuda.get_device_name(device) if device.type == "cuda" else None)
     print(json.dumps(schedule, indent=2))
 
@@ -262,29 +275,32 @@ def main(argv=None):
         log_metrics(args.out_dir, "snapshot", step=step, tokens=step * tokens_per_step, path=str(path))
 
     eval_every = max(1, args.eval_every_tokens // tokens_per_step)
+    early_eval_steps = {math.ceil(t / tokens_per_step) for t in EARLY_EVAL_TOKENS}
     snap_every = args.snapshot_every_tokens // tokens_per_step
     run_eval(0)  # correctness check: must equal the init checkpoint's own numbers
 
     raw_model.train()
     micro = 0
     window_loss, window_steps, window_start = 0.0, 0, time.perf_counter()
+    lang_sum = {"italian": torch.zeros((), device=device), "english": torch.zeros((), device=device)}
+    lang_n = {"italian": 0, "english": 0}
     for step in range(total_steps):
         factor = wsd_lr(step, total_steps, stable_end, 1.0, warmup_steps)
         for group in optimizer.param_groups:
             group["lr"] = group["initial_lr"] * factor
         loss_accum = torch.zeros((), device=device)
         for _ in range(args.grad_accum):
-            if is_english[micro]:
-                source = replay[counters["english"] // tokens_per_micro % len(replay)]["loader"]
-                counters["english"] += tokens_per_micro
-            else:
-                source = it_train
-                counters["italian"] += tokens_per_micro
+            lang = "english" if is_english[micro] else "italian"
+            source = (replay[counters["english"] // tokens_per_micro % len(replay)]["loader"]
+                      if lang == "english" else it_train)
+            counters[lang] += tokens_per_micro
             micro += 1
             x, y = source.next_batch()
             with autocast_context(device, dtype):
                 loss = model(x, y) / args.grad_accum
             loss_accum += loss.detach().float()
+            lang_sum[lang] += loss.detach().float() * args.grad_accum
+            lang_n[lang] += 1
             scaler.scale(loss).backward()
         scaler.unscale_(optimizer)
         grad_norm = torch.nn.utils.clip_grad_norm_(raw_model.parameters(), args.grad_clip,
@@ -301,7 +317,9 @@ def main(argv=None):
             log_metrics(args.out_dir, "train", step=done, tokens=done * tokens_per_step,
                         italian_tokens=counters["italian"], english_tokens=counters["english"],
                         objective="full_vocabulary_ce_on_training_batches",
-                        loss=window_loss / window_steps, lr_factor=factor,
+                        loss=window_loss / window_steps,
+                        **{f"loss_{k}": float(lang_sum[k]) / lang_n[k] if lang_n[k] else None for k in lang_n},
+                        lr_factor=factor,
                         adamw_lr=args.lr * factor, muon_lr=args.muon_lr * factor,
                         grad_norm=float(grad_norm),
                         tokens_per_second=window_steps * tokens_per_step / max(elapsed, 1e-9),
@@ -310,7 +328,10 @@ def main(argv=None):
             print(f"step {done}/{total_steps} | loss {window_loss / window_steps:.4f} | lr x{factor:.3f} | "
                   f"it {counters['italian'] / 1e6:.1f}M en {counters['english'] / 1e6:.1f}M")
             window_loss, window_steps, window_start = 0.0, 0, time.perf_counter()
-        if done % eval_every == 0 or done == total_steps:
+            for k in lang_n:
+                lang_sum[k].zero_()
+                lang_n[k] = 0
+        if done % eval_every == 0 or done in early_eval_steps or done == total_steps:
             window_start += run_eval(done)  # keep eval time out of tokens_per_second
         if snap_every and done % snap_every == 0 and done < total_steps:  # final.pt covers the end
             snapshot(done)

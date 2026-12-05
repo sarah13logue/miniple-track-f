@@ -79,7 +79,8 @@ class ContinuePretrainingTests(unittest.TestCase):
                     "--eval-every-tokens", "64", "--eval-sequences", "4", "--snapshot-every-tokens", "128",
                     "--attn", "sdpa", "--loss-backend", "chunked", "--device", "cpu", "--dtype", "fp32",
                     "--price-per-hour", "0.25"]
-            with patch.object(cp, "validation_files", return_value=(en / "val_l2.bin", "test")):
+            with patch.object(cp, "validation_files", return_value=(en / "val_l2.bin", "test")), \
+                    patch.object(cp, "EARLY_EVAL_TOKENS", (32, 96)):
                 cp.main(argv)
 
             events = [json.loads(line) for line in (out / "metrics.jsonl").read_text().splitlines()]
@@ -89,7 +90,12 @@ class ContinuePretrainingTests(unittest.TestCase):
             loader = MemmapTokenLoader(it / "dev.bin", 2, SEQ, torch.device("cpu"), seed=0)
             self.assertAlmostEqual(evals[0]["italian_dev"]["ce"],
                                    evaluate(init, loader, 4, torch.device("cpu"), torch.float32), places=5)
-            self.assertEqual([e["step"] for e in evals], [0, 2, 4, 6, 8])
+            self.assertEqual([e["step"] for e in evals], [0, 1, 2, 3, 4, 6, 8])  # early: 32 and 96 tokens
+            # Training loss split by language; the 12 Italian + 4 English microbatches average to the total.
+            train = [e for e in events if e["event"] == "train"][-1]
+            self.assertAlmostEqual((12 * train["loss_italian"] + 4 * train["loss_english"]) / 16,
+                                   train["loss"], places=5)
+            self.assertIn("flash_attn", events[0]["versions"])
             # 8 updates x 2 microbatches = 16 microbatches; 25% English = 4 of them.
             done = events[-1]
             self.assertEqual(done["event"], "complete")
