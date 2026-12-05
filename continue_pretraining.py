@@ -161,9 +161,8 @@ def git_revision() -> str:
 
 
 def main(argv=None):
+    t_start = time.time()
     args = parse_args(argv)
-    if (args.out_dir / "metrics.jsonl").exists():
-        raise SystemExit(f"{args.out_dir} already contains a run; use a fresh --out-dir")
     if args.english_share > 0 and not args.english_replay:
         raise SystemExit("--english-share > 0 needs at least one --english-replay file")
 
@@ -214,6 +213,7 @@ def main(argv=None):
     eval_loaders = {k: MemmapTokenLoader(p, args.micro_batch, args.seq_len, device, args.seed)
                     for k, p in eval_sets.items()}
 
+    args.out_dir.mkdir(parents=True, exist_ok=False)  # atomic: a second launch into the same folder fails here
     raw_model, init_sha = load_init_weights(args.init_checkpoint, args, device)
     optimizer = make_optimizer(raw_model, args, device)  # fresh: no state from the checkpoint
     model = compile_training_model(raw_model, args.compile_mode) if args.compile else raw_model
@@ -226,7 +226,6 @@ def main(argv=None):
         "italian_tokens": n_italian * tokens_per_micro, "english_tokens": n_english * tokens_per_micro,
         "lr": args.lr, "muon_lr": args.muon_lr, "dtype": str(dtype), "sampled_softmax": "off",
     }
-    args.out_dir.mkdir(parents=True, exist_ok=True)
     log_metrics(args.out_dir, "start",
                 args={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                 init_checkpoint_sha256=init_sha, git_revision=git_revision(),
@@ -239,9 +238,8 @@ def main(argv=None):
     print(json.dumps(schedule, indent=2))
 
     counters = {"italian": 0, "english": 0}
-    t_start = time.time()
 
-    def run_eval(step: int) -> None:
+    def run_eval(step: int) -> float:
         t0 = time.time()
         record = {}
         for name, loader in eval_loaders.items():
@@ -253,6 +251,7 @@ def main(argv=None):
                     eval_seconds=time.time() - t0, **record)
         print(f"  eval @ step {step}: Italian dev CE {record['italian_dev']['ce']:.4f} | "
               f"English CE {record['english_val']['ce']:.4f}")
+        return time.time() - t0
 
     def snapshot(step: int) -> None:
         path = args.out_dir / "snapshots" / f"tokens_{step * tokens_per_step:011d}.pt"
@@ -312,7 +311,7 @@ def main(argv=None):
                   f"it {counters['italian'] / 1e6:.1f}M en {counters['english'] / 1e6:.1f}M")
             window_loss, window_steps, window_start = 0.0, 0, time.perf_counter()
         if done % eval_every == 0 or done == total_steps:
-            run_eval(done)
+            window_start += run_eval(done)  # keep eval time out of tokens_per_second
         if snap_every and done % snap_every == 0 and done < total_steps:  # final.pt covers the end
             snapshot(done)
 

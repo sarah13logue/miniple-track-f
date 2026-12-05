@@ -100,8 +100,9 @@ class ContinuePretrainingTests(unittest.TestCase):
             final = torch.load(out / "final.pt", weights_only=False)
             self.assertFalse(torch.equal(final["model"]["token_embedding.weight"],
                                          init.state_dict()["token_embedding.weight"]))
-            # Refuses to overwrite a finished run.
-            with self.assertRaises(SystemExit):
+            # Refuses to write into an existing run folder.
+            with patch.object(cp, "validation_files", return_value=(en / "val_l2.bin", "test")), \
+                    self.assertRaises(FileExistsError):
                 cp.main(argv)
 
     def test_training_loop_pieces_can_overfit_one_batch(self):
