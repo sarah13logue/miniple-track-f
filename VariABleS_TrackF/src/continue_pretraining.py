@@ -30,7 +30,7 @@ import time
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[2]  # repo root (this file is track_f/src/); git revision recorded from here pins the course submodule too
+ROOT = Path(__file__).resolve().parents[2]  # repo root (this file is VariABleS_TrackF/src/); git revision recorded from here pins the course submodule too
 COURSE = ROOT / "course"  # course repo as a git submodule, unchanged
 sys.path[:0] = [str(COURSE), str(COURSE / "scripts")]
 
