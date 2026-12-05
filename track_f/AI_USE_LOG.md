@@ -2,7 +2,7 @@
 
 The course allows AI help provided it is acknowledged. This log records every session in which AI (Claude) helped with the project: what it did, and which files it produced or changed. Group members check and take responsibility for all submitted work.
 
-- Tool: Claude (Anthropic): planning chat on claude.ai, then Claude Code (model Claude Opus 5.5) in VS Code.
+- Tool: Claude (Anthropic): planning chat on claude.ai, then Claude Code (model Claude Opus 5.5) in VS Code. From 2026-12-05 Claude Code also runs the Ponytail plugin (DietrichGebert/ponytail v5.3.3, MIT), which steers it towards minimal code.
 - Exact wording of the course's current AI guideline: _TODO: paste here when available._
 
 | Date | Who | What the AI did | Files produced or changed | Checked by a human? |
