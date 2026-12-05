@@ -8,8 +8,12 @@ the course scripts keep working and instructor updates merge cleanly. To confirm
 git fetch upstream && git diff --stat upstream/main -- . ':!track_f'   # prints nothing if untouched
 ```
 
+**Start here:** `fixed_context.md` (permanent facts, rules, deadlines) and `dynamic_context.md` (current status, to-do).
+
 | Path | What it is |
 |---|---|
+| `fixed_context.md` | Everything permanent: course rules, deadlines, experiment design, reference numbers |
+| `dynamic_context.md` | Everything that changes: progress, decisions, open questions, next steps (update every session) |
 | `continue_pretraining.py` | New training stage from the 50B weights: fresh optimizer/schedule, Italian + optional English replay, joint Italian/English evaluation |
 | `tests/` | CPU tests for our code |
 | `PROPOSAL.md` | Experiment proposal (course template) |
