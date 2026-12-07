@@ -10,13 +10,14 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 1. Get the latest code: `git pull && git submodule update --init` (first time: clone with `--recurse-submodules`, see the top-level README).
 2. Read `fixed_context.md` (rules), then this file, then `data_research.md` (the Italian data findings).
 3. Check the tests still pass: `python -m unittest discover -s VariABleS_TrackF/tests` from the repo root.
-4. **The next task is 22: the download script**, following the slice decided on 7 Dec (table at the end of `data_research.md`).
+4. **The Italian data is built** (`VariABleS_TrackF/data/italian_v1/`, not in git; provenance in `VariABleS_TrackF/results/italian_v1/`).
+   **Next: task 35 (`prompts.json`, with the group) and the GPU setup (tasks 11–15, reproduce M0).** Before any M2 run, fix the
+   replay bug under "Known limits" and do task 28.
    Tasks 3, 5, 6, 8 (invites, AI guideline, presentation date, cost ceiling) need no code and can be done in parallel.
 
 ## Status at a glance
 
-- Phase: **setup and data preparation**. The training-stage code is written and tested on CPU; the Italian source is researched
-  but not downloaded. No GPU work yet.
+- Phase: **setup**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU. No GPU work yet.
 - M0 English CE **not yet reproduced** on our GPU (this is the next GPU milestone).
 - GPU spend so far: under $0.05 (plus storage while the instance is stopped).
 - Nothing is in progress: no task is `doing`, no job is running.
@@ -45,6 +46,16 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   - Clarified **slice vs split**: sampling row groups chooses whole documents; the split assigns whole documents to train/dev/test
     after dedup; the course did the same for English (section in `data_research.md`).
 
+- 7 Dec:
+  - **Task 21 decided** (Sarah for the group): slice = first 700 row groups of a seed-1337 permutation; dev/test ≥ 5M tokens; train ≥ 800M.
+  - **Tasks 22–27 done:** `download_italian.py` (ledger L3) and `build_italian.py` (L4), with CPU tests. Result `italian_v1`:
+    831,386,968 train / 5,002,252 dev / 5,000,106 test tokens; 691,591 / 4,259 / 4,150 documents; 0 duplicates removed
+    (FineWeb-2 had already deduplicated); no shared documents between splits. 78–79% of dev/test documents come from a website that
+    also appears in train (reported, not filtered). Crawl years 2013–2024 all present. Optional MinHash near-duplicate check not run.
+  - **Task 29 done: T3** (`results/tokenizer_stats.json`, ledger L5). Italian vs English: 0.363 vs 0.214 tokens/byte,
+    2.32 vs 1.32 tokens/word, 64.0% vs 9.8% of words split. Accented letters (`è`, `à`) are two byte-tokens each.
+  - Reviews/audit of our code: one real bug found (English replay, see Known limits); 7 small items listed, not yet applied.
+
 ## Current resources
 
 - **Vast.ai instance 64304466:** 1× RTX 3090, 150 GB disk, $0.228/h, image `vastai/base-image_cuda-13.2.1-auto` (host Max CUDA 13.2).
@@ -52,6 +63,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   - The SSH port may change on restart; copy the SSH command fresh each time.
   - Nothing is installed on it yet.
 - Local Mac (Sarah): `.venv` at the repo root (CPU PyTorch) for running tests; not used for training.
+  - Holds the built Italian data in `VariABleS_TrackF/data/` (3.4 GB with the slice). The GPU box needs it too: rebuild there with the
+    same two commands (deterministic; compare hashes with `results/italian_v1/metadata.json`) or copy `italian_v1/` (1.7 GB).
   - 7 Dec: installed the course-pinned `datasets==5.0.1` (brings `pyarrow` 26.0.1; moved `huggingface_hub` 2.6.0 → 1.33.0). All 48 tests still pass.
   - `miniple-challenge_original/scripts/check_starter.py` fails with this venv (exit 126) because the folder path contains spaces; run it with a Python whose path has none, e.g. `/opt/anaconda3/bin/python`.
 
@@ -65,9 +78,12 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 - saves weights-only snapshots every 100M tokens and a full `final.pt`;
 - logs cost and GPU-hours.
 
-It expects the Italian data folder to hold `train.bin`, `dev.bin`, `test.bin` (uint16) and a `metadata.json` with `format: track_f_italian_v1`, `vocab_size`, `tokenizer_sha256` and `files` (token counts). That builder does not exist yet (tasks 22–25).
+It expects the Italian data folder to hold `train.bin`, `dev.bin`, `test.bin` (uint16) and a `metadata.json` with `format: track_f_italian_v1`, `vocab_size`, `tokenizer_sha256` and `files` (token counts). `build_italian.py` produces exactly that (verified with `load_italian_metadata`).
 
 Known limits:
+
+- **Bug, fix before M2:** listing the same file twice in `--english-replay` (the planned 50/25/25 mix lists L2 twice) gives each
+  entry its own reader from token 0, so every L2 batch is shown twice and counted as new. Fix: one shared reader per file path, plus a test.
 
 - An interrupted run restarts from zero; there is no resume.
 - Sampled softmax is off.
@@ -97,11 +113,10 @@ Known limits:
 
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
-1. Build the Italian data pipeline in `VariABleS_TrackF/src/` (tasks 22–27): download (pinned revision, random row groups, manifest with hashes),
-   exact dedup, split by document, tokenize, pack into `track_f_italian_v1`, leakage checks, CPU tests. Then tokenizer statistics (T3, task 29).
-2. Write `VariABleS_TrackF/src/prompts.json` (fixed prompts for T4) and commit it before any run.
-3. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus.
-4. Fill in `PROPOSAL.md` with the group.
+1. Write `VariABleS_TrackF/src/prompts.json` (fixed prompts for T4) and commit it before any run.
+2. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus, put `italian_v1` on the box.
+4. Fix the English-replay bug and choose the replay slice (task 28) before M2.
+3. Fill in `PROPOSAL.md` with the group.
 5. Run the pilots (learning rate, speed, memory), then M1, then M2.
 6. Evaluate (test set once), make the figures and tables, write the report, slides and demo.
 

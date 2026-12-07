@@ -1,0 +1,40 @@
+{
+ "definitions": "(tokens exclude <|bos|>):\n  tokens per byte / per character, characters per token   over all kept documents\n  words              maximal runs of Unicode letters and digits (regex \\w+, without \"_\")\n  tokens per word    tokens / words (\"fertility\", Rust et al. 2021, ACL, \"How Good is Your Tokenizer?\")\n  word split rate    share of words covered by 2 or more tokens (\"continued words\", same paper)",
+ "italian": {
+  "file": "VariABleS_TrackF/data/italian_v1/dev.bin",
+  "sha256": "6349fd931e604e3a8f5f758e0ac3208047ed8fbd436e19b6d697c6d45360b095",
+  "documents": 4258,
+  "tokens": 4994653,
+  "bytes": 13766241,
+  "characters": 13590543,
+  "words": 2153788,
+  "tokens_per_byte": 0.3628,
+  "tokens_per_character": 0.3675,
+  "characters_per_token": 2.721,
+  "tokens_per_word": 2.319,
+  "word_split_rate": 0.6402,
+  "doc_tokens_mean": 1173.0,
+  "doc_tokens_median": 683.0
+ },
+ "english": {
+  "file": "/Users/sarahlogue/Desktop/DATASCIENCE-FDS/03 Final Project - MiniPLE/miniple-challenge/miniple-challenge_original/baselines/validation/val_l2.bin",
+  "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+  "documents": 5808,
+  "tokens": 4992281,
+  "bytes": 23304797,
+  "characters": 23193605,
+  "words": 3777251,
+  "tokens_per_byte": 0.2142,
+  "tokens_per_character": 0.2152,
+  "characters_per_token": 4.646,
+  "tokens_per_word": 1.322,
+  "word_split_rate": 0.0983,
+  "doc_tokens_mean": 859.6,
+  "doc_tokens_median": 451.0
+ },
+ "italian_over_english": {
+  "tokens_per_byte": 1.694,
+  "tokens_per_word": 1.754,
+  "word_split_rate": 6.513
+ }
+}

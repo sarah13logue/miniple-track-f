@@ -1,0 +1,88 @@
+{
+ "format": "track_f_italian_v1",
+ "vocab_size": 32768,
+ "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+ "bos_token_id": 32759,
+ "dtype": "uint16",
+ "files": {
+  "test.bin": 5000106,
+  "dev.bin": 5002252,
+  "train.bin": 831386968
+ },
+ "documents": {
+  "test": 4150,
+  "dev": 4259,
+  "train": 691591
+ },
+ "sha256": {
+  "test.bin": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6",
+  "dev.bin": "6349fd931e604e3a8f5f758e0ac3208047ed8fbd436e19b6d697c6d45360b095",
+  "train.bin": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d"
+ },
+ "source": {
+  "slice_dir": "VariABleS_TrackF/data/fineweb2_ita_slice_v1",
+  "slice_sha256": "15d7e6afe0b0df8aa1505ca8960a0cbaa79fc0e3f2a903da477ab1d734227554",
+  "manifest_sha256": "31b41e614ce72686dad7bc5cf47a57883e725f5e95c17f9f721754d19fac2ea7",
+  "dataset": "HuggingFaceFW/fineweb-2",
+  "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+  "row_groups": 700,
+  "selection_seed": 1337
+ },
+ "processing": {
+  "rows_read": 700000,
+  "empty_removed": 0,
+  "exact_duplicates_removed": 0,
+  "kept": 700000,
+  "dedup_key": "sha256(NFC text, whitespace runs -> one space, stripped); first copy kept",
+  "split": "documents shuffled with seed; test then dev filled to their token targets; train is the rest, in shuffled order",
+  "seed": 1337,
+  "targets": {
+   "test": 5000000,
+   "dev": 5000000,
+   "min_train": 800000000
+  },
+  "filters": "none beyond FineWeb-2; no rehydration"
+ },
+ "checks": {
+  "no_shared_ids_or_text_between_splits": true,
+  "share_of_docs_whose_site_is_in_train": {
+   "dev": 0.7896,
+   "test": 0.7851
+  }
+ },
+ "slice_stats": {
+  "dump_years": {
+   "2013": 5006,
+   "2014": 5931,
+   "2015": 1744,
+   "2016": 14524,
+   "2017": 60340,
+   "2018": 61383,
+   "2019": 108311,
+   "2020": 90843,
+   "2021": 112272,
+   "2022": 83602,
+   "2023": 111000,
+   "2024": 45044
+  },
+  "minhash_cluster_size": {
+   "share_1": 0.3394,
+   "median": 2.0,
+   "p90": 13.0
+  },
+  "tokens_per_doc": {
+   "mean": 1202.0,
+   "median": 698.0
+  }
+ },
+ "command": [
+  "/Users/sarahlogue/Desktop/DATASCIENCE-FDS/03 Final Project - MiniPLE/miniple-challenge/.venv/bin/python",
+  "VariABleS_TrackF/src/build_italian.py",
+  "--slice-dir",
+  "VariABleS_TrackF/data/fineweb2_ita_slice_v1",
+  "--out-dir",
+  "VariABleS_TrackF/data/italian_v1"
+ ],
+ "started_utc": "2026-12-07T14:39:30.981671+00:00",
+ "finished_utc": "2026-12-07T14:43:15.510336+00:00"
+}
