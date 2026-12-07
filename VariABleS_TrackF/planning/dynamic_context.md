@@ -11,7 +11,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 2. Read `fixed_context.md` (rules), then this file, then `data_research.md` (the Italian data findings).
 3. Check the tests still pass: `python -m unittest discover -s VariABleS_TrackF/tests` from the repo root.
 4. **The Italian data is built** (`VariABleS_TrackF/data/italian_v1/`, not in git; provenance in `VariABleS_TrackF/results/italian_v1/`).
-   **Next: task 35 (`prompts.json`, with the group) and the GPU setup (tasks 11–15, reproduce M0).** Before any M2 run, do task 28.
+   **Next: start the GPU (task 11, a group member does this) and set it up (12–15, reproduce M0).** With the group: confirm the
+   Italian benchmarks (`benchmarks.md`, task 31) and write `prompts.json` (task 35). Before any M2 run, do task 28.
    Tasks 3, 5, 6, 8 (invites, AI guideline, presentation date, cost ceiling) need no code and can be done in parallel.
 
 ## Status at a glance
@@ -53,6 +54,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
     also appears in train (reported, not filtered). Crawl years 2013–2024 all present. Optional MinHash near-duplicate check not run.
   - **Task 29 done: T3** (`results/tokenizer_stats.json`, ledger L5). Italian vs English: 0.363 vs 0.214 tokens/byte,
     2.32 vs 1.32 tokens/word, 64.0% vs 9.8% of words split. Accented letters (`è`, `à`) are two byte-tokens each.
+  - Task 31 research: candidate Italian benchmarks in the pinned harness, sizes, licences, revisions → `benchmarks.md` (proposal).
   - Reviews/audit of our code: fixed the English-replay duplication bug (new test) and 7 small items (snapshot time out of throughput,
     help path, temp-file cleanup, count of special tokens inside documents, faster/simpler T3 code, shortcut note). 14 tests pass.
 
@@ -106,7 +108,9 @@ Known limits:
 
 - Exact token budget for M1/M2 (300–500M) and the English replay share for M2 (e.g. 20%).
 - Peak learning rate (full 8e-4/6e-4 vs lower), warmup and decay lengths.
-- Which Italian benchmarks are actually runnable (ITA-Bench, Evalita-LLM).
+- **Italian benchmarks (task 31), awaiting group OK:** proposal in `benchmarks.md`: `hellaswag_it`, `xcopa_it`, `lambada_openai_mt_it`,
+  Evalita FAQ (native, 6 prompts), all runnable with the course's likelihood harness; ARC-it, Belebele, Global-PIQA, other Evalita dropped.
+  If accepted, task 32 becomes a short wrapper around the course's `MiniPLEHarness`, and task 33 can be dropped.
 - Sampled softmax on or off (off now; check speed in the first pilot).
 
 ## Next (in order)

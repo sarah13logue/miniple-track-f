@@ -12,6 +12,7 @@ Our group's work for the MiniPLE challenge (Fundamentals of Data Science, Sapien
 | `VariABleS_TrackF/planning/fixed_context.md` | Everything permanent: course rules, deadlines, experiment design, reference numbers |
 | `VariABleS_TrackF/planning/dynamic_context.md` | Everything that changes: progress, decisions, open questions, next steps (update every session) |
 | `VariABleS_TrackF/planning/data_research.md` | Italian data source research (FineWeb-2 `ita_Latn`): revision, licence, layout, size, slicing advice |
+| `VariABleS_TrackF/planning/benchmarks.md` | Italian benchmark research and proposed set (task 31) |
 | `VariABleS_TrackF/planning/TASKS.md` | Full task list with owner, status and evidence; claim a task before starting it |
 | `VariABleS_TrackF/submission/PROPOSAL.md` | Experiment proposal (course template) |
 | `VariABleS_TrackF/submission/EXPERIMENT_LEDGER.md` | Every run and check, including failed pilots, with cost |
