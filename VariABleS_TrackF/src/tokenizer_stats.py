@@ -61,9 +61,9 @@ def stats(docs: list[np.ndarray], tok) -> dict:
         # tokens overlapping word [s, e) = #(token start < e) - #(token end <= s).
         starts = np.sort([a for a, _ in enc.offsets])
         ends = np.sort([b for _, b in enc.offsets])
-        for m in WORD.finditer(text):
-            n_split += (np.searchsorted(starts, m.end(), "left") - np.searchsorted(ends, m.start(), "right")) > 1
-        n_words += sum(1 for _ in WORD.finditer(text))
+        spans = np.asarray([m.span() for m in WORD.finditer(text)]).reshape(-1, 2)
+        n_split += int(((np.searchsorted(starts, spans[:, 1], "left") - np.searchsorted(ends, spans[:, 0], "right")) > 1).sum())
+        n_words += len(spans)
         n_tok += len(ids); n_bytes += len(text.encode()); n_chars += len(text)
         lengths.append(len(ids))
     lengths = np.asarray(lengths)
@@ -83,7 +83,7 @@ def main(argv=None):
     verify_tokenizer_reference(args.tokenizer_json)
     tok = Tokenizer.from_file(str(args.tokenizer_json))
     bos = tok.token_to_id(BOS_TOKEN)
-    result = {"definitions": __doc__.split("Definitions")[1].split("Run from")[0].strip()}
+    result = {}
     for lang, path in (("italian", args.italian), ("english", args.english)):
         result[lang] = {"file": str(path), "sha256": sha256_file(path),
                         **stats(documents(np.fromfile(path, dtype=np.uint16), bos), tok)}

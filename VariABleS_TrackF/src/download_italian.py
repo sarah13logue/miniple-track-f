@@ -121,6 +121,8 @@ def main(argv=None):
     print(f"Chose {len(picks)} of {total:,} row groups (seed {args.seed}); downloading", flush=True)
 
     out = args.out_dir / "slice.parquet"
+    # shortcut: no retry or resume; a network error aborts the run (~10 min) and you rerun into a new folder.
+    # Add retries if that happens twice.
     rows, per_pick = write_slice(fs, [(root + p, rg) for p, rg in picks], out)
     manifest = {
         "dataset": REPO, "config": "ita_Latn", "split": "train", "revision": REVISION,

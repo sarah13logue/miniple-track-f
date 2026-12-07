@@ -11,8 +11,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 2. Read `fixed_context.md` (rules), then this file, then `data_research.md` (the Italian data findings).
 3. Check the tests still pass: `python -m unittest discover -s VariABleS_TrackF/tests` from the repo root.
 4. **The Italian data is built** (`VariABleS_TrackF/data/italian_v1/`, not in git; provenance in `VariABleS_TrackF/results/italian_v1/`).
-   **Next: task 35 (`prompts.json`, with the group) and the GPU setup (tasks 11–15, reproduce M0).** Before any M2 run, fix the
-   replay bug under "Known limits" and do task 28.
+   **Next: task 35 (`prompts.json`, with the group) and the GPU setup (tasks 11–15, reproduce M0).** Before any M2 run, do task 28.
    Tasks 3, 5, 6, 8 (invites, AI guideline, presentation date, cost ceiling) need no code and can be done in parallel.
 
 ## Status at a glance
@@ -54,7 +53,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
     also appears in train (reported, not filtered). Crawl years 2013–2024 all present. Optional MinHash near-duplicate check not run.
   - **Task 29 done: T3** (`results/tokenizer_stats.json`, ledger L5). Italian vs English: 0.363 vs 0.214 tokens/byte,
     2.32 vs 1.32 tokens/word, 64.0% vs 9.8% of words split. Accented letters (`è`, `à`) are two byte-tokens each.
-  - Reviews/audit of our code: one real bug found (English replay, see Known limits); 7 small items listed, not yet applied.
+  - Reviews/audit of our code: fixed the English-replay duplication bug (new test) and 7 small items (snapshot time out of throughput,
+    help path, temp-file cleanup, count of special tokens inside documents, faster/simpler T3 code, shortcut note). 14 tests pass.
 
 ## Current resources
 
@@ -82,8 +82,8 @@ It expects the Italian data folder to hold `train.bin`, `dev.bin`, `test.bin` (u
 
 Known limits:
 
-- **Bug, fix before M2:** listing the same file twice in `--english-replay` (the planned 50/25/25 mix lists L2 twice) gives each
-  entry its own reader from token 0, so every L2 batch is shown twice and counted as new. Fix: one shared reader per file path, plus a test.
+- Fixed 7 Dec: listing the same file twice in `--english-replay` used to give each entry its own reader from token 0 (every L2 batch
+  shown twice). Now one reader per file continues where it stopped; a test fails on the old code.
 
 - An interrupted run restarts from zero; there is no resume.
 - Sampled softmax is off.
@@ -116,7 +116,7 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 1. Write `VariABleS_TrackF/src/prompts.json` (fixed prompts for T4) and commit it before any run.
 2. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus, put `italian_v1` on the box.
 3. Fill in `PROPOSAL.md` with the group.
-4. Fix the English-replay bug and choose the replay slice (task 28) before M2.
+4. Choose the English replay slice (task 28) before M2.
 5. Run the pilots (learning rate, speed, memory), then M1, then M2.
 6. Evaluate (test set once), make the figures and tables, write the report, slides and demo.
 

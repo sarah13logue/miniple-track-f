@@ -1,5 +1,4 @@
 {
- "definitions": "(tokens exclude <|bos|>):\n  tokens per byte / per character, characters per token   over all kept documents\n  words              maximal runs of Unicode letters and digits (regex \\w+, without \"_\")\n  tokens per word    tokens / words (\"fertility\", Rust et al. 2021, ACL, \"How Good is Your Tokenizer?\")\n  word split rate    share of words covered by 2 or more tokens (\"continued words\", same paper)",
  "italian": {
   "file": "VariABleS_TrackF/data/italian_v1/dev.bin",
   "sha256": "6349fd931e604e3a8f5f758e0ac3208047ed8fbd436e19b6d697c6d45360b095",

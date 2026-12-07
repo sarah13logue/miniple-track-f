@@ -52,33 +52,38 @@ class ContinuePretrainingTests(unittest.TestCase):
         ids = Tokenizer.from_file(str(tok_path)).encode(text).ids
         self.assertEqual(int(lengths[ids].sum()), len(text.encode("utf-8")))
 
+    def tiny_run(self, root: Path, replay: list[str], share: str) -> tuple[list[str], Path, Path, MiniPLE]:
+        """Tiny model and data in root; returns (argv, italian dir, english dir, init model)."""
+        init = MiniPLE(MiniPLEConfig(**TINY))
+        torch.save({"model": init.state_dict(), "model_config": asdict(init.cfg)}, root / "init.pt")
+        it = root / "italian"
+        it.mkdir()
+        write_tokens(it / "train.bin", 2_000, 1)
+        write_tokens(it / "dev.bin", 200, 2)
+        (it / "metadata.json").write_text(json.dumps({
+            "format": cp.ITALIAN_FORMAT, "vocab_size": 32_768, "tokenizer_sha256": TOKENIZER_SHA256,
+            "files": {"train.bin": 2_000, "dev.bin": 200}}))
+        en = root / "english"
+        en.mkdir()
+        write_tokens(en / "val_l2.bin", 200, 3)
+        write_tokens(en / "replay.bin", 2_000, 4)
+        shutil.copy(ROOT / "baselines/validation/tokenizer.json", en / "tokenizer.json")
+        argv = ["--init-checkpoint", str(root / "init.pt"), "--italian-dir", str(it),
+                "--english-val-dir", str(en), "--out-dir", str(root / "run"), "--english-share", share,
+                *[a for spec in replay for a in ("--english-replay", str(en / spec))],
+                "--micro-batch", "2", "--grad-accum", "2", "--seq-len", str(SEQ),
+                "--total-tokens", str(8 * 32), "--warmup-tokens", "32", "--decay-tokens", "64",
+                "--eval-every-tokens", "64", "--eval-sequences", "4", "--snapshot-every-tokens", "128",
+                "--attn", "sdpa", "--loss-backend", "chunked", "--device", "cpu", "--dtype", "fp32",
+                "--price-per-hour", "0.25"]
+        return argv, it, en, init
+
     def test_tiny_run_starts_from_weights_with_exact_accounting(self):
         torch.manual_seed(0)
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            init = MiniPLE(MiniPLEConfig(**TINY))
-            torch.save({"model": init.state_dict(), "model_config": asdict(init.cfg)}, root / "init.pt")
-            it = root / "italian"
-            it.mkdir()
-            write_tokens(it / "train.bin", 2_000, 1)
-            write_tokens(it / "dev.bin", 200, 2)
-            (it / "metadata.json").write_text(json.dumps({
-                "format": cp.ITALIAN_FORMAT, "vocab_size": 32_768, "tokenizer_sha256": TOKENIZER_SHA256,
-                "files": {"train.bin": 2_000, "dev.bin": 200}}))
-            en = root / "english"
-            en.mkdir()
-            write_tokens(en / "val_l2.bin", 200, 3)
-            write_tokens(en / "replay.bin", 2_000, 4)
-            shutil.copy(ROOT / "baselines/validation/tokenizer.json", en / "tokenizer.json")
+            argv, it, en, init = self.tiny_run(root, ["replay.bin:16"], "0.25")
             out = root / "run"
-            argv = ["--init-checkpoint", str(root / "init.pt"), "--italian-dir", str(it),
-                    "--english-val-dir", str(en), "--out-dir", str(out),
-                    "--english-replay", f"{en / 'replay.bin'}:16", "--english-share", "0.25",
-                    "--micro-batch", "2", "--grad-accum", "2", "--seq-len", str(SEQ),
-                    "--total-tokens", str(8 * 32), "--warmup-tokens", "32", "--decay-tokens", "64",
-                    "--eval-every-tokens", "64", "--eval-sequences", "4", "--snapshot-every-tokens", "128",
-                    "--attn", "sdpa", "--loss-backend", "chunked", "--device", "cpu", "--dtype", "fp32",
-                    "--price-per-hour", "0.25"]
             with patch.object(cp, "validation_files", return_value=(en / "val_l2.bin", "test")), \
                     patch.object(cp, "EARLY_EVAL_TOKENS", (32, 96)):
                 cp.main(argv)
@@ -110,6 +115,27 @@ class ContinuePretrainingTests(unittest.TestCase):
             with patch.object(cp, "validation_files", return_value=(en / "val_l2.bin", "test")), \
                     self.assertRaises(FileExistsError):
                 cp.main(argv)
+
+    def test_file_listed_twice_is_read_on_not_repeated(self):
+        torch.manual_seed(0)
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            # 50% English over 16 microbatches = 8, cycling replay.bin, replay.bin: one reader must serve all 8.
+            argv, _, en, _ = self.tiny_run(root, ["replay.bin:16", "replay.bin:16"], "0.5")
+            with patch.object(cp, "validation_files", return_value=(en / "val_l2.bin", "test")):
+                cp.main(argv)
+            states = torch.load(root / "run/final.pt", weights_only=False)["loader_states"]
+            self.assertEqual(states["english_0"]["pos"], 16 + 8 * 2 * SEQ)  # read on through 8 distinct microbatches
+            self.assertNotIn("english_1", states)
+            start = json.loads((root / "run/metrics.jsonl").read_text().splitlines()[0])
+            self.assertEqual([r["microbatches"] for r in start["english_replay"]], [8])
+            # Two different offsets for one file are refused.
+            bad = [a.replace("replay.bin:16", "replay.bin:0", 1) if i == argv.index("--english-replay") + 1 else a
+                   for i, a in enumerate(argv)]
+            bad[bad.index("--out-dir") + 1] = str(root / "run2")
+            with patch.object(cp, "validation_files", return_value=(en / "val_l2.bin", "test")), \
+                    self.assertRaises(SystemExit):
+                cp.main(bad)
 
     def test_training_loop_pieces_can_overfit_one_batch(self):
         torch.manual_seed(0)

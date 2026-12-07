@@ -57,7 +57,8 @@ def package_version(name: str) -> str | None:
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--init-checkpoint", type=Path, required=True,
-                   help="Checkpoint whose model weights start the stage (e.g. baselines/50b/final_l3_mix.pt)")
+                   help="Checkpoint whose model weights start the stage "
+                        "(e.g. miniple-challenge_original/baselines/50b/final_l3_mix.pt)")
     p.add_argument("--italian-dir", type=Path, required=True,
                    help=f"Folder with train.bin, dev.bin and metadata.json (format {ITALIAN_FORMAT})")
     p.add_argument("--english-val-dir", type=Path, default=COURSE / "baselines/validation")
@@ -69,7 +70,8 @@ def parse_args(argv=None):
                    help="Fraction of microbatches taken from English replay (0 = Italian only)")
     p.add_argument("--english-replay", action="append", default=[], metavar="FILE[:OFFSET]",
                    help="Packed uint16 English stream, optionally starting at token OFFSET. "
-                        "Repeat to cycle several files in order (e.g. l2, l2, qa, style for 50/25/25)")
+                        "Repeat to cycle several files in order (e.g. l2, l2, qa, style for 50/25/25); "
+                        "a file listed twice is read on from where it stopped, never from the start again")
 
     p.add_argument("--micro-batch", type=int, default=20)
     p.add_argument("--grad-accum", type=int, default=4)
@@ -203,15 +205,22 @@ def main(argv=None):
     if n_italian * tokens_per_micro + 1 > len(it_train.tokens):
         raise SystemExit(f"train.bin has {len(it_train.tokens):,} tokens; budget needs "
                          f"{n_italian * tokens_per_micro + 1:,}")
-    replay = []
+    # One reader per file: a file listed twice continues where it stopped, so no English batch is repeated.
+    readers, replay = {}, []  # replay: the cycle order, one entry per --english-replay
     for i, spec in enumerate(args.english_replay):
         path, _, offset = spec.partition(":")
-        loader = MemmapTokenLoader(Path(path), args.micro_batch, args.seq_len, device, args.seed + 100 + i)
-        loader.reset(int(offset or 0))
-        uses = len(range(i, n_english, len(args.english_replay)))
-        if loader.pos + uses * tokens_per_micro + 1 > len(loader.tokens):
-            raise SystemExit(f"{path} is too short for {uses:,} microbatches from offset {loader.pos:,}")
-        replay.append({"file": path, "offset": loader.pos, "microbatches": uses, "loader": loader})
+        key = Path(path).resolve()
+        if key not in readers:
+            loader = MemmapTokenLoader(Path(path), args.micro_batch, args.seq_len, device, args.seed + 100 + len(readers))
+            loader.reset(int(offset or 0))
+            readers[key] = {"file": path, "offset": loader.pos, "microbatches": 0, "loader": loader}
+        elif int(offset or 0) != readers[key]["offset"]:
+            raise SystemExit(f"{path} is listed with two different offsets; give each file one offset")
+        readers[key]["microbatches"] += len(range(i, n_english, len(args.english_replay)))
+        replay.append(readers[key])
+    for r in readers.values():
+        if r["offset"] + r["microbatches"] * tokens_per_micro + 1 > len(r["loader"].tokens):
+            raise SystemExit(f"{r['file']} is too short for {r['microbatches']:,} microbatches from offset {r['offset']:,}")
 
     # Fixed evaluation sets, scored with the reference evaluate().
     en_val_path, en_val_sha = validation_files(args.english_val_dir)
@@ -244,7 +253,8 @@ def main(argv=None):
                 init_checkpoint_sha256=init_sha, git_revision=git_revision(),
                 model_config=asdict(raw_model.cfg), parameters=raw_model.num_parameters(),
                 schedule=schedule, italian_metadata=it_meta,
-                english_replay=[{k: v for k, v in r.items() if k != "loader"} for r in replay],
+                english_replay=[{k: v for k, v in r.items() if k != "loader"} for r in readers.values()],
+                english_replay_cycle=args.english_replay,
                 english_val_sha256=en_val_sha, eval_targets=targets, eval_bytes=eval_bytes,
                 device=str(device), torch_version=torch.__version__,
                 versions={n: package_version(n) for n in ("torch", "numpy", "flash_attn", "liger_kernel")},
@@ -335,14 +345,16 @@ def main(argv=None):
         if done % eval_every == 0 or done in early_eval_steps or done == total_steps:
             window_start += run_eval(done)  # keep eval time out of tokens_per_second
         if snap_every and done % snap_every == 0 and done < total_steps:  # final.pt covers the end
+            t0 = time.perf_counter()
             snapshot(done)
+            window_start += time.perf_counter() - t0  # keep snapshot time out of tokens_per_second
 
     assert counters["italian"] == n_italian * tokens_per_micro
     assert counters["english"] == n_english * tokens_per_micro
     final = args.out_dir / "final.pt"
     save_checkpoint(final, raw_model, optimizer, total_steps - 1,
                     {"italian_train": it_train.state_dict(),
-                     **{f"english_{i}": r["loader"].state_dict() for i, r in enumerate(replay)}},
+                     **{f"english_{i}": r["loader"].state_dict() for i, r in enumerate(readers.values())}},
                     args, schedule, scaler)
     hours = (time.time() - t_start) / 3600
     log_metrics(args.out_dir, "complete", step=total_steps, tokens=total_steps * tokens_per_step,

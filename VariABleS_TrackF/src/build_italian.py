@@ -138,11 +138,14 @@ def main(argv=None):
     order, split = assign_splits(doc_tokens, {"test": args.test_tokens, "dev": args.dev_tokens}, args.seed)
     totals = {name: int(doc_tokens[order[split == i]].sum()) for i, name in enumerate(SPLITS)}
     if totals["train"] < args.min_train_tokens:
+        scratch.unlink()  # don't leave ~2 GB behind in a folder nobody can use
         raise ValueError(f"Train has {totals['train']:,} tokens, below --min-train-tokens {args.min_train_tokens:,}; "
                          "download more row groups (same seed) into a new slice folder")
 
     # Pass 2: copy documents into the split files in shuffled order.
     src = np.memmap(scratch, dtype=np.uint16, mode="r")
+    # Literal special-token text inside a page (e.g. "<|bos|>") becomes the real token, as in the course's English data.
+    specials_inside = int(np.isin(src, list(tok.get_added_tokens_decoder())).sum()) - len(lengths)
     files = {}
     for i, name in enumerate(SPLITS):
         path = args.out_dir / f"{name}.bin"
@@ -195,6 +198,7 @@ def main(argv=None):
             "filters": "none beyond FineWeb-2; no rehydration",
         },
         "checks": {"no_shared_ids_or_text_between_splits": True,
+                   "special_tokens_inside_documents": specials_inside,
                    "share_of_docs_whose_site_is_in_train": site_overlap},
         "slice_stats": {
             "dump_years": dict(sorted(Counter(d[8:12] for d in dumps).items())),

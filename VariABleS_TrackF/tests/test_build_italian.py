@@ -23,6 +23,7 @@ WORDS = "casa gatto mare sole luna strada libro tempo città amico notte fiume".
 def make_slice(folder: Path, n: int = 300) -> list[str]:
     rng = np.random.default_rng(0)
     texts = [" ".join(rng.choice(WORDS, rng.integers(5, 60))) + f" documento {i}." for i in range(n)]
+    texts[7] += " <|bos|>"  # literal special-token text inside one page
     texts += [texts[3], "  " + texts[5].replace(" ", "\n  ") + " ", "", "   "]  # exact dup, whitespace dup, 2 empty
     t = pa.table({"text": texts, "id": [f"id{i}" for i in range(len(texts))],
                   "url": [f"https://www.site{i % 40}.it/p{i}" for i in range(len(texts))],
@@ -59,6 +60,7 @@ class BuildItalian(unittest.TestCase):
         self.assertGreaterEqual(meta["files"]["test.bin"], 800)
         self.assertGreaterEqual(meta["files"]["dev.bin"], 800)
         self.assertEqual(sum(meta["documents"].values()), 300)
+        self.assertEqual(meta["checks"]["special_tokens_inside_documents"], 1)
 
         docs = pq.read_table(self.d / "out/documents.parquet").to_pandas()
         self.assertEqual(docs["id"].nunique(), 300)  # each kept document in exactly one split
@@ -88,6 +90,7 @@ class BuildItalian(unittest.TestCase):
     def test_too_little_train_fails(self):
         with self.assertRaises(ValueError):
             self.build(min_train_tokens=10**9)
+        self.assertFalse((self.d / "out/all_tokens.tmp").exists())  # no 2 GB leftover
 
 
 if __name__ == "__main__":
