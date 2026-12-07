@@ -115,8 +115,8 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 
 1. Write `VariABleS_TrackF/src/prompts.json` (fixed prompts for T4) and commit it before any run.
 2. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus, put `italian_v1` on the box.
-4. Fix the English-replay bug and choose the replay slice (task 28) before M2.
 3. Fill in `PROPOSAL.md` with the group.
+4. Fix the English-replay bug and choose the replay slice (task 28) before M2.
 5. Run the pilots (learning rate, speed, memory), then M1, then M2.
 6. Evaluate (test set once), make the figures and tables, write the report, slides and demo.
 
