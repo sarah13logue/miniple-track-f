@@ -91,3 +91,29 @@ Our need is ~1B tokens (largest run ~500M + pilots + headroom; dev and test ≥ 
 5. **No extra quality filter** for the first version: FineWeb-2's filters are already tuned per language. Any extra filter would be a second variable.
 6. The official FineWeb-2 test split is an alternative source for dev/test, but the card does not say whether it was deduplicated
    against train. Use it only after an exact-hash overlap check; otherwise keep our own split (simpler).
+
+## Task 21: proposed slice (7 Dec, awaiting group OK)
+
+Extra facts measured on 7 Dec (parquet footers of 6 files across all prefixes; 700 sampled rows):
+
+- Every row group holds **1,000 documents** (~1–2 MB compressed, ~3 MB of text). The train split has ~239,000 row groups.
+- A row group is not one website: each block of 100 sampled rows had 92–98 different sites.
+- `continue_pretraining.py` evaluates dev on 128 × 2048 = 262,144 tokens, the same protocol as the English validation.
+  The course built its English validation with 5M tokens (`prepare_data.py --val-tokens`) and evaluates the first 262k.
+
+| # | Choice | Proposal | Why |
+|---|---|---|---|
+| 1 | Source | FineWeb-2 `ita_Latn` train, revision `af9c133` | decided 6 Dec |
+| 2 | Sampling unit | **700 row groups** (700,000 documents) drawn uniformly without replacement from all row groups of all 85 train files, `numpy.random.default_rng(1337)` | covers every crawl year and cluster size; ~960M tokens (**estimate**), ~1 GB download |
+| 3 | Columns kept | `text`, `id`, `url`, `dump`, `minhash_cluster_size`, `language_score` | text plus provenance and slice statistics |
+| 4 | Filters | none beyond FineWeb-2's; drop empty texts only | an extra filter would be a second variable |
+| 5 | Rehydration | none: each document once | simple token accounting and leakage checks |
+| 6 | Deduplication | exact: SHA256 of text after Unicode NFC and whitespace collapsing, before the split; keep the first copy | required by our rules; expected to remove very little |
+| 7 | Split | shuffle documents (seed 1337), then fill **test ≥ 5M tokens**, then **dev ≥ 5M tokens**, the rest is **train** (expected ~950M; must be ≥ 800M) | mirrors the course's 5M validation; dev/test drawn from the same distribution as train |
+| 8 | Train order | the same shuffled document order | no blocks of one crawl year in a row |
+| 9 | Token budget headroom | train ≥ 800M = 1.6 × the largest planned run (500M); pilots, M1 and M2 each read train from the start, never reusing data within a run | M1 and M2 then see the same Italian documents in the same order |
+| 10 | FineWeb-2's own test file | not used | the card does not say if it is deduplicated against train |
+| 11 | Reported, not filtered | crawl-dump distribution, `minhash_cluster_size` distribution, share of test documents whose website also appears in train | lets the report discuss representativeness and site overlap honestly |
+
+Effect if the estimate is off: the download script stops with an error if train ends up below 800M tokens. We would then draw more
+row groups with the same seed, which extends the slice without changing the documents already chosen.
