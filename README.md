@@ -17,6 +17,7 @@ Our group's work for the MiniPLE challenge (Fundamentals of Data Science, Sapien
 | `VariABleS_TrackF/submission/EXPERIMENT_LEDGER.md` | Every run and check, including failed pilots, with cost |
 | `VariABleS_TrackF/submission/AI_USE_LOG.md` | Record of AI assistance |
 | `VariABleS_TrackF/src/download_italian.py` | Downloads the decided FineWeb-2 Italian slice (pinned revision, seeded row groups) with a provenance manifest |
+| `VariABleS_TrackF/src/build_italian.py` | Dedups, splits by document, tokenizes and packs the slice into `train/dev/test.bin` + `metadata.json` (format `track_f_italian_v1`) with leakage checks |
 | `VariABleS_TrackF/src/continue_pretraining.py` | New training stage from the 50B weights: fresh optimizer/schedule, Italian + optional English replay, joint Italian/English evaluation |
 | `VariABleS_TrackF/tests/` | CPU tests for our code |
 | `miniple-challenge_original/` | The course repository, unchanged (submodule) |
