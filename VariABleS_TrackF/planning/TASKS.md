@@ -60,7 +60,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | 26 | Leakage checks: no document in two splits; no exact duplicates across splits; optional near-duplicate check (e.g. MinHash) | 25 | Sarah + AI | doing | | |
 | 27 | CPU tests for the data pipeline (dedup, split disjointness, packing format readable by `continue_pretraining.py`) | 25 | Sarah + AI | doing | | |
 | 28 | Choose the English replay slice (files, offsets, 50/25/25 cooldown mix or L2 only) and record it; check the slice has no duplicates with the frozen English validation | 16 | | todo | | |
-| 29 | Tokenizer statistics (**T3**, required): tokens per character and per byte, characters per token, document length in tokens (median, mean), number of documents, word split rate; Italian vs English; script committed | 25 | | todo | | |
+| 29 | Tokenizer statistics (**T3**, required): tokens per character and per byte, characters per token, document length in tokens (median, mean), number of documents, word split rate; Italian vs English; script committed | 25 | Sarah + AI | doing | | |
 | 30 | (Optional, **F5**) plot of the tokens-per-word distribution, Italian vs English | 29 | | todo | | |
 
 ## Evaluation tools and M0 baselines (target: 10 Dec)
