@@ -23,7 +23,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 - M0 English CE **not yet reproduced** on our GPU (this is the next GPU milestone).
 - GPU spend so far: under $0.05 (plus storage while the instance is stopped).
 - In progress: task 31 (Italian benchmarks), research done, **waiting for the group's OK** on `benchmarks.md`. No job is running.
-- Repo access: `sarah13logue` and `vtrbrb` have push rights; `Bokata1`'s invite is pending; the 4th teammate is not invited yet (task 3).
+- Repo access: `sarah13logue`, `vtrbrb` and `Bokata1` have push rights; `adecocco`'s invite is pending (task 3).
 
 ## Done
 
@@ -138,7 +138,7 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 
 - Presentation date: not yet known (task 6).
 - Exact wording of the course's new AI guideline: to paste into `AI_USE_LOG.md` (task 5).
-- Teammates: `Bokata1` must accept the invite; the 4th teammate still needs one (task 3, Settings → Collaborators).
+- Teammates: `adecocco` must accept the invite (task 3).
 - Does the group accept the benchmark set in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 33, 44, MinHash)?
 - Group cost ceiling and how to split it (task 8).
 - What the FineWeb-2 file prefixes `000`–`004` mean (not documented; only matters if we sample by prefix).

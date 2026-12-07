@@ -26,7 +26,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 |---|---|---|---|---|---|---|
 | 1 | Clone course repo at `99aa2da`; `check_starter.py` and `verify_artifacts.py --checkpoints none` pass | — | Sarah | done | Sarah + AI, 5 Dec | ledger row 0 |
 | 2 | Private group repo with course repo as `upstream` (push disabled) | 1 | Sarah | done | Sarah + AI, 5 Dec | github.com/sarah13logue/miniple-track-f |
-| 3 | Invite the 3 teammates (repo → Settings → Collaborators); each accepts | 2 | Sarah | todo | | |
+| 3 | Invite the 3 teammates (repo → Settings → Collaborators); each accepts | 2 | Sarah | doing | | all 3 invited; `vtrbrb`, `Bokata1` accepted 7 Dec; `adecocco` pending |
 | 4 | Tracking files: AI log, ledger, proposal draft, README, fixed/dynamic context, this list | 2 | Sarah | done | Sarah + AI, 5 Dec | `track_f/` |
 | 5 | Get the exact wording of the course's current AI guideline; paste it into `AI_USE_LOG.md` | — | | todo | | |
 | 6 | Find the presentation date; add it to `dynamic_context.md` | — | | todo | | |
