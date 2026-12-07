@@ -52,7 +52,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
 | 20 | Research FineWeb-2 `ita_Latn`: size, licence (ODC-By 1.0), file layout, revision hash to pin, fields available (URL, language score) | — | Sarah + AI | done | Sarah + AI, 6 Dec | `planning/data_research.md` |
-| 21 | Decide the slice and filters: source files, document count, a token target with headroom (train ≥ largest budget + pilots; dev and test ≥ 262,145 tokens each, larger is better for test); any quality filter | 20 | | todo | | |
+| 21 | Decide the slice and filters: source files, document count, a token target with headroom (train ≥ largest budget + pilots; dev and test ≥ 262,145 tokens each, larger is better for test); any quality filter | 20 | Sarah + AI | doing | | |
 | 22 | Download script in `VariABleS_TrackF/src/` (pinned revision, bounded slice, provenance manifest with file names and hashes) | 21 | | todo | | |
 | 23 | Exact deduplication (hash of normalised text) **before** splitting; record documents removed | 22 | | todo | | |
 | 24 | Split by whole document into train/dev/test with a fixed seed; shuffle train document order; record document and token counts | 23 | | todo | | |
