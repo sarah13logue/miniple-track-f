@@ -55,6 +55,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   - **Task 29 done: T3** (`results/tokenizer_stats.json`, ledger L5). Italian vs English: 0.363 vs 0.214 tokens/byte,
     2.32 vs 1.32 tokens/word, 64.0% vs 9.8% of words split. Accented letters (`è`, `à`) are two byte-tokens each.
   - Task 31 research: candidate Italian benchmarks in the pinned harness, sizes, licences, revisions → `benchmarks.md` (proposal).
+  - Started rough drafts of the report (`submission/REPORT.md`, course template) and the slides (`submission/SLIDES.md`), with
+    `[TODO #NN]` placeholders tied to tasks and `Owners:` lines per section. Tasks may now have several owners (rules in `TASKS.md`).
   - Reviews/audit of our code: fixed the English-replay duplication bug (new test) and 7 small items (snapshot time out of throughput,
     help path, temp-file cleanup, count of special tokens inside documents, faster/simpler T3 code, shortcut note). 14 tests pass.
 

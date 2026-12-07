@@ -4,7 +4,9 @@ Everything needed to finish the project, in order. Rules and background are in `
 
 ## How to use this list
 
-1. **Before starting a task:** `git pull`, put your name in **Owner** and set **Status** to `doing`. Commit and push right away (`git commit -am "TASKS: #11 doing"`), so nobody else picks the same task.
+1. **Before starting a task:** `git pull`, add your name to **Owner** and set **Status** to `doing`. Commit and push right away (`git commit -am "TASKS: #11 doing"`).
+   **Several people can own one task:** list all names (`Name1, Name2`). If a task already has an owner, add yourself and agree in the group chat who does which part.
+   For the report (54) and slides (58), also put your name on the `Owners:` line of each section you take in `submission/REPORT.md` / `submission/SLIDES.md`.
 2. **When it is finished:** set **Status** to `done` and fill in **Done (who, date)**. In **Evidence**, write where the proof is: a commit hash, a ledger row (`L3`), or a file.
 3. **If you are stuck,** set `blocked` and write why in Evidence.
 4. Commit the task-list update together with the work itself, then update `dynamic_context.md` at the end of the session.
@@ -12,7 +14,7 @@ Everything needed to finish the project, in order. Rules and background are in `
 
 Statuses: `todo`, `doing`, `blocked`, `done`.
 
-- **Who:** write first names. "+ AI" marks AI-assisted work, which also needs a row in `AI_USE_LOG.md`.
+- **Who:** first names, comma-separated when several people share a task. "+ AI" marks AI-assisted work, which also needs a row in `AI_USE_LOG.md`.
 - **Due:** target dates from the plan. If time runs short, cut M2 (43), never M0 vs M1.
 - **Depends on:** what must be `done` first.
 
@@ -115,11 +117,11 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 54 | Report from `templates/REPORT.md`: question, method, control, results, ablation, interpretation, limitations, references with exact versions | 53 | | todo | | |
+| 54 | Report from `templates/REPORT.md`: question, method, control, results, ablation, interpretation, limitations, references with exact versions (rough draft with placeholders: `submission/REPORT.md`; claim sections there) | 53 | | todo | | |
 | 55 | `result.json` from `templates/result.json` | 52 | | todo | | |
 | 56 | Final checkpoints with SHA256 and loading instructions, uploaded to the course's artifact storage (not Git) | 42, 43 | | todo | | |
 | 57 | Raw evidence: all `metrics.jsonl`, evaluation JSON, data manifests, ledger with total GPU-hours and cost | 45–49 | | todo | | |
-| 58 | Slides: hypothesis, setup, F1/F2/F4, T1, one failure case | 50–52 | | todo | | |
+| 58 | Slides: hypothesis, setup, F1/F2/F4, T1, one failure case (outline with placeholders: `submission/SLIDES.md`; claim slides there) | 50–52 | | todo | | |
 | 59 | Demo: one reproducible evaluation command and one meaningful failure case, with fixed prompts and settings | 49 | | todo | | |
 | 60 | Reproducibility check: fresh clone, run the tests, follow the README commands; fix anything missing | 54–57 | | todo | | |
 | 61 | AI use: `AI_USE_LOG.md` complete; acknowledgement section in the report | — | | todo | | |
