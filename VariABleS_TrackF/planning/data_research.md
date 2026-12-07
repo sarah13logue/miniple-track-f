@@ -104,7 +104,7 @@ Extra facts measured on 7 Dec (parquet footers of 6 files across all prefixes; 7
 | # | Choice | Proposal | Why |
 |---|---|---|---|
 | 1 | Source | FineWeb-2 `ita_Latn` train, revision `af9c133` | decided 6 Dec |
-| 2 | Sampling unit | **700 row groups** (700,000 documents) drawn uniformly without replacement from all row groups of all 85 train files, `numpy.random.default_rng(1337)` | covers every crawl year and cluster size; ~960M tokens (**estimate**), ~1 GB download |
+| 2 | Sampling unit | **700 row groups** (700,000 documents) = the first 700 entries of `numpy.random.default_rng(1337).permutation(N)` over all N row groups of all 85 train files (listed in file-name order) | covers every crawl year and cluster size; ~960M tokens (**estimate**), ~1 GB download |
 | 3 | Columns kept | `text`, `id`, `url`, `dump`, `minhash_cluster_size`, `language_score` | text plus provenance and slice statistics |
 | 4 | Filters | none beyond FineWeb-2's; drop empty texts only | an extra filter would be a second variable |
 | 5 | Rehydration | none: each document once | simple token accounting and leakage checks |
@@ -115,5 +115,5 @@ Extra facts measured on 7 Dec (parquet footers of 6 files across all prefixes; 7
 | 10 | FineWeb-2's own test file | not used | the card does not say if it is deduplicated against train |
 | 11 | Reported, not filtered | crawl-dump distribution, `minhash_cluster_size` distribution, share of test documents whose website also appears in train | lets the report discuss representativeness and site overlap honestly |
 
-Effect if the estimate is off: the download script stops with an error if train ends up below 800M tokens. We would then draw more
-row groups with the same seed, which extends the slice without changing the documents already chosen.
+Effect if the estimate is off: the download script stops with an error if train ends up below 800M tokens. We would then take the next
+row groups of the same permutation, which extends the slice without changing the documents already chosen.
