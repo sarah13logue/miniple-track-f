@@ -3,7 +3,7 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 7 Dec 2026 (Sarah + AI)
+**Last updated:** 7 Dec 2026, end of session (Sarah + AI)
 
 ## Pick up here
 
@@ -14,13 +14,16 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
    **Next: start the GPU (task 11, a group member does this) and set it up (12–15, reproduce M0).** With the group: confirm the
    Italian benchmarks (`benchmarks.md`, task 31) and write `prompts.json` (task 35). Before any M2 run, do task 28.
    Tasks 3, 5, 6, 8 (invites, AI guideline, presentation date, cost ceiling) need no code and can be done in parallel.
+5. **Everyone:** the report and slide drafts are `VariABleS_TrackF/submission/REPORT.md` and `SLIDES.md`. Put your name on the
+   `Owners:` line of the sections you will write (several names are fine); find open gaps with `grep -n TODO` on either file.
 
 ## Status at a glance
 
 - Phase: **setup**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU. No GPU work yet.
 - M0 English CE **not yet reproduced** on our GPU (this is the next GPU milestone).
 - GPU spend so far: under $0.05 (plus storage while the instance is stopped).
-- Nothing is in progress: no task is `doing`, no job is running.
+- In progress: task 31 (Italian benchmarks), research done, **waiting for the group's OK** on `benchmarks.md`. No job is running.
+- Repo access: `sarah13logue` and `vtrbrb` have push rights; `Bokata1`'s invite is pending; the 4th teammate is not invited yet (task 3).
 
 ## Done
 
@@ -59,6 +62,9 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
     `[TODO #NN]` placeholders tied to tasks and `Owners:` lines per section. Tasks may now have several owners (rules in `TASKS.md`).
   - Reviews/audit of our code: fixed the English-replay duplication bug (new test) and 7 small items (snapshot time out of throughput,
     help path, temp-file cleanup, count of special tokens inside documents, faster/simpler T3 code, shortcut note). 14 tests pass.
+  - Fixed the replay test so it checks its own error message ("two different offsets"), not just any exit.
+  - AI recommendation, **not yet agreed by the group:** drop optional tasks 30 (F5 plot), 33 (per-question English results; SE from
+    totals is enough) and 44 (extra replay shares / second seed) unless time is left, and skip the optional MinHash check in task 26.
 
 ## Current resources
 
@@ -86,12 +92,11 @@ It expects the Italian data folder to hold `train.bin`, `dev.bin`, `test.bin` (u
 
 Known limits:
 
-- Fixed 7 Dec: listing the same file twice in `--english-replay` used to give each entry its own reader from token 0 (every L2 batch
-  shown twice). Now one reader per file continues where it stopped; a test fails on the old code.
-
 - An interrupted run restarts from zero; there is no resume.
 - Sampled softmax is off.
 - One extra GPU sync per update; measure it in the first pilot before changing anything.
+- (Fixed 7 Dec) Listing the same file twice in `--english-replay` used to give each entry its own reader from token 0 (every L2 batch
+  shown twice). Now one reader per file continues where it stopped; a test fails on the old code.
 
 ## Decisions made
 
@@ -105,6 +110,8 @@ Known limits:
 | 6 Dec | Top level = `README.md` + `VariABleS_TrackF/` (our work) + `miniple-challenge_original/` (course repo as submodule) | clean top level; course stays unchanged and updates are a submodule bump |
 | 6 Dec | Italian source: FineWeb-2 `ita_Latn` at revision `af9c133` | pinned, permissive licence, already filtered and deduplicated per language |
 | 7 Dec | Italian slice (task 21): first 700 row groups of a seed-1337 permutation over all train row groups; no extra filter, no rehydration; exact dedup; split by document into test ≥ 5M, dev ≥ 5M, train the rest (≥ 800M tokens). Full table in `data_research.md` | representative of all crawl years; room for runs up to 1.6× the planned 500M; dev/test mirror the course's 5M validation |
+| 7 Dec | Report and slides are drafted in the repo as Markdown (`submission/REPORT.md`, `SLIDES.md`) with `[TODO #NN]` placeholders tied to tasks | everyone can edit, versioned, numbers traceable to a task; turned into real slides at the end (task 58) |
+| 7 Dec | A task or section can have several owners (`Name1, Name2`) | the whole group writes the report and slides |
 
 ## Open decisions (settle in the proposal or the pilots)
 
@@ -124,12 +131,14 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 3. Fill in `PROPOSAL.md` with the group.
 4. Choose the English replay slice (task 28) before M2.
 5. Run the pilots (learning rate, speed, memory), then M1, then M2.
-6. Evaluate (test set once), make the figures and tables, write the report, slides and demo.
+6. Evaluate (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
+   Sections that need no results (method, data, T3) can be written now.
 
 ## Open questions
 
 - Presentation date: not yet known (task 6).
 - Exact wording of the course's new AI guideline: to paste into `AI_USE_LOG.md` (task 5).
-- Teammates: invited to the GitHub repo? (task 3, Settings → Collaborators.)
+- Teammates: `Bokata1` must accept the invite; the 4th teammate still needs one (task 3, Settings → Collaborators).
+- Does the group accept the benchmark set in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 33, 44, MinHash)?
 - Group cost ceiling and how to split it (task 8).
 - What the FineWeb-2 file prefixes `000`–`004` mean (not documented; only matters if we sample by prefix).
