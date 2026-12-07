@@ -92,7 +92,7 @@ Our need is ~1B tokens (largest run ~500M + pilots + headroom; dev and test ≥ 
 6. The official FineWeb-2 test split is an alternative source for dev/test, but the card does not say whether it was deduplicated
    against train. Use it only after an exact-hash overlap check; otherwise keep our own split (simpler).
 
-## Task 21: proposed slice (7 Dec, awaiting group OK)
+## Task 21: decided slice (7 Dec, Sarah for the group)
 
 Extra facts measured on 7 Dec (parquet footers of 6 files across all prefixes; 700 sampled rows):
 
