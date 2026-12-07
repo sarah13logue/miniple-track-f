@@ -54,11 +54,11 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | 20 | Research FineWeb-2 `ita_Latn`: size, licence (ODC-By 1.0), file layout, revision hash to pin, fields available (URL, language score) | — | Sarah + AI | done | Sarah + AI, 6 Dec | `planning/data_research.md` |
 | 21 | Decide the slice and filters: source files, document count, a token target with headroom (train ≥ largest budget + pilots; dev and test ≥ 262,145 tokens each, larger is better for test); any quality filter | 20 | Sarah + AI | done | Sarah + AI, 7 Dec | `planning/data_research.md` (task 21 table) |
 | 22 | Download script in `VariABleS_TrackF/src/` (pinned revision, bounded slice, provenance manifest with file names and hashes) | 21 | Sarah + AI | doing | | |
-| 23 | Exact deduplication (hash of normalised text) **before** splitting; record documents removed | 22 | | todo | | |
-| 24 | Split by whole document into train/dev/test with a fixed seed; shuffle train document order; record document and token counts | 23 | | todo | | |
-| 25 | Tokenize with the frozen tokenizer, `<\|bos\|>` before each document (as `prepare_data.py` does); pack as uint16 `train.bin`/`dev.bin`/`test.bin` in a new `data/` folder; write `metadata.json` (`track_f_italian_v1`) and SHA256s | 24 | | todo | | |
-| 26 | Leakage checks: no document in two splits; no exact duplicates across splits; optional near-duplicate check (e.g. MinHash) | 25 | | todo | | |
-| 27 | CPU tests for the data pipeline (dedup, split disjointness, packing format readable by `continue_pretraining.py`) | 25 | | todo | | |
+| 23 | Exact deduplication (hash of normalised text) **before** splitting; record documents removed | 22 | Sarah + AI | doing | | |
+| 24 | Split by whole document into train/dev/test with a fixed seed; shuffle train document order; record document and token counts | 23 | Sarah + AI | doing | | |
+| 25 | Tokenize with the frozen tokenizer, `<\|bos\|>` before each document (as `prepare_data.py` does); pack as uint16 `train.bin`/`dev.bin`/`test.bin` in a new `data/` folder; write `metadata.json` (`track_f_italian_v1`) and SHA256s | 24 | Sarah + AI | doing | | |
+| 26 | Leakage checks: no document in two splits; no exact duplicates across splits; optional near-duplicate check (e.g. MinHash) | 25 | Sarah + AI | doing | | |
+| 27 | CPU tests for the data pipeline (dedup, split disjointness, packing format readable by `continue_pretraining.py`) | 25 | Sarah + AI | doing | | |
 | 28 | Choose the English replay slice (files, offsets, 50/25/25 cooldown mix or L2 only) and record it; check the slice has no duplicates with the frozen English validation | 16 | | todo | | |
 | 29 | Tokenizer statistics (**T3**, required): tokens per character and per byte, characters per token, document length in tokens (median, mean), number of documents, word split rate; Italian vs English; script committed | 25 | | todo | | |
 | 30 | (Optional, **F5**) plot of the tokens-per-word distribution, Italian vs English | 29 | | todo | | |
