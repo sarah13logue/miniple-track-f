@@ -53,7 +53,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 |---|---|---|---|---|---|---|
 | 20 | Research FineWeb-2 `ita_Latn`: size, licence (ODC-By 1.0), file layout, revision hash to pin, fields available (URL, language score) | — | Sarah + AI | done | Sarah + AI, 6 Dec | `planning/data_research.md` |
 | 21 | Decide the slice and filters: source files, document count, a token target with headroom (train ≥ largest budget + pilots; dev and test ≥ 262,145 tokens each, larger is better for test); any quality filter | 20 | Sarah + AI | done | Sarah + AI, 7 Dec | `planning/data_research.md` (task 21 table) |
-| 22 | Download script in `VariABleS_TrackF/src/` (pinned revision, bounded slice, provenance manifest with file names and hashes) | 21 | | todo | | |
+| 22 | Download script in `VariABleS_TrackF/src/` (pinned revision, bounded slice, provenance manifest with file names and hashes) | 21 | Sarah + AI | doing | | |
 | 23 | Exact deduplication (hash of normalised text) **before** splitting; record documents removed | 22 | | todo | | |
 | 24 | Split by whole document into train/dev/test with a fixed seed; shuffle train document order; record document and token counts | 23 | | todo | | |
 | 25 | Tokenize with the frozen tokenizer, `<\|bos\|>` before each document (as `prepare_data.py` does); pack as uint16 `train.bin`/`dev.bin`/`test.bin` in a new `data/` folder; write `metadata.json` (`track_f_italian_v1`) and SHA256s | 24 | | todo | | |
