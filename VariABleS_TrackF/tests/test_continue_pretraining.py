@@ -134,7 +134,7 @@ class ContinuePretrainingTests(unittest.TestCase):
                    for i, a in enumerate(argv)]
             bad[bad.index("--out-dir") + 1] = str(root / "run2")
             with patch.object(cp, "validation_files", return_value=(en / "val_l2.bin", "test")), \
-                    self.assertRaises(SystemExit):
+                    self.assertRaisesRegex(SystemExit, "two different offsets"):
                 cp.main(bad)
 
     def test_training_loop_pieces_can_overfit_one_batch(self):
