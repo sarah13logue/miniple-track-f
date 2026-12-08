@@ -165,7 +165,7 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 2. When decisions are in: rent a fresh GPU and redo the setup (see Current resources), then run M1.
 3. Review and agree the draft `PROPOSAL.md` with the group (task 38).
 4. Choose the English replay slice (task 28) before M2.
-5. Run the pilots (learning rate, speed, memory), then M1, then M2.
+5. Pilots done (L12-L14): group picks the LR, then M1, then M2.
 6. Evaluate (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
    Sections that need no results (method, data, T3) can be written now.
 
