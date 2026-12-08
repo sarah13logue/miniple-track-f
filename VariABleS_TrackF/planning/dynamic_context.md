@@ -40,7 +40,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   M1/M2 (AI suggestion: 0.3×), plus budget and replay share; record in `PROPOSAL.md`.
 - **M0 English benchmarks on our GPU (L15):** HellaSwag 39.07%, PIQA 67.52%, ARC-E 58.38%, ARC-C 27.90%, all within 1 SE of the
   course's numbers. `results/m0/english_benchmarks.json`.
-- GPU spend so far: under $0.05 (plus storage while the instance is stopped).
+- GPU spend so far: about $0.50 (ledger totals). No instance is rented now.
 - In progress, **waiting for the group's OK**: task 31 (Italian benchmarks, `benchmarks.md`) and task 35 (`prompts.json`, 9 prompts;
   Sarah is checking with the group 8 Dec). No job is running.
 - Repo access: all four (`sarah13logue`, `vtrbrb`, `Bokata1`, `adecocco`) have push rights (task 3 done 8 Dec).
@@ -100,15 +100,13 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 ## Current resources
 
-- **Vast.ai instance 64793363** (rented 8 Dec by Sarah): 1× RTX 3090, 150 GB disk, Sweden, machine 152460, reliability 99.5%,
-  $0.323/h running (storage ~$0.07/h), image `vastai/base-image` (NVIDIA CUDA template), Max CUDA 13.2, 6 CPU cores, 32 GB RAM.
-  - The SSH port may change on restart; copy the SSH command fresh each time (8 Dec: `ssh -p 23317 root@194.14.47.19`).
-  - **On the box** (`/root/miniple-track-f`, copied from the Mac with rsync at `d922071`; no GitHub login on the box): course venv
-    `miniple-challenge_original/.venv` (use it for everything), 50B checkpoint, verified 3B corpus, `VariABleS_TrackF/data/italian_v1`,
-    pilot runs in `VariABleS_TrackF/runs/` (metrics also copied to `results/runs/`). To update code: rsync again from the Mac.
-  - Lesson (8 Dec): the old instance 64304466 could not restart because its GPU had been taken by another renter ("Scheduling…",
-    could last hours to weeks); it was empty, so we rented this one instead. A stopped instance can always lose its GPU: keep the
-    setup a short list of commands so a fresh instance can be ready quickly.
+- **No GPU instance right now.** Instance 64793363 (RTX 3090, Sweden, $0.323/h) was destroyed by Sarah on 8 Dec after the pilots and
+  M0 benchmarks; all results needed are in `results/` and in git. Lost (not needed): smoke and pilot checkpoints, downloads.
+  - Next session: rent a fresh 3090 and redo the setup (ledger L6-L9): rsync code from the Mac (no GitHub login on the box), course
+    venv `miniple-challenge_original/.venv`, 50B checkpoint, 3B corpus, rebuild `italian_v1` and check hashes against
+    `results/italian_v1/metadata.json`, reproduce M0 CE ≈ 2.7997. Always train with `--compile`.
+  - Lesson (8 Dec): a stopped instance can lose its GPU to another renter ("Scheduling…" for hours to weeks), and storage costs
+    ~$0.07/h, so destroy between sessions and keep the setup a short list of commands.
 - Local Mac (Sarah): `.venv` at the repo root (CPU PyTorch) for running tests; not used for training.
   - Holds the built Italian data in `VariABleS_TrackF/data/` (3.4 GB with the slice). The GPU box needs it too: rebuild there with the
     same two commands (deterministic; compare hashes with `results/italian_v1/metadata.json`) or copy `italian_v1/` (1.7 GB).
@@ -164,7 +162,7 @@ Known limits:
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
 1. Review and freeze the draft `VariABleS_TrackF/src/prompts.json` (task 35) before any adaptation run.
-2. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus, put `italian_v1` on the box.
+2. When decisions are in: rent a fresh GPU and redo the setup (see Current resources), then run M1.
 3. Review and agree the draft `PROPOSAL.md` with the group (task 38).
 4. Choose the English replay slice (task 28) before M2.
 5. Run the pilots (learning rate, speed, memory), then M1, then M2.
