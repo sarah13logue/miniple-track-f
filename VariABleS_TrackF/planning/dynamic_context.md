@@ -13,12 +13,13 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 4. **The Italian data is built** (`VariABleS_TrackF/data/italian_v1/`, not in git; provenance in `VariABleS_TrackF/results/italian_v1/`).
    **Next: start the GPU (task 11, a group member does this) and set it up (12–15, reproduce M0).** With the group: confirm the
    Italian benchmarks (`benchmarks.md`, task 31) and freeze the draft `prompts.json` (task 35, group reviewing 8 Dec). Before any M2 run, do task 28.
-   Tasks 5, 6, 8, 9 (AI guideline, presentation date, cost ceiling, each teammate clones and runs the tests) need no code and can be done in parallel.
+   Tasks 5, 8, 9 (AI guideline, cost ceiling, each teammate clones and runs the tests) need no code and can be done in parallel.
 5. **Everyone:** the report and slide drafts are `VariABleS_TrackF/submission/REPORT.md` and `SLIDES.md`. Put your name on the
    `Owners:` line of the sections you will write (several names are fine); find open gaps with `grep -n TODO` on either file.
 
 ## Status at a glance
 
+- **Dates:** project period ends 15 Dec; **presentation 17 Dec, 16:00**; report and code due 23 Dec.
 - Phase: **setup**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU. No GPU work yet.
 - M0 English CE **not yet reproduced** on our GPU (this is the next GPU milestone).
 - GPU spend so far: under $0.05 (plus storage while the instance is stopped).
@@ -149,7 +150,7 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 
 ## Open questions
 
-- Presentation date: not yet known (task 6).
+- Presentation: **17 Dec 2026, 16:00** (task 6 done 8 Dec). Still unknown: talk length (slides assume ~10 min).
 - Exact wording of the course's new AI guideline: to paste into `AI_USE_LOG.md` (task 5).
 - Does the group accept the benchmark set in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 33, 44, MinHash)?
 - Group cost ceiling and how to split it (task 8).
