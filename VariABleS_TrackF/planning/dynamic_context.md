@@ -38,6 +38,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
   No setting is best on both: lower LR keeps English much better and learns Italian more slowly. **Decision needed (group):** LR for
   M1/M2 (AI suggestion: 0.3×), plus budget and replay share; record in `PROPOSAL.md`.
+- **M0 English benchmarks on our GPU (L15):** HellaSwag 39.07%, PIQA 67.52%, ARC-E 58.38%, ARC-C 27.90%, all within 1 SE of the
+  course's numbers. `results/m0/english_benchmarks.json`.
 - GPU spend so far: under $0.05 (plus storage while the instance is stopped).
 - In progress, **waiting for the group's OK**: task 31 (Italian benchmarks, `benchmarks.md`) and task 35 (`prompts.json`, 9 prompts;
   Sarah is checking with the group 8 Dec). No job is running.
