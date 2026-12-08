@@ -13,7 +13,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 4. **The Italian data is built** (`VariABleS_TrackF/data/italian_v1/`, not in git; provenance in `VariABleS_TrackF/results/italian_v1/`).
    **Next: start the GPU (task 11, a group member does this) and set it up (12–15, reproduce M0).** With the group: confirm the
    Italian benchmarks (`benchmarks.md`, task 31) and write `prompts.json` (task 35). Before any M2 run, do task 28.
-   Tasks 3, 5, 6, 8 (invites, AI guideline, presentation date, cost ceiling) need no code and can be done in parallel.
+   Tasks 5, 6, 8, 9 (AI guideline, presentation date, cost ceiling, each teammate clones and runs the tests) need no code and can be done in parallel.
 5. **Everyone:** the report and slide drafts are `VariABleS_TrackF/submission/REPORT.md` and `SLIDES.md`. Put your name on the
    `Owners:` line of the sections you will write (several names are fine); find open gaps with `grep -n TODO` on either file.
 
@@ -23,7 +23,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 - M0 English CE **not yet reproduced** on our GPU (this is the next GPU milestone).
 - GPU spend so far: under $0.05 (plus storage while the instance is stopped).
 - In progress: task 31 (Italian benchmarks), research done, **waiting for the group's OK** on `benchmarks.md`. No job is running.
-- Repo access: `sarah13logue`, `vtrbrb` and `Bokata1` have push rights; `adecocco`'s invite is pending (task 3).
+- Repo access: all four (`sarah13logue`, `vtrbrb`, `Bokata1`, `adecocco`) have push rights (task 3 done 8 Dec).
 
 ## Done
 
@@ -65,6 +65,11 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   - Fixed the replay test so it checks its own error message ("two different offsets"), not just any exit.
   - AI recommendation, **not yet agreed by the group:** drop optional tasks 30 (F5 plot), 33 (per-question English results; SE from
     totals is enough) and 44 (extra replay shares / second seed) unless time is left, and skip the optional MinHash check in task 26.
+- 8 Dec:
+  - **Task 3 done:** all four teammates have repo access.
+  - **Task 34 done:** `src/eval_ce.py` scores a checkpoint sequence by sequence (batch 1, so each loss is one sequence)
+    and saves mean CE, standard error, bits per byte and the per-sequence values (for paired M1-vs-M0 differences).
+    CPU test: its mean equals the course `evaluate()`. 15 tests pass.
 
 ## Current resources
 
@@ -138,7 +143,6 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 
 - Presentation date: not yet known (task 6).
 - Exact wording of the course's new AI guideline: to paste into `AI_USE_LOG.md` (task 5).
-- Teammates: `adecocco` must accept the invite (task 3).
 - Does the group accept the benchmark set in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 33, 44, MinHash)?
 - Group cost ceiling and how to split it (task 8).
 - What the FineWeb-2 file prefixes `000`–`004` mean (not documented; only matters if we sample by prefix).
