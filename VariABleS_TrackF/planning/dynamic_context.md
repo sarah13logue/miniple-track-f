@@ -102,7 +102,10 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 - **Vast.ai instance 64793363** (rented 8 Dec by Sarah): 1× RTX 3090, 150 GB disk, Sweden, machine 152460, reliability 99.5%,
   $0.323/h running (storage ~$0.07/h), image `vastai/base-image` (NVIDIA CUDA template), Max CUDA 13.2, 6 CPU cores, 32 GB RAM.
-  - The SSH port may change on restart; copy the SSH command fresh each time.
+  - The SSH port may change on restart; copy the SSH command fresh each time (8 Dec: `ssh -p 23317 root@194.14.47.19`).
+  - **On the box** (`/root/miniple-track-f`, copied from the Mac with rsync at `d922071`; no GitHub login on the box): course venv
+    `miniple-challenge_original/.venv` (use it for everything), 50B checkpoint, verified 3B corpus, `VariABleS_TrackF/data/italian_v1`,
+    pilot runs in `VariABleS_TrackF/runs/` (metrics also copied to `results/runs/`). To update code: rsync again from the Mac.
   - Lesson (8 Dec): the old instance 64304466 could not restart because its GPU had been taken by another renter ("Scheduling…",
     could last hours to weeks); it was empty, so we rented this one instead. A stopped instance can always lose its GPU: keep the
     setup a short list of commands so a fresh instance can be ready quickly.
