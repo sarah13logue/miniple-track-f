@@ -18,8 +18,8 @@
   {"id": "it_news", "language": "it", "text": "Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per"},
   {"id": "it_story", "language": "it", "pair": "en_story", "text": "C'era una volta, in un piccolo paese di montagna, una vecchia donna che"},
   {"id": "it_science", "language": "it", "text": "L'acqua bolle a cento gradi al livello del mare perché"},
-  {"id": "en_fact", "language": "en", "pair": "it_fact", "text": "Paris is the capital of France and is famous all over the world for"},
-  {"id": "en_story", "language": "en", "pair": "it_story", "text": "Once upon a time, in a small mountain village, an old woman"},
+  {"id": "en_fact", "language": "en", "pair": "it_fact", "text": "Rome is the capital of Italy and is famous all over the world for"},
+  {"id": "en_story", "language": "en", "pair": "it_story", "text": "Once upon a time, in a small mountain village, an old woman who"},
   {"id": "en_course", "language": "en", "pair": "it_course", "source": "course example, miniple-challenge_original/docs/SETUP.md", "text": "The most important discovery was"},
   {"id": "it_course", "language": "it", "pair": "en_course", "source": "Italian translation of the course example", "text": "La scoperta più importante fu"}
  ]
