@@ -3,7 +3,7 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 7 Dec 2026, end of session (Sarah + AI)
+**Last updated:** 8 Dec 2026 (Sarah + AI)
 
 ## Pick up here
 
@@ -12,7 +12,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 3. Check the tests still pass: `python -m unittest discover -s VariABleS_TrackF/tests` from the repo root.
 4. **The Italian data is built** (`VariABleS_TrackF/data/italian_v1/`, not in git; provenance in `VariABleS_TrackF/results/italian_v1/`).
    **Next: start the GPU (task 11, a group member does this) and set it up (12–15, reproduce M0).** With the group: confirm the
-   Italian benchmarks (`benchmarks.md`, task 31) and write `prompts.json` (task 35). Before any M2 run, do task 28.
+   Italian benchmarks (`benchmarks.md`, task 31) and freeze the draft `prompts.json` (task 35, group reviewing 8 Dec). Before any M2 run, do task 28.
    Tasks 5, 6, 8, 9 (AI guideline, presentation date, cost ceiling, each teammate clones and runs the tests) need no code and can be done in parallel.
 5. **Everyone:** the report and slide drafts are `VariABleS_TrackF/submission/REPORT.md` and `SLIDES.md`. Put your name on the
    `Owners:` line of the sections you will write (several names are fine); find open gaps with `grep -n TODO` on either file.
@@ -22,7 +22,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 - Phase: **setup**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU. No GPU work yet.
 - M0 English CE **not yet reproduced** on our GPU (this is the next GPU milestone).
 - GPU spend so far: under $0.05 (plus storage while the instance is stopped).
-- In progress: task 31 (Italian benchmarks), research done, **waiting for the group's OK** on `benchmarks.md`. No job is running.
+- In progress, **waiting for the group's OK**: task 31 (Italian benchmarks, `benchmarks.md`) and task 35 (`prompts.json`, 9 prompts;
+  Sarah is checking with the group 8 Dec). No job is running.
 - Repo access: all four (`sarah13logue`, `vtrbrb`, `Bokata1`, `adecocco`) have push rights (task 3 done 8 Dec).
 
 ## Done
@@ -73,6 +74,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   - **Task 35 drafted:** `src/prompts.json`, 6 Italian + 3 English continuation prompts (three IT/EN pairs to compare forgetting, one is the course's
     SETUP.md example),
     the course's default sampling settings and seed 1337, error labels for T4. **Group: review, then set `status` to frozen.**
+    Edited with Sarah: added the course's SETUP.md prompt and its Italian translation; the story is about an old woman;
+    each IT/EN pair now says exactly the same thing (fact pair is about Rome). Italian-only: recipe, news, science.
 
 ## Current resources
 
