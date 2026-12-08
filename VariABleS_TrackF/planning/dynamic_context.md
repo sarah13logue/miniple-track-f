@@ -28,6 +28,16 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   **Always pass `--compile`** (without it: out of memory, L10).
 - **First finding (smoke run, full original LRs):** Italian dev CE 4.16 → 2.89 in 10M tokens, but English CE 2.80 → 3.58, past the
   3B reference (3.008) after only ~2M tokens. The learning-rate pilots (task 40) should include clearly lower LRs.
+- **LR pilots done 8 Dec (task 40, L12–L14):** 40M Italian tokens each, warmup 2M, decay 10M, seed 1337 (start: Italian 4.161, English 2.800).
+
+  | Peak LR (× original 6e-4 / 8e-4) | Italian dev CE | English CE |
+  |---|---:|---:|
+  | 1× | 2.382 | 4.034 |
+  | 0.3× | 2.547 | 3.315 |
+  | 0.1× | 2.857 | 3.033 |
+
+  No setting is best on both: lower LR keeps English much better and learns Italian more slowly. **Decision needed (group):** LR for
+  M1/M2 (AI suggestion: 0.3×), plus budget and replay share; record in `PROPOSAL.md`.
 - GPU spend so far: under $0.05 (plus storage while the instance is stopped).
 - In progress, **waiting for the group's OK**: task 31 (Italian benchmarks, `benchmarks.md`) and task 35 (`prompts.json`, 9 prompts;
   Sarah is checking with the group 8 Dec). No job is running.
