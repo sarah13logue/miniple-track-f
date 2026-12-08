@@ -39,11 +39,11 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 11 | Start the instance; connect with VS Code Remote-SSH; learn tmux (`tmux new -s work`, detach with Ctrl-b then d, `tmux attach -t work`) | 7 | | todo | | |
-| 12 | First commands: `touch ~/.no_auto_tmux`, install git/tmux/python3-venv; `nvidia-smi`; check Python 3.12 (install with `uv` if missing) | 11 | | todo | | |
-| 13 | Clone the **group** repo with `--recurse-submodules` on the instance (`gh auth login`); in `miniple-challenge_original/`: `bash scripts/install.sh`; `pip freeze > environment.txt`; run course and our tests; record versions in the ledger | 12 | | todo | | |
-| 14 | Download and verify the 50B checkpoint (`download_checkpoints.py --checkpoint 50b`, `verify_artifacts.py --checkpoints 50b`) | 13 | | todo | | |
-| 15 | **Reproduce M0 English CE ≈ 2.799718** with `scripts/evaluate_loss.py` (batch 20); record the result, hash and time in the ledger. Setup is not done until this matches | 14 | | todo | | |
+| 11 | Start the instance; connect with VS Code Remote-SSH; learn tmux (`tmux new -s work`, detach with Ctrl-b then d, `tmux attach -t work`) | 7 | Sarah + AI | done | Sarah + AI, 8 Dec | instance 64793363 (Sweden); repo copied with rsync (no GitHub token on the box) |
+| 12 | First commands: `touch ~/.no_auto_tmux`, install git/tmux/python3-venv; `nvidia-smi`; check Python 3.12 (install with `uv` if missing) | 11 | Sarah + AI | done | Sarah + AI, 8 Dec | RTX 3090, driver 595.91.07, Python 3.12.3 |
+| 13 | Clone the **group** repo with `--recurse-submodules` on the instance (`gh auth login`); in `miniple-challenge_original/`: `bash scripts/install.sh`; `pip freeze > environment.txt`; run course and our tests; record versions in the ledger | 12 | Sarah + AI | done | Sarah + AI, 8 Dec | install OK; 44 + 15 tests pass; versions in ledger L6, `results/gpu_environment.txt` |
+| 14 | Download and verify the 50B checkpoint (`download_checkpoints.py --checkpoint 50b`, `verify_artifacts.py --checkpoints 50b`) | 13 | Sarah + AI | done | Sarah + AI, 8 Dec | PASS, SHA256 matches (L6) |
+| 15 | **Reproduce M0 English CE ≈ 2.799718** with `scripts/evaluate_loss.py` (batch 20); record the result, hash and time in the ledger. Setup is not done until this matches | 14 | Sarah + AI | done | Sarah + AI, 8 Dec | **2.799646** vs 2.799718, diff 0.00007 ≤ 0.001 (L7) |
 | 16 | Download and verify the 3B English corpus (needed for replay): `download_data.py`, `--validate-data-only`, `sha256sum --check` | 13 | | todo | | |
 | 17 | Sanity generations from M0 (one English prompt, one Italian prompt) to see the "before" behaviour | 14 | | todo | | |
 | 18 | `pip install -r requirements-eval.txt`; functional check of `scripts/evaluate.py --limit 2` on M0 (never report `--limit` scores) | 14 | | todo | | |

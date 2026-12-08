@@ -20,8 +20,9 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 ## Status at a glance
 
 - **Dates:** project period ends 15 Dec; **presentation 17 Dec, 16:00**; report and code due 23 Dec.
-- Phase: **setup**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU. No GPU work yet.
-- M0 English CE **not yet reproduced** on our GPU (this is the next GPU milestone).
+- Phase: **setup → pilots**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU and the GPU box.
+- **GPU setup done 8 Dec (tasks 11–15):** M0 English CE reproduced on our GPU: **2.799646** vs 2.799718 (diff 0.00007, course
+  tolerance 0.001). Ledger L6–L7.
 - GPU spend so far: under $0.05 (plus storage while the instance is stopped).
 - In progress, **waiting for the group's OK**: task 31 (Italian benchmarks, `benchmarks.md`) and task 35 (`prompts.json`, 9 prompts;
   Sarah is checking with the group 8 Dec). No job is running.
