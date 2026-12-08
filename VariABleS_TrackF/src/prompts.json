@@ -1,0 +1,24 @@
+{
+ "status": "DRAFT 8 Dec (Sarah + AI): group to review the prompts and settings, then set status to 'frozen <date>' and commit before the first adaptation run. Never edit after that.",
+ "purpose": "Table T4 and the demo: the same prompts and settings for M0, M1 and M2; every generation is labelled with error types.",
+ "generator": "miniple-challenge_original/scripts/generate.py (course script, unchanged); settings keys are its command-line flags",
+ "settings": {
+  "max-new-tokens": 128,
+  "temperature": 1.0,
+  "top-p": 0.95,
+  "top-k": 20,
+  "seed": 1337,
+  "batch-size": 1
+ },
+ "settings_note": "The course defaults, so they need no justification. Same seed for every model and prompt. Sampling on the GPU is not bit-for-bit repeatable across hardware or library versions; record the environment with each output.",
+ "error_labels": ["english_words", "grammar", "repetition", "invented_facts", "off_topic", "none"],
+ "prompts": [
+  {"id": "it_fact", "language": "it", "pair": "en_fact", "text": "Roma è la capitale d'Italia ed è famosa in tutto il mondo per"},
+  {"id": "it_recipe", "language": "it", "text": "Per preparare una buona carbonara servono pochi ingredienti:"},
+  {"id": "it_news", "language": "it", "text": "Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per"},
+  {"id": "it_story", "language": "it", "pair": "en_story", "text": "C'era una volta, in un piccolo paese di montagna, un vecchio pastore che"},
+  {"id": "it_science", "language": "it", "text": "L'acqua bolle a cento gradi al livello del mare perché"},
+  {"id": "en_fact", "language": "en", "pair": "it_fact", "text": "Paris is the capital of France and is famous all over the world for"},
+  {"id": "en_story", "language": "en", "pair": "it_story", "text": "Once upon a time, in a small mountain village, an old shepherd"}
+ ]
+}

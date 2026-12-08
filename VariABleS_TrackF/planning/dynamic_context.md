@@ -70,6 +70,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   - **Task 34 done:** `src/eval_ce.py` scores a checkpoint sequence by sequence (batch 1, so each loss is one sequence)
     and saves mean CE, standard error, bits per byte and the per-sequence values (for paired M1-vs-M0 differences).
     CPU test: its mean equals the course `evaluate()`. 15 tests pass.
+  - **Task 35 drafted:** `src/prompts.json`, 5 Italian + 2 English continuation prompts (two IT/EN pairs to compare forgetting),
+    the course's default sampling settings and seed 1337, error labels for T4. **Group: review, then set `status` to frozen.**
 
 ## Current resources
 
@@ -131,7 +133,7 @@ Known limits:
 
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
-1. Write `VariABleS_TrackF/src/prompts.json` (fixed prompts for T4) and commit it before any run.
+1. Review and freeze the draft `VariABleS_TrackF/src/prompts.json` (task 35) before any adaptation run.
 2. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus, put `italian_v1` on the box.
 3. Fill in `PROPOSAL.md` with the group.
 4. Choose the English replay slice (task 28) before M2.
