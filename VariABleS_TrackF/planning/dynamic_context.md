@@ -82,10 +82,12 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 ## Current resources
 
-- **Vast.ai instance 64304466:** 1× RTX 3090, 150 GB disk, $0.228/h, image `vastai/base-image_cuda-13.2.1-auto` (host Max CUDA 13.2).
-  - **Stopped**: storage is still billed, and the GPU may be taken by someone else when restarted.
+- **Vast.ai instance 64793363** (rented 8 Dec by Sarah): 1× RTX 3090, 150 GB disk, Sweden, machine 152460, reliability 99.5%,
+  $0.323/h running (storage ~$0.07/h), image `vastai/base-image` (NVIDIA CUDA template), Max CUDA 13.2, 6 CPU cores, 32 GB RAM.
   - The SSH port may change on restart; copy the SSH command fresh each time.
-  - Nothing is installed on it yet.
+  - Lesson (8 Dec): the old instance 64304466 could not restart because its GPU had been taken by another renter ("Scheduling…",
+    could last hours to weeks); it was empty, so we rented this one instead. A stopped instance can always lose its GPU: keep the
+    setup a short list of commands so a fresh instance can be ready quickly.
 - Local Mac (Sarah): `.venv` at the repo root (CPU PyTorch) for running tests; not used for training.
   - Holds the built Italian data in `VariABleS_TrackF/data/` (3.4 GB with the slice). The GPU box needs it too: rebuild there with the
     same two commands (deterministic; compare hashes with `results/italian_v1/metadata.json`) or copy `italian_v1/` (1.7 GB).
