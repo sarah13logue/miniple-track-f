@@ -9,10 +9,10 @@ Status: **proposed** (planned), **running**, **completed** (finished, numbers no
 | Item | Value |
 |---|---|
 | Course repo commit | `99aa2da` (23 Nov 2026) |
-| GPU / instance | Vast.ai instance 64304466, 1× RTX 3090 24 GB, host 153828 (UAE), 20 CPU, 32 GB RAM, 150 GB disk, on-demand, reliability 99.73% |
-| Driver / CUDA | host Max CUDA 13.2; image `vastai/base-image_cuda-13.2.1-auto` (template NVIDIA CUDA) |
-| Python / PyTorch / FlashAttention / Liger | |
-| Price per hour (USD) | 0.228 GPU, plus storage while stopped |
+| GPU / instance | From 8 Dec: Vast.ai instance 64793363, 1× RTX 3090 24 GB, host 34031 / machine 152460 (Sweden), 6 CPU, 32 GB RAM, 150 GB disk, on-demand, reliability 99.5%. (5 Dec: instance 64304466, UAE, never used; its GPU was taken while stopped, destroyed 8 Dec.) |
+| Driver / CUDA | driver 595.91.07, host CUDA 13.2; PyTorch built for CUDA 12.8; image `vastai/base-image` (template NVIDIA CUDA) |
+| Python / PyTorch / FlashAttention / Liger | 3.12.3 / 2.8.0+cu128 / 2.8.3.post1 / 0.8.4 (`datasets` 5.0.1), from the course `scripts/install.sh`; full list `results/gpu_environment.txt` |
+| Price per hour (USD) | 0.323 running (instance 64793363), about 0.07 storage while stopped; old instance 0.228 |
 
 ## Runs and checks
 
@@ -27,6 +27,8 @@ Status: **proposed** (planned), **running**, **completed** (finished, numbers no
 | 5 | 2026-12-07 | T3 tokenizer statistics: Italian dev vs frozen English validation | `python VariABleS_TrackF/src/tokenizer_stats.py --out VariABleS_TrackF/results/tokenizer_stats.json` | `051efee` | — | — | Italian dev `6349fd931e60…`; English `val_l2.bin` (frozen) | 17 s | 0 | 0 | tokens/byte 0.363 vs 0.214; tokens/word 2.32 vs 1.32; word split rate 64.0% vs 9.8% | verified | Into report table T3 |
 
 ## Running totals
+| 6 | 2026-12-08 | GPU setup (tasks 11–14): copy repo to the box with rsync, course installer, both test suites, download + verify the 50B checkpoint | `bash scripts/install.sh`; `python -m unittest discover -s tests` (course) and `-s VariABleS_TrackF/tests` (ours); `scripts/download_checkpoints.py --checkpoint 50b`; `scripts/verify_artifacts.py --checkpoints 50b` | `d922071` (course `99aa2da`) | — | — | 50B `957249a427b3…` (matches course manifest) | ~10 min | ~0.17 | ~0.06 | 44/44 and 15/15 tests pass on GPU; checkpoint and validation PASS | verified | Reproduce M0 |
+| 7 | 2026-12-08 | **Reproduce M0 English CE** (task 15) | in `miniple-challenge_original/`: `python scripts/evaluate_loss.py --checkpoint baselines/50b/final_l3_mix.pt --batch-size 20 --out ../VariABleS_TrackF/results/m0/english_ce_evaluate_loss.json` | `d922071` (course `99aa2da`) | — | 262,144 English (evaluation) | checkpoint `957249a427b3…`; validation `cd9b0e5cbf20…`; tokenizer `78025606dd6a…` | 9 s | <0.01 | <0.01 | **CE 2.799646** (ppl 16.4388) vs supplied 2.799718: difference 0.00007, within the course's 0.001 BF16 tolerance (`docs/VERIFICATION.md`); BF16, flash + liger | verified | Setup works; next smoke run (task 39) |
 
-- GPU-hours so far: ~0
-- Cost so far: under 0.05 USD (row 0a), plus storage while the instance is stopped
+- GPU-hours so far: ~0.2 (8 Dec session still running)
+- Cost so far: about 0.15 USD (rows 0a, 6, 7) plus storage; 8 Dec session still running
