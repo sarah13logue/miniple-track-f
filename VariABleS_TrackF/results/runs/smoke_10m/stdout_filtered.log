@@ -1,0 +1,111 @@
+optimizer muon: 87,736,320 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+{
+  "tokens_per_step": 163840,
+  "total_steps": 61,
+  "warmup_steps": 13,
+  "decay_start_step": 37,
+  "decay_steps": 24,
+  "total_scheduled_tokens": 9994240,
+  "italian_tokens": 9994240,
+  "english_tokens": 0,
+  "lr": 0.0006,
+  "muon_lr": 0.0008,
+  "dtype": "torch.bfloat16",
+  "sampled_softmax": "off"
+}
+  eval @ step 0: Italian dev CE 4.1607 | English CE 2.7996
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+strides: [3072, 1], [1, 3072]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 2.0756 ms 100.0% 
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.0799 ms 93.5% 
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.8523 ms 97.4% 
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.5714 ms 95.9% 
+strides: [512, 1], [1, 512]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.3717 ms 99.5% 
+strides: [64, 1], [1, 64]
+dtypes: torch.bfloat16, torch.bfloat16
+strides: [640, 1], [3072, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+strides: [64, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+strides: [1, 640], [3072, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 2.0918 ms 100.0% 
+strides: [1, 3072], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 2.2712 ms 97.0% 
+strides: [1, 1152], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  decompose_k_mm_10_split_361 0.8325 ms 100.0% 
+  decompose_k_mm_5_split_360 0.8479 ms 98.2% 
+  mm 0.9329 ms 89.2% 
+  decompose_k_mm_20_split_362 0.9329 ms 89.2% 
+  decompose_k_mm_4_split_364 1.1500 ms 72.4% 
+strides: [1, 768], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  decompose_k_mm_5_split_15 0.5632 ms 100.0% 
+  decompose_k_mm_10_split_16 0.5980 ms 94.2% 
+  decompose_k_mm_20_split_17 0.6584 ms 85.5% 
+  decompose_k_mm_40_split_18 0.7199 ms 78.2% 
+  decompose_k_mm_2_split_19 0.7917 ms 71.1% 
+strides: [1, 640], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  decompose_k_mm_10_split_11 0.3809 ms 100.0% 
+  decompose_k_mm_20_split_12 0.4434 ms 85.9% 
+  mm 0.4598 ms 82.8% 
+  decompose_k_mm_40_split_13 0.4833 ms 78.8% 
+  decompose_k_mm_5_split_10 0.5550 ms 68.6% 
+strides: [1, 640], [64, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  decompose_k_mm_5_split_0 0.0799 ms 100.0% 
+  decompose_k_mm_10_split_1 0.0840 ms 95.1% 
+  decompose_k_mm_40_split_3 0.1034 ms 77.2% 
+  decompose_k_mm_20_split_2 0.1065 ms 75.0% 
+  mm 0.1188 ms 67.2% 
+  decompose_k_mm_2_split_4 0.2048 ms 39.0% 
+strides: [1, 64], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  decompose_k_mm_5_split_5 0.0798 ms 100.0% 
+  decompose_k_mm_20_split_7 0.0932 ms 85.7% 
+  decompose_k_mm_40_split_8 0.0932 ms 85.7% 
+  mm 0.0983 ms 81.2% 
+  decompose_k_mm_10_split_6 0.1036 ms 77.1% 
+  decompose_k_mm_2_split_9 0.2476 ms 32.2% 
+strides: [640, 1], [64, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.0799 ms 93.6% 
+strides: [3072, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 2.0859 ms 100.0% 
+strides: [640, 1], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.3645 ms 100.0% 
+strides: [768, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.5908 ms 93.8% 
+strides: [1152, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.8305 ms 100.0% 
+  eval @ step 7: Italian dev CE 3.7646 | English CE 2.8414
+step 10/61 | loss 3.9588 | lr x0.769 | it 1.6M en 0.0M
+  eval @ step 13: Italian dev CE 3.5456 | English CE 3.0886
+step 20/61 | loss 3.5544 | lr x1.000 | it 3.3M en 0.0M
+step 30/61 | loss 3.3180 | lr x1.000 | it 4.9M en 0.0M
+  eval @ step 31: Italian dev CE 3.1685 | English CE 3.5979
+step 40/61 | loss 3.1453 | lr x0.913 | it 6.6M en 0.0M
+step 50/61 | loss 3.0261 | lr x0.478 | it 8.2M en 0.0M
+step 60/61 | loss 2.9576 | lr x0.043 | it 9.8M en 0.0M
+step 61/61 | loss 2.9442 | lr x0.000 | it 10.0M en 0.0M
+  eval @ step 61: Italian dev CE 2.8901 | English CE 3.5751
+saved VariABleS_TrackF/runs/smoke_10m/final.pt
+EXIT=0

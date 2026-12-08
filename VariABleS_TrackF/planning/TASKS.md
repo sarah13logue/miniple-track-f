@@ -44,9 +44,9 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | 13 | Clone the **group** repo with `--recurse-submodules` on the instance (`gh auth login`); in `miniple-challenge_original/`: `bash scripts/install.sh`; `pip freeze > environment.txt`; run course and our tests; record versions in the ledger | 12 | Sarah + AI | done | Sarah + AI, 8 Dec | install OK; 44 + 15 tests pass; versions in ledger L6, `results/gpu_environment.txt` |
 | 14 | Download and verify the 50B checkpoint (`download_checkpoints.py --checkpoint 50b`, `verify_artifacts.py --checkpoints 50b`) | 13 | Sarah + AI | done | Sarah + AI, 8 Dec | PASS, SHA256 matches (L6) |
 | 15 | **Reproduce M0 English CE ≈ 2.799718** with `scripts/evaluate_loss.py` (batch 20); record the result, hash and time in the ledger. Setup is not done until this matches | 14 | Sarah + AI | done | Sarah + AI, 8 Dec | **2.799646** vs 2.799718, diff 0.00007 ≤ 0.001 (L7) |
-| 16 | Download and verify the 3B English corpus (needed for replay): `download_data.py`, `--validate-data-only`, `sha256sum --check` | 13 | | todo | | |
+| 16 | Download and verify the 3B English corpus (needed for replay): `download_data.py`, `--validate-data-only`, `sha256sum --check` | 13 | Sarah + AI | done | Sarah + AI, 8 Dec | all 6 files OK (L8) |
 | 17 | Sanity generations from M0 (one English prompt, one Italian prompt) to see the "before" behaviour | 14 | | todo | | |
-| 18 | `pip install -r requirements-eval.txt`; functional check of `scripts/evaluate.py --limit 2` on M0 (never report `--limit` scores) | 14 | | todo | | |
+| 18 | `pip install -r requirements-eval.txt`; functional check of `scripts/evaluate.py --limit 2` on M0 (never report `--limit` scores) | 14 | Sarah + AI | done | Sarah + AI, 8 Dec | 4 English tasks run with `--limit 2` (L8; never report these) |
 | 19 | Backup routine: push code; copy `runs/` results to a Mac or cloud with `rsync`/`scp`; test it once | 13 | | todo | | |
 
 ## Italian data and tokenizer statistics (target: 9 Dec)
@@ -87,7 +87,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 39 | GPU smoke run of `continue_pretraining.py` (tiny budget): step-0 English CE equals 15's; measure tokens/s, peak memory, evaluation time; decide on sampled softmax and review fix 4 | 15, 25 | | todo | | |
+| 39 | GPU smoke run of `continue_pretraining.py` (tiny budget): step-0 English CE equals 15's; measure tokens/s, peak memory, evaluation time; decide on sampled softmax and review fix 4 | 15, 25 | Sarah + AI | done | Sarah + AI, 8 Dec | step 0 = M0 exactly; 74k tokens/s; 19.25 GiB peak with `--compile` (OOM without, L10); full LR: English CE 3.58 after 10M tokens (L11) |
 | 40 | Learning-rate pilots: ~3 learning rates × ~40–50M tokens, each with its own short schedule; ledger rows; choose the learning rate on Italian dev CE and English CE (**F6**) | 39, 38 | | todo | | |
 | 41 | Fix the final budget from the measured speed; update the proposal | 40 | | todo | | |
 | 42 | **M1** main run (Italian only) in tmux; monitor; back up `runs/` and `final.pt`; ledger row | 41 | | todo | | |

@@ -23,6 +23,11 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 - Phase: **setup → pilots**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU and the GPU box.
 - **GPU setup done 8 Dec (tasks 11–15):** M0 English CE reproduced on our GPU: **2.799646** vs 2.799718 (diff 0.00007, course
   tolerance 0.001). Ledger L6–L7.
+- **On the GPU box (8 Dec):** 3B English corpus verified; `italian_v1` rebuilt there, byte-identical to the Mac copy; benchmark
+  tools work. **Smoke run done (L11):** step-0 English CE equals M0 exactly; 74k tokens/s (≈ 1.9 h per 500M tokens); peak 19.25 GiB.
+  **Always pass `--compile`** (without it: out of memory, L10).
+- **First finding (smoke run, full original LRs):** Italian dev CE 4.16 → 2.89 in 10M tokens, but English CE 2.80 → 3.58, past the
+  3B reference (3.008) after only ~2M tokens. The learning-rate pilots (task 40) should include clearly lower LRs.
 - GPU spend so far: under $0.05 (plus storage while the instance is stopped).
 - In progress, **waiting for the group's OK**: task 31 (Italian benchmarks, `benchmarks.md`) and task 35 (`prompts.json`, 9 prompts;
   Sarah is checking with the group 8 Dec). No job is running.
