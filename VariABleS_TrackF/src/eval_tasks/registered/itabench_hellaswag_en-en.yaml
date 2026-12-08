@@ -1,0 +1,5 @@
+# Thin wrapper: everything except the import path comes from the vendored
+# ITA-Bench file ../itabench/hellaswag/en-x/hellaswag_en-en.yaml (unchanged).
+include: ../itabench/hellaswag/_hellaswag_yaml
+task: itabench_hellaswag_en-en
+process_docs: !function itabench_shim.hellaswag_en_en

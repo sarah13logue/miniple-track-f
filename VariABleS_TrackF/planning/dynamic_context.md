@@ -95,6 +95,10 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
     the course's default sampling settings and seed 1337, error labels for T4. **Group: review, then set `status` to frozen.**
     Edited with Sarah: added the course's SETUP.md prompt and its Italian translation; the story is about an old woman;
     each IT/EN pair now says exactly the same thing (fact pair is about Rome). Italian-only: recipe, news, science.
+  - **Task 31 reviewed, task 32 written (Bozhidar + AI):** revised benchmark set appended to `benchmarks.md` (adds MultiBLiMP-ita,
+    ITA-Bench PIQA-it and ARC-Easy-it, ITA-Bench HellaSwag-it instead of Okapi; Evalita FAQ headline = prompts 1, 2, 5, 6
+    only, because prompts 3 and 4 score letters A-D). Evaluator `src/eval_italian.py` (course harness unchanged, pinned
+    revisions via a lock file, per-question JSONL). Not yet run on the course harness or a GPU.
   - **Task 37 drafted:** `submission/PROPOSAL.md` filled from the decisions so far; open points (hypothesis wording, success
     criteria, replay share, budget, learning rate) marked PROPOSED or `[TODO #NN]` for the group to settle (task 38).
 
@@ -152,7 +156,9 @@ Known limits:
 
 - Exact token budget for M1/M2 (300–500M) and the English replay share for M2 (e.g. 20%).
 - Peak learning rate (full 8e-4/6e-4 vs lower), warmup and decay lengths.
-- **Italian benchmarks (task 31), awaiting group OK:** proposal in `benchmarks.md`: `hellaswag_it`, `xcopa_it`, `lambada_openai_mt_it`,
+- **Italian benchmarks (task 31), awaiting group OK:** revised set (8 Dec) at the end of `benchmarks.md`: ITA-Bench HellaSwag/PIQA/ARC-Easy-it,
+  `xcopa_it`, `multiblimp_ita`, Evalita FAQ (prompts 1, 2, 5, 6), `lambada_openai_mt_it`; evaluator ready (task 32). First proposal (7 Dec):
+  `hellaswag_it`, `xcopa_it`, `lambada_openai_mt_it`,
   Evalita FAQ (native, 6 prompts), all runnable with the course's likelihood harness; ARC-it, Belebele, Global-PIQA, other Evalita dropped.
   If accepted, task 32 becomes a short wrapper around the course's `MiniPLEHarness`, and task 33 can be dropped.
 - Sampled softmax on or off (off now; check speed in the first pilot).

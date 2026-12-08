@@ -1,0 +1,5 @@
+# Thin wrapper: everything except the import path comes from the vendored
+# ITA-Bench file ../itabench/arc_easy/it-x/arc_easy_it-it.yaml (unchanged).
+include: ../itabench/arc_easy/_arc_easy_yaml
+task: itabench_arc_easy_it-it
+process_docs: !function itabench_shim.arc_easy_it_it

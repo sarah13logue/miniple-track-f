@@ -1,0 +1,5 @@
+# Thin wrapper: everything except the import path comes from the vendored
+# ITA-Bench file ../itabench/piqa/en-x/piqa_en-en.yaml (unchanged).
+include: ../itabench/piqa/_piqa_yaml
+task: itabench_piqa_en-en
+process_docs: !function itabench_shim.piqa_en_en
