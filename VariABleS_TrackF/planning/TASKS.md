@@ -80,7 +80,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 37 | Fill in `PROPOSAL.md`: question, hypothesis, control, treatments, metrics and success criteria, token budget, data lineage, correctness checks, stopping rule, risks | 21, 31 | | todo | | |
+| 37 | Fill in `PROPOSAL.md`: question, hypothesis, control, treatments, metrics and success criteria, token budget, data lineage, correctness checks, stopping rule, risks | 21, 31 | Sarah + AI | doing | | draft 8 Dec; open points marked PROPOSED / [TODO #NN] for the group (task 38) |
 | 38 | Group review and agreement; commit | 37 | all | todo | | |
 
 ## Pilots and main runs (target: pilots 11 Dec, M1 and M2 13 Dec)

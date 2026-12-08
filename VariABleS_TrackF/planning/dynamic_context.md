@@ -76,6 +76,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
     the course's default sampling settings and seed 1337, error labels for T4. **Group: review, then set `status` to frozen.**
     Edited with Sarah: added the course's SETUP.md prompt and its Italian translation; the story is about an old woman;
     each IT/EN pair now says exactly the same thing (fact pair is about Rome). Italian-only: recipe, news, science.
+  - **Task 37 drafted:** `submission/PROPOSAL.md` filled from the decisions so far; open points (hypothesis wording, success
+    criteria, replay share, budget, learning rate) marked PROPOSED or `[TODO #NN]` for the group to settle (task 38).
 
 ## Current resources
 
@@ -139,7 +141,7 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 
 1. Review and freeze the draft `VariABleS_TrackF/src/prompts.json` (task 35) before any adaptation run.
 2. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus, put `italian_v1` on the box.
-3. Fill in `PROPOSAL.md` with the group.
+3. Review and agree the draft `PROPOSAL.md` with the group (task 38).
 4. Choose the English replay slice (task 28) before M2.
 5. Run the pilots (learning rate, speed, memory), then M1, then M2.
 6. Evaluate (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
