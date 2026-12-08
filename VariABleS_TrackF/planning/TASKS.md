@@ -73,7 +73,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | 32 | Italian benchmark evaluator in `VariABleS_TrackF/src/` (separate from `scripts/evaluate.py`) saving **per-question** results | 31 | | todo | | |
 | 33 | Save per-question results for the English benchmarks too (`scripts/evaluate.py` stores only totals; wrap it from `VariABleS_TrackF/src/` without changing the scoring) | 18 | | todo | | |
 | 34 | Per-sequence CE evaluator for the Italian test set and English validation (for error bars); must match `evaluate()`'s mean exactly | — | Sarah + AI | done | Sarah + AI, 8 Dec | `src/eval_ce.py`; CPU test: mean equals `evaluate()` to 1e-5, bytes match |
-| 35 | `VariABleS_TrackF/src/prompts.json`: ~5 Italian and 1–2 English prompts, sampling settings and seed. **Commit before any adaptation run; never edit afterwards** | — | Sarah + AI | doing | | draft committed 8 Dec (5 IT + 2 EN, two IT/EN pairs, course default sampling); group to review and freeze |
+| 35 | `VariABleS_TrackF/src/prompts.json`: ~5 Italian and 1–2 English prompts, sampling settings and seed. **Commit before any adaptation run; never edit afterwards** | — | Sarah + AI | doing | | draft committed 8 Dec (6 IT + 3 EN, three IT/EN pairs incl. the course's example prompt, course default sampling); group to review and freeze |
 | 36 | M0 baselines: full English benchmarks, Italian benchmarks, Italian dev CE, generations from `prompts.json` | 32, 33, 35, 25 | | todo | | |
 
 ## Proposal (target: 10 Dec, before the pilots)

@@ -70,7 +70,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   - **Task 34 done:** `src/eval_ce.py` scores a checkpoint sequence by sequence (batch 1, so each loss is one sequence)
     and saves mean CE, standard error, bits per byte and the per-sequence values (for paired M1-vs-M0 differences).
     CPU test: its mean equals the course `evaluate()`. 15 tests pass.
-  - **Task 35 drafted:** `src/prompts.json`, 5 Italian + 2 English continuation prompts (two IT/EN pairs to compare forgetting),
+  - **Task 35 drafted:** `src/prompts.json`, 6 Italian + 3 English continuation prompts (three IT/EN pairs to compare forgetting, one is the course's
+    SETUP.md example),
     the course's default sampling settings and seed 1337, error labels for T4. **Group: review, then set `status` to frozen.**
 
 ## Current resources
