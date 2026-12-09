@@ -74,7 +74,11 @@ Code: `VariABleS_TrackF/src/continue_pretraining.py`, reusing the course trainer
 - Italian and English are compared only in **bits per byte**, because the tokenizer splits Italian into more pieces (see T3).
 - **English benchmarks:** HellaSwag (acc_norm), PIQA (acc), ARC-Easy (acc), ARC-Challenge (acc_norm), full sets, zero-shot,
   course-pinned harness.
-- **Italian benchmarks:** [TODO #31: set agreed by the group; proposal in `planning/benchmarks.md`].
+- **Four-family Italian benchmark suite (Task 31 group confirmation pending):** MultiBLiMP-ita, ITA-Bench HellaSwag-ita,
+  ITA-Bench PIQA-ita, and Evalita FAQ Italian prompts 1, 2, 5 and 6.
+  Evalita FAQ uses the course-pinned official prompts 1, 2, 5 and 6; their task configs score full answer-text continuations
+  with `acc`, not A/B/C/D label tokens. Each prompt uses the same 401 questions; report prompt-level scores and their unweighted
+  mean, not a pooled n. See `planning/benchmarks.md` and `src/eval_italian_benchmarks.py`.
 - **Generations** from fixed prompts ([TODO #35: `prompts.json`]) to label typical errors.
 
 ## Reproduction
@@ -87,7 +91,11 @@ python VariABleS_TrackF/src/download_italian.py --out-dir VariABleS_TrackF/data/
 python VariABleS_TrackF/src/build_italian.py --slice-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1 --out-dir VariABleS_TrackF/data/italian_v1
 python VariABleS_TrackF/src/tokenizer_stats.py --out VariABleS_TrackF/results/tokenizer_stats.json
 # [TODO #42/#43: exact training commands for M1 and M2]
-# [TODO #45-#48: exact evaluation commands]
+# Task 32: four-family Italian suite (MultiBLiMP-ita, ITA-Bench HellaSwag/PIQA-ita, Evalita FAQ)
+python VariABleS_TrackF/src/eval_italian_benchmarks.py --checkpoint <checkpoint.pt> --data-dir <course-validation-dir> --out VariABleS_TrackF/results/italian_benchmarks/m0.json
+# Task 33: course English retention benchmarks with per-question logs (scoring unchanged)
+python VariABleS_TrackF/src/eval_english_benchmarks.py --checkpoint <checkpoint.pt> --data-dir <course-validation-dir> --out VariABleS_TrackF/results/english_benchmarks/m0.json
+# Repeat both commands with M1 and M2 checkpoints and distinct output filenames.
 ```
 
 - Environment: [TODO #13: GPU, driver, CUDA, Python, PyTorch, FlashAttention, Liger versions from the ledger].
@@ -107,15 +115,40 @@ Owners:
 | M1 | [TODO #42] | [TODO #45] | [TODO #45] | [TODO #46] | [TODO #46] | [TODO #52] | [TODO #42] |
 | M2 | [TODO #43] | [TODO #45] | [TODO #45] | [TODO #46] | [TODO #46] | [TODO #52] | [TODO #43] |
 
-### Benchmarks
+### English retention benchmarks (Task 33; course scoring unchanged)
 
-| Model | HellaSwag | PIQA | ARC-E | ARC-C | [Italian tasks, TODO #31] |
+| Model | HellaSwag acc_norm | PIQA acc | ARC-Easy acc | ARC-Challenge acc_norm |
+|---|---:|---:|---:|---:|
+| M0 | 39.07% (n=10,042) | 67.52% (n=1,838) | 58.38% (n=2,376) | 27.90% (n=1,172) |
+| M1 | [TODO #47] | | | |
+| M2 | [TODO #47] | | | |
+
+Task 33's wrapper adds per-question JSONL logging to the course `scripts/evaluate.py`; the course task definitions, dataset
+revisions, model scoring and aggregate metrics are unchanged.
+
+### Italian benchmark suite (Task 32)
+
+| Family / task | Primary metric | Secondary metric | n | Chance | M0 | M1 | M2 |
+|---|---|---|---:|---:|---:|---:|---:|
+| MultiBLiMP-ita | acc_norm | acc | 2,999 | 50% | [TODO #36] | [TODO #48] | [TODO #48] |
+| ITA-Bench HellaSwag-ita | acc_norm | acc | 10,007 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
+| ITA-Bench PIQA-ita | acc_norm | acc | 1,830 | 50% | [TODO #36] | [TODO #48] | [TODO #48] |
+| Evalita FAQ prompt 1 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
+| Evalita FAQ prompt 2 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
+| Evalita FAQ prompt 5 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
+| Evalita FAQ prompt 6 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
+
+Evalita FAQ prompt breakdown (the same 401 questions for each prompt):
+
+| Model | P1 acc | P2 acc | P5 acc | P6 acc | Unweighted mean acc |
 |---|---:|---:|---:|---:|---:|
-| M0 | [TODO #36] (supplied: 39.23%) | [TODO #36] (67.95%) | [TODO #36] (58.38%) | [TODO #36] (27.65%) | [TODO #36] |
-| M1 | [TODO #47] | | | | [TODO #48] |
-| M2 | [TODO #47] | | | | [TODO #48] |
+| M0 | [TODO #36] | [TODO #36] | [TODO #36] | [TODO #36] | [TODO #36] |
+| M1 | [TODO #48] | [TODO #48] | [TODO #48] | [TODO #48] | [TODO #48] |
+| M2 | [TODO #48] | [TODO #48] | [TODO #48] | [TODO #48] | [TODO #48] |
 
-Report n, standard error (√(p(1−p)/n)) and chance level for every benchmark. [TODO #51: F4 bar chart]
+Evalita FAQ's four prompt formulations are repeated views of the same 401 questions, not 1,604 independent
+samples; report each prompt's own standard error and the unweighted prompt mean without a pooled standard error. The official FAQ task uses full answer-text likelihoods with the selected prompt wording; it does not score A/B/C/D letter tokens. Task 33 separately measures English retention using the four course English benchmarks above.
+See `planning/benchmarks.md` for dataset revisions, task versions, licences and the exact scoring definitions.
 
 ### Figures
 
@@ -177,7 +210,7 @@ References
 - Magnini et al. (2025). *Evalita-LLM: Benchmarking Large Language Models on Italian.* arXiv:2502.02289.
 - EleutherAI lm-evaluation-harness, commit `d6de81643928d653435c431bae19945d41d32520` (course-pinned).
 - MiniPLE challenge course repository, commit `99aa2da`.
-- [TODO #31: references for the chosen Italian benchmarks (Okapi, XCOPA, LAMBADA)]
+- MultiBLiMP (`jumelet/multiblimp`); ITA-Bench HellaSwag (`sapienzanlp/hellaswag_italian`) and PIQA (`sapienzanlp/piqa_italian`); Evalita FAQ (`evalitahf/faq`). Exact dataset revisions, task YAMLs and the official FAQ prompt selection are documented in `planning/benchmarks.md`.
 
 ## Acknowledgement of AI use
 

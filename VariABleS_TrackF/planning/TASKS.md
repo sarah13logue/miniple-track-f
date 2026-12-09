@@ -61,7 +61,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | 25 | Tokenize with the frozen tokenizer, `<\|bos\|>` before each document (as `prepare_data.py` does); pack as uint16 `train.bin`/`dev.bin`/`test.bin` in a new `data/` folder; write `metadata.json` (`track_f_italian_v1`) and SHA256s | 24 | Sarah + AI | done | Sarah + AI, 7 Dec | `build_italian.py`, ledger L4 |
 | 26 | Leakage checks: no document in two splits; no exact duplicates across splits; optional near-duplicate check (e.g. MinHash) | 25 | Sarah + AI | done | Sarah + AI, 7 Dec | exact checks pass (L4); optional MinHash check not run |
 | 27 | CPU tests for the data pipeline (dedup, split disjointness, packing format readable by `continue_pretraining.py`) | 25 | Sarah + AI | done | Sarah + AI, 7 Dec | `tests/test_download_italian.py`, `test_build_italian.py` |
-| 28 | Choose the English replay slice (files, offsets, 50/25/25 cooldown mix or L2 only) and record it; check the slice has no duplicates with the frozen English validation | 16 | | todo | | |
+| 28 | Choose the English replay slice (files, offsets, 50/25/25 cooldown mix or L2 only) and record it; check the slice has no duplicates with the frozen English validation | 16 | Vittorio | doing | | |
 | 29 | Tokenizer statistics (**T3**, required): tokens per character and per byte, characters per token, document length in tokens (median, mean), number of documents, word split rate; Italian vs English; script committed | 25 | Sarah + AI | done | Sarah + AI, 7 Dec | `tokenizer_stats.py`, `results/tokenizer_stats.json`, ledger L5 |
 | 30 | (Optional, **F5**) plot of the tokens-per-word distribution, Italian vs English | 29 | | todo | | |
 
@@ -69,12 +69,12 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 31 | Find Italian benchmarks that actually run with our model (ITA-Bench, Evalita-LLM tasks via lm-eval-harness); pick a fixed set; record task versions, prompts, metrics, n and chance level | 18 | Sarah + AI | doing | | proposal in `planning/benchmarks.md`; awaiting group OK |
-| 32 | Italian benchmark evaluator in `VariABleS_TrackF/src/` (separate from `scripts/evaluate.py`) saving **per-question** results | 31 | | todo | | |
-| 33 | Save per-question results for the English benchmarks too (`scripts/evaluate.py` stores only totals; wrap it from `VariABleS_TrackF/src/` without changing the scoring) | 18 | | todo | | |
+| 31 | Find Italian benchmarks that actually run with our model (ITA-Bench, MultiBLiMP, Evalita FAQ via lm-eval-harness); pick a fixed set; record Italian/English task versions, prompts, metrics, n and chance level | 18 | Sarah + AI | doing | | selected four-family Italian proposal; Task 33 English retention suite is separate in `planning/benchmarks.md`; group confirmation still needed before M0 baseline is treated as agreed |
+| 32 | Italian benchmark evaluator in `VariABleS_TrackF/src/` (separate from `scripts/evaluate.py`) saving **per-question** results | 31 | Alessandra | doing | | `src/eval_italian_benchmarks.py` runs the 7 selected Italian tasks; 13 Task 32 tests + 3 Task 33 tests + 2 task-config tests pass; TaskManager/dataset/checkpoint/GPU smoke test pending |
+| 33 | Save per-question results for the English benchmarks too (`scripts/evaluate.py` stores only totals; wrap it from `VariABleS_TrackF/src/` without changing the scoring) | 18 | | doing | | `src/eval_english_benchmarks.py` wraps course scoring and logs per-question metrics; 3 CPU tests pass; course-submodule integration smoke test pending |
 | 34 | Per-sequence CE evaluator for the Italian test set and English validation (for error bars); must match `evaluate()`'s mean exactly | — | Sarah + AI | done | Sarah + AI, 8 Dec | `src/eval_ce.py`; CPU test: mean equals `evaluate()` to 1e-5, bytes match |
 | 35 | `VariABleS_TrackF/src/prompts.json`: ~5 Italian and 1–2 English prompts, sampling settings and seed. **Commit before any adaptation run; never edit afterwards** | — | Sarah + AI | doing | | draft committed 8 Dec (6 IT + 3 EN, three IT/EN pairs with identical meaning, incl. the course's example prompt, course default sampling); group to review and freeze |
-| 36 | M0 baselines: full English benchmarks, Italian benchmarks, Italian dev CE, generations from `prompts.json` | 32, 33, 35, 25 | | todo | | |
+| 36 | M0 baselines: full English benchmarks, Italian benchmarks, Italian dev CE, generations from `prompts.json` | 32, 33, 35, 25 | Sarah + AI | doing | | Existing English aggregate scores done 8 Dec (L15); per-question English logs via Task 33 and new Italian suite still needs smoke/full runs; generations still depend on task 35 |
 
 ## Proposal (target: 10 Dec, before the pilots)
 
@@ -88,8 +88,8 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
 | 39 | GPU smoke run of `continue_pretraining.py` (tiny budget): step-0 English CE equals 15's; measure tokens/s, peak memory, evaluation time; decide on sampled softmax and review fix 4 | 15, 25 | Sarah + AI | done | Sarah + AI, 8 Dec | step 0 = M0 exactly; 74k tokens/s; 19.25 GiB peak with `--compile` (OOM without, L10); full LR: English CE 3.58 after 10M tokens (L11) |
-| 40 | Learning-rate pilots: ~3 learning rates × ~40–50M tokens, each with its own short schedule; ledger rows; choose the learning rate on Italian dev CE and English CE (**F6**) | 39, 38 | | todo | | |
-| 41 | Fix the final budget from the measured speed; update the proposal | 40 | | todo | | |
+| 40 | Learning-rate pilots: ~3 learning rates × ~40–50M tokens, each with its own short schedule; ledger rows; choose the learning rate on Italian dev CE and English CE (**F6**) | 39, 38 | Sarah + AI | doing | | 3 pilots run 8 Dec (L12–L14): 1× / 0.3× / 0.1× → Italian 2.38 / 2.55 / 2.86, English 4.03 / 3.32 / 3.03 at 40M; LR choice pending (group) |
+| 41 | Fix the final budget from the measured speed; update the proposal | 40 | Vittorio | doing | | |
 | 42 | **M1** main run (Italian only) in tmux; monitor; back up `runs/` and `final.pt`; ledger row | 41 | | todo | | |
 | 43 | **M2** main run (same total budget, English replay share from the proposal); back up; ledger row | 41, 28 | | todo | | |
 | 44 | (Optional) extra replay shares (e.g. 10%, 30%) for a trade-off curve, or a second seed for M1, if budget and time allow | 42, 43 | | todo | | |
@@ -113,7 +113,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | 52 | Tables: **T1** main results (CE, ppl, Δ vs M0, bits per byte, benchmarks with n and SE, tokens, GPU-hours, cost), **T2** setup and lineage, **T3** tokenizer stats, **T4** errors, **T5** run ledger summary | 45–49, 29 | | todo | | |
 | 53 | Interpretation: what the evidence supports and what it does not; limitations (one seed, short pilots, benchmark noise near chance, possible replay overlap) | 50–52 | | todo | | |
 
-## Write-up and submission (target: report 23 Dec; slides before the presentation)
+## Write-up and submission (target: report and code by 29 Dec, the deadline; slides before the 17 Dec presentation)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|

@@ -3,7 +3,7 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 8 Dec 2026 (Sarah + AI)
+**Last updated:** 9 Dec 2026 (Vittorio + AI)
 
 ## Pick up here
 
@@ -19,7 +19,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 ## Status at a glance
 
-- **Dates:** project period ends 15 Dec; **presentation 17 Dec, 16:00**; report and code due 23 Dec.
+- **Dates:** **presentation 17 Dec, 16:00**; final code and report due **29 Dec** (latest announcement; the intro slides'
+  15 Dec project end and 23 Dec deadline are superseded).
 - Phase: **setup → pilots**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU and the GPU box.
 - **GPU setup done 8 Dec (tasks 11–15):** M0 English CE reproduced on our GPU: **2.799646** vs 2.799718 (diff 0.00007, course
   tolerance 0.001). Ledger L6–L7.
@@ -28,9 +29,23 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   **Always pass `--compile`** (without it: out of memory, L10).
 - **First finding (smoke run, full original LRs):** Italian dev CE 4.16 → 2.89 in 10M tokens, but English CE 2.80 → 3.58, past the
   3B reference (3.008) after only ~2M tokens. The learning-rate pilots (task 40) should include clearly lower LRs.
-- GPU spend so far: under $0.05 (plus storage while the instance is stopped).
-- In progress, **waiting for the group's OK**: task 31 (Italian benchmarks, `benchmarks.md`) and task 35 (`prompts.json`, 9 prompts;
-  Sarah is checking with the group 8 Dec). No job is running.
+- **LR pilots done 8 Dec (task 40, L12–L14):** 40M Italian tokens each, warmup 2M, decay 10M, seed 1337 (start: Italian 4.161, English 2.800).
+
+  | Peak LR (× original 6e-4 / 8e-4) | Italian dev CE | English CE |
+  |---|---:|---:|
+  | 1× | 2.382 | 4.034 |
+  | 0.3× | 2.547 | 3.315 |
+  | 0.1× | 2.857 | 3.033 |
+
+  No setting is best on both: lower LR keeps English much better and learns Italian more slowly. **Group chat, 8 Dec:** LR 0.3× proposed for
+  M1/M2 (Sarah); replay share agreed at 20%; budget is task 41. Record all three in `PROPOSAL.md`.
+- **M0 English benchmarks on our GPU (L15):** HellaSwag 39.07%, PIQA 67.52%, ARC-E 58.38%, ARC-C 27.90%, all within 1 SE of the
+  course's numbers. `results/m0/english_benchmarks.json`.
+- GPU spend so far: about $0.50 (ledger totals). No instance is rented now.
+- **Group chat, 8 Dec evening:** English replay share for M2 agreed at **20%** (80% Italian); peak LR **0.3×** proposed by Sarah;
+  final runs (M1, M2) planned to start **Thu 10 Dec**, results by the weekend. Italian prompt translations checked (Alessandra,
+  Vittorio): Sarah to freeze `prompts.json` (task 35). Alessandra is working out which Italian tests to use (tasks 31–32).
+- **9 Dec:** Vittorio took task 28 (English replay slice and its overlap check) and task 41 (budget). No job is running.
 - Repo access: all four (`sarah13logue`, `vtrbrb`, `Bokata1`, `adecocco`) have push rights (task 3 done 8 Dec).
 
 ## Done
@@ -88,12 +103,13 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 ## Current resources
 
-- **Vast.ai instance 64793363** (rented 8 Dec by Sarah): 1× RTX 3090, 150 GB disk, Sweden, machine 152460, reliability 99.5%,
-  $0.323/h running (storage ~$0.07/h), image `vastai/base-image` (NVIDIA CUDA template), Max CUDA 13.2, 6 CPU cores, 32 GB RAM.
-  - The SSH port may change on restart; copy the SSH command fresh each time.
-  - Lesson (8 Dec): the old instance 64304466 could not restart because its GPU had been taken by another renter ("Scheduling…",
-    could last hours to weeks); it was empty, so we rented this one instead. A stopped instance can always lose its GPU: keep the
-    setup a short list of commands so a fresh instance can be ready quickly.
+- **No GPU instance right now.** Instance 64793363 (RTX 3090, Sweden, $0.323/h) was destroyed by Sarah on 8 Dec after the pilots and
+  M0 benchmarks; all results needed are in `results/` and in git. Lost (not needed): smoke and pilot checkpoints, downloads.
+  - Next session: rent a fresh 3090 and redo the setup (ledger L6-L9): rsync code from the Mac (no GitHub login on the box), course
+    venv `miniple-challenge_original/.venv`, 50B checkpoint, 3B corpus, rebuild `italian_v1` and check hashes against
+    `results/italian_v1/metadata.json`, reproduce M0 CE ≈ 2.7997. Always train with `--compile`.
+  - Lesson (8 Dec): a stopped instance can lose its GPU to another renter ("Scheduling…" for hours to weeks), and storage costs
+    ~$0.07/h, so destroy between sessions and keep the setup a short list of commands.
 - Local Mac (Sarah): `.venv` at the repo root (CPU PyTorch) for running tests; not used for training.
   - Holds the built Italian data in `VariABleS_TrackF/data/` (3.4 GB with the slice). The GPU box needs it too: rebuild there with the
     same two commands (deterministic; compare hashes with `results/italian_v1/metadata.json`) or copy `italian_v1/` (1.7 GB).
@@ -134,32 +150,41 @@ Known limits:
 | 7 Dec | Italian slice (task 21): first 700 row groups of a seed-1337 permutation over all train row groups; no extra filter, no rehydration; exact dedup; split by document into test ≥ 5M, dev ≥ 5M, train the rest (≥ 800M tokens). Full table in `data_research.md` | representative of all crawl years; room for runs up to 1.6× the planned 500M; dev/test mirror the course's 5M validation |
 | 7 Dec | Report and slides are drafted in the repo as Markdown (`submission/REPORT.md`, `SLIDES.md`) with `[TODO #NN]` placeholders tied to tasks | everyone can edit, versioned, numbers traceable to a task; turned into real slides at the end (task 58) |
 | 7 Dec | A task or section can have several owners (`Name1, Name2`) | the whole group writes the report and slides |
+| 8 Dec | English replay share for M2: 20% of training tokens (80% Italian) | agreed in the group chat |
 
 ## Open decisions (settle in the proposal or the pilots)
 
-- Exact token budget for M1/M2 (300–500M) and the English replay share for M2 (e.g. 20%).
-- Peak learning rate (full 8e-4/6e-4 vs lower), warmup and decay lengths.
-- **Italian benchmarks (task 31), awaiting group OK:** proposal in `benchmarks.md`: `hellaswag_it`, `xcopa_it`, `lambada_openai_mt_it`,
-  Evalita FAQ (native, 6 prompts), all runnable with the course's likelihood harness; ARC-it, Belebele, Global-PIQA, other Evalita dropped.
-  If accepted, task 32 becomes a short wrapper around the course's `MiniPLEHarness`, and task 33 can be dropped.
+- Exact token budget for M1/M2 (300–500M): task 41 (Vittorio). The English replay share is decided: 20% (chat 8 Dec).
+- Peak learning rate: 0.3× proposed by Sarah after the pilots (chat 8 Dec); confirm in the proposal (task 38). Warmup and decay
+  lengths still open.
+- **Benchmarks (tasks 31–33):** revised on 9 Dec after the GitHub Task 31/32 review. The selected four families for Task 32 are Italian-only: MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita, and Evalita FAQ prompts 1, 2, 5 and 6. Task 33 separately covers the course's four English retention benchmarks. Task 31 still needs group confirmation. Task 32's Italian evaluator and Task 33's course-English per-question wrapper have been implemented and have CPU/helper tests; both still need a smoke run with the actual course submodule, pinned harness and M0 checkpoint. See `planning/benchmarks.md`.
 - Sampled softmax on or off (off now; check speed in the first pilot).
+
+## Benchmark evaluator update (9 Dec; current plan supersedes the earlier draft)
+
+- The earlier draft used HellaSwag IT, XCOPA IT, LAMBADA IT and six Evalita FAQ prompt variants. The selected four-family Task 32 suite is: MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita and Evalita FAQ prompts 1, 2, 5 and 6.
+- Task 32 language coverage is Italian only: `multiblimp_ita`, `itabench_hellaswag_it-it`, `itabench_piqa_it-it`, and Evalita FAQ prompts 1, 2, 5 and 6. Task 33 is the separate English retention suite.
+- FAQ task review found that the course-pinned official prompts 1, 2, 5 and 6 are question-only prompts; their `doc_to_choice` already supplies full answer texts from fields A-D, and `doc_to_target` selects the correct answer text. Thus official scoring is answer-text likelihood, not A/B/C/D label prediction. We use the built-in official tasks unchanged; prompts 3 and 4 also score answer texts but include option text in the prompt. The four variants each use the same 401 questions; report them separately and by unweighted mean, not as 1,604 independent items.
+- Task 32: `src/eval_italian_benchmarks.py` runs only the seven selected Italian tasks (MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita, and four FAQ prompt variants) and saves a summary JSON plus per-question JSONL. ITA-Bench HellaSwag/PIQA task files and `utils.py` are copied unchanged at commit `9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9`, with Apache-2.0 `LICENSE` and `NOTICE.md`. The four Evalita FAQ prompts use the course-pinned official tasks unchanged. Dataset revision prefixes are resolved to full SHAs and logged.
+- Task 33: `src/eval_english_benchmarks.py` wraps the course `scripts/evaluate.py` `MiniPLEHarness`, DATASETS, task YAMLs and revisions unchanged; it adds only `log_samples=True` and saves per-question JSONL for HellaSwag, PIQA, ARC-Easy and ARC-Challenge.
+- Tests added: 13 Task 32 helper tests, 3 Task 33 wrapper tests and 2 local task-config tests (18 total, all pass in this environment). Both scripts compile and their `--help` commands work. **Not yet verified:** TaskManager loading against the full course-pinned harness, actual dataset downloads, checkpoint loading, full GPU integration or reported scores. Task 31 group confirmation and integration smoke tests remain pending.
 
 ## Next (in order)
 
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
-1. Review and freeze the draft `VariABleS_TrackF/src/prompts.json` (task 35) before any adaptation run.
-2. Start the GPU and set it up: install, download the 50B checkpoint, **reproduce M0 English CE ≈ 2.7997**, download the 3B English corpus, put `italian_v1` on the box.
-3. Review and agree the draft `PROPOSAL.md` with the group (task 38).
-4. Choose the English replay slice (task 28) before M2.
-5. Run the pilots (learning rate, speed, memory), then M1, then M2.
-6. Evaluate (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
+1. Ask the group to confirm the revised benchmark proposal (task 31) and FAQ prompt selection (1/2/5/6).
+2. Run Task 32 and Task 33 smoke evaluations with the course submodule, pinned harness and M0 checkpoint; record actual dataset revisions and sample counts.
+3. Complete M0 Italian benchmarks and the still-open M0 generations (task 36); preserve the existing English M0 results and create per-question logs with Task 33.
+4. Freeze `VariABleS_TrackF/src/prompts.json` (task 35) and review the draft `PROPOSAL.md` with the group (task 38).
+5. Choose the English replay slice (task 28) and final token budget (task 41) before M2/M1 runs.
+6. Evaluate M1/M2 (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
    Sections that need no results (method, data, T3) can be written now.
 
 ## Open questions
 
 - Presentation: **17 Dec 2026, 16:00** (task 6 done 8 Dec). Still unknown: talk length (slides assume ~10 min).
 - Exact wording of the course's new AI guideline: to paste into `AI_USE_LOG.md` (task 5).
-- Does the group accept the benchmark set in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 33, 44, MinHash)?
+- Does the group accept the benchmark set and FAQ prompt selection in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 44, MinHash)?
 - Group cost ceiling and how to split it (task 8).
 - What the FineWeb-2 file prefixes `000`–`004` mean (not documented; only matters if we sample by prefix).
