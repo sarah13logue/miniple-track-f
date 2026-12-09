@@ -19,7 +19,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 ## Status at a glance
 
-- **Dates:** project period ends 15 Dec; **presentation 17 Dec, 16:00**; report and code due 23 Dec.
+- **Dates:** **presentation 17 Dec, 16:00**; final code and report due **29 Dec** (latest announcement; the intro slides'
+  15 Dec project end and 23 Dec deadline are superseded).
 - Phase: **setup → pilots**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU and the GPU box.
 - **GPU setup done 8 Dec (tasks 11–15):** M0 English CE reproduced on our GPU: **2.799646** vs 2.799718 (diff 0.00007, course
   tolerance 0.001). Ledger L6–L7.

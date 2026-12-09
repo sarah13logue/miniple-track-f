@@ -113,7 +113,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | 52 | Tables: **T1** main results (CE, ppl, Δ vs M0, bits per byte, benchmarks with n and SE, tokens, GPU-hours, cost), **T2** setup and lineage, **T3** tokenizer stats, **T4** errors, **T5** run ledger summary | 45–49, 29 | | todo | | |
 | 53 | Interpretation: what the evidence supports and what it does not; limitations (one seed, short pilots, benchmark noise near chance, possible replay overlap) | 50–52 | | todo | | |
 
-## Write-up and submission (target: report 23 Dec; slides before the presentation)
+## Write-up and submission (target: report and code by 29 Dec, the deadline; slides before the 17 Dec presentation)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
