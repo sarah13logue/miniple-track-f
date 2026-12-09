@@ -3,7 +3,7 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 8 Dec 2026 (Sarah + AI)
+**Last updated:** 9 Dec 2026 (Vittorio + AI)
 
 ## Pick up here
 
@@ -36,13 +36,15 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   | 0.3× | 2.547 | 3.315 |
   | 0.1× | 2.857 | 3.033 |
 
-  No setting is best on both: lower LR keeps English much better and learns Italian more slowly. **Decision needed (group):** LR for
-  M1/M2 (AI suggestion: 0.3×), plus budget and replay share; record in `PROPOSAL.md`.
+  No setting is best on both: lower LR keeps English much better and learns Italian more slowly. **Group chat, 8 Dec:** LR 0.3× proposed for
+  M1/M2 (Sarah); replay share agreed at 20%; budget is task 41. Record all three in `PROPOSAL.md`.
 - **M0 English benchmarks on our GPU (L15):** HellaSwag 39.07%, PIQA 67.52%, ARC-E 58.38%, ARC-C 27.90%, all within 1 SE of the
   course's numbers. `results/m0/english_benchmarks.json`.
 - GPU spend so far: about $0.50 (ledger totals). No instance is rented now.
-- In progress, **waiting for the group's OK**: task 31 (Italian benchmarks, `benchmarks.md`) and task 35 (`prompts.json`, 9 prompts;
-  Sarah is checking with the group 8 Dec). No job is running.
+- **Group chat, 8 Dec evening:** English replay share for M2 agreed at **20%** (80% Italian); peak LR **0.3×** proposed by Sarah;
+  final runs (M1, M2) planned to start **Thu 10 Dec**, results by the weekend. Italian prompt translations checked (Alessandra,
+  Vittorio): Sarah to freeze `prompts.json` (task 35). Alessandra is working out which Italian tests to use (tasks 31–32).
+- **9 Dec:** Vittorio took task 28 (English replay slice and its overlap check) and task 41 (budget). No job is running.
 - Repo access: all four (`sarah13logue`, `vtrbrb`, `Bokata1`, `adecocco`) have push rights (task 3 done 8 Dec).
 
 ## Done
@@ -147,12 +149,14 @@ Known limits:
 | 7 Dec | Italian slice (task 21): first 700 row groups of a seed-1337 permutation over all train row groups; no extra filter, no rehydration; exact dedup; split by document into test ≥ 5M, dev ≥ 5M, train the rest (≥ 800M tokens). Full table in `data_research.md` | representative of all crawl years; room for runs up to 1.6× the planned 500M; dev/test mirror the course's 5M validation |
 | 7 Dec | Report and slides are drafted in the repo as Markdown (`submission/REPORT.md`, `SLIDES.md`) with `[TODO #NN]` placeholders tied to tasks | everyone can edit, versioned, numbers traceable to a task; turned into real slides at the end (task 58) |
 | 7 Dec | A task or section can have several owners (`Name1, Name2`) | the whole group writes the report and slides |
+| 8 Dec | English replay share for M2: 20% of training tokens (80% Italian) | agreed in the group chat |
 
 ## Open decisions (settle in the proposal or the pilots)
 
-- Exact token budget for M1/M2 (300–500M) and the English replay share for M2 (e.g. 20%).
-- Peak learning rate (full 8e-4/6e-4 vs lower), warmup and decay lengths.
-- **Italian benchmarks (task 31), awaiting group OK:** proposal in `benchmarks.md`: `hellaswag_it`, `xcopa_it`, `lambada_openai_mt_it`,
+- Exact token budget for M1/M2 (300–500M): task 41 (Vittorio). The English replay share is decided: 20% (chat 8 Dec).
+- Peak learning rate: 0.3× proposed by Sarah after the pilots (chat 8 Dec); confirm in the proposal (task 38). Warmup and decay
+  lengths still open.
+- **Italian benchmarks (task 31), awaiting group OK; Alessandra is working on it (chat 8 Dec):** proposal in `benchmarks.md`: `hellaswag_it`, `xcopa_it`, `lambada_openai_mt_it`,
   Evalita FAQ (native, 6 prompts), all runnable with the course's likelihood harness; ARC-it, Belebele, Global-PIQA, other Evalita dropped.
   If accepted, task 32 becomes a short wrapper around the course's `MiniPLEHarness`, and task 33 can be dropped.
 - Sampled softmax on or off (off now; check speed in the first pilot).
@@ -161,10 +165,10 @@ Known limits:
 
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
-1. Review and freeze the draft `VariABleS_TrackF/src/prompts.json` (task 35) before any adaptation run.
+1. Freeze `VariABleS_TrackF/src/prompts.json` (task 35, Sarah; translations checked in the chat 8 Dec) before any adaptation run.
 2. When decisions are in: rent a fresh GPU and redo the setup (see Current resources), then run M1.
 3. Review and agree the draft `PROPOSAL.md` with the group (task 38).
-4. Choose the English replay slice (task 28) before M2.
+4. Choose the English replay slice (task 28, Vittorio) before M2.
 5. Pilots done (L12-L14): group picks the LR, then M1, then M2.
 6. Evaluate (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
    Sections that need no results (method, data, T3) can be written now.

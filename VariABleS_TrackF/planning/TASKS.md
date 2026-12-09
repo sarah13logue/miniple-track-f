@@ -61,7 +61,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | 25 | Tokenize with the frozen tokenizer, `<\|bos\|>` before each document (as `prepare_data.py` does); pack as uint16 `train.bin`/`dev.bin`/`test.bin` in a new `data/` folder; write `metadata.json` (`track_f_italian_v1`) and SHA256s | 24 | Sarah + AI | done | Sarah + AI, 7 Dec | `build_italian.py`, ledger L4 |
 | 26 | Leakage checks: no document in two splits; no exact duplicates across splits; optional near-duplicate check (e.g. MinHash) | 25 | Sarah + AI | done | Sarah + AI, 7 Dec | exact checks pass (L4); optional MinHash check not run |
 | 27 | CPU tests for the data pipeline (dedup, split disjointness, packing format readable by `continue_pretraining.py`) | 25 | Sarah + AI | done | Sarah + AI, 7 Dec | `tests/test_download_italian.py`, `test_build_italian.py` |
-| 28 | Choose the English replay slice (files, offsets, 50/25/25 cooldown mix or L2 only) and record it; check the slice has no duplicates with the frozen English validation | 16 | | todo | | |
+| 28 | Choose the English replay slice (files, offsets, 50/25/25 cooldown mix or L2 only) and record it; check the slice has no duplicates with the frozen English validation | 16 | Vittorio | doing | | |
 | 29 | Tokenizer statistics (**T3**, required): tokens per character and per byte, characters per token, document length in tokens (median, mean), number of documents, word split rate; Italian vs English; script committed | 25 | Sarah + AI | done | Sarah + AI, 7 Dec | `tokenizer_stats.py`, `results/tokenizer_stats.json`, ledger L5 |
 | 30 | (Optional, **F5**) plot of the tokens-per-word distribution, Italian vs English | 29 | | todo | | |
 
@@ -89,7 +89,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 |---|---|---|---|---|---|---|
 | 39 | GPU smoke run of `continue_pretraining.py` (tiny budget): step-0 English CE equals 15's; measure tokens/s, peak memory, evaluation time; decide on sampled softmax and review fix 4 | 15, 25 | Sarah + AI | done | Sarah + AI, 8 Dec | step 0 = M0 exactly; 74k tokens/s; 19.25 GiB peak with `--compile` (OOM without, L10); full LR: English CE 3.58 after 10M tokens (L11) |
 | 40 | Learning-rate pilots: ~3 learning rates × ~40–50M tokens, each with its own short schedule; ledger rows; choose the learning rate on Italian dev CE and English CE (**F6**) | 39, 38 | Sarah + AI | doing | | 3 pilots run 8 Dec (L12–L14): 1× / 0.3× / 0.1× → Italian 2.38 / 2.55 / 2.86, English 4.03 / 3.32 / 3.03 at 40M; LR choice pending (group) |
-| 41 | Fix the final budget from the measured speed; update the proposal | 40 | | todo | | |
+| 41 | Fix the final budget from the measured speed; update the proposal | 40 | Vittorio | doing | | |
 | 42 | **M1** main run (Italian only) in tmux; monitor; back up `runs/` and `final.pt`; ledger row | 41 | | todo | | |
 | 43 | **M2** main run (same total budget, English replay share from the proposal); back up; ledger row | 41, 28 | | todo | | |
 | 44 | (Optional) extra replay shares (e.g. 10%, 30%) for a trade-off curve, or a second seed for M1, if budget and time allow | 42, 43 | | todo | | |
