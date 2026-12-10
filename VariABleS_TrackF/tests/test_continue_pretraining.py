@@ -106,8 +106,9 @@ class ContinuePretrainingTests(unittest.TestCase):
             self.assertEqual(done["event"], "complete")
             self.assertEqual((done["italian_tokens"], done["english_tokens"]), (12 * 16, 4 * 16))
             self.assertIsNotNone(done["cost_usd"])
+            # Every 128 tokens (step 4), plus the end of warmup (step 1) and the start of cooldown (step 6).
             self.assertEqual(sorted(p.name for p in (out / "snapshots").iterdir()),
-                             ["tokens_00000000128.pt"])
+                             ["tokens_00000000032.pt", "tokens_00000000128.pt", "tokens_00000000192.pt"])
             final = torch.load(out / "final.pt", weights_only=False)
             self.assertFalse(torch.equal(final["model"]["token_embedding.weight"],
                                          init.state_dict()["token_embedding.weight"]))

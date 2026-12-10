@@ -12,7 +12,8 @@ Logged to <out-dir>/metrics.jsonl:
   eval       Italian dev CE and English frozen-validation CE at the same step, with bits per byte;
              always at step 0 (before any update; must equal the init checkpoint's numbers), at
              1M/2M/5M/10M tokens (EARLY_EVAL_TOKENS), every --eval-every-tokens, and at the end
-  snapshot   weights-only checkpoint at fixed token milestones
+  snapshot   weights-only checkpoint at fixed token milestones and at the schedule boundaries
+             (end of warmup, start of cooldown)
   complete   wall-clock time, GPU-hours and cost
 """
 from __future__ import annotations
@@ -92,7 +93,8 @@ def parse_args(argv=None):
     p.add_argument("--eval-sequences", type=int, default=128,
                    help="Sequences of --seq-len for both Italian dev and English validation")
     p.add_argument("--snapshot-every-tokens", type=int, default=100_000_000,
-                   help="Weights-only snapshot interval (0 disables)")
+                   help="Weights-only snapshot interval (0 disables); the end of warmup and the start of "
+                        "cooldown are always snapshotted")
     p.add_argument("--log-interval", type=int, default=10)
 
     p.add_argument("--attn", choices=["auto", "flash", "sdpa"], default="auto")
@@ -288,6 +290,7 @@ def main(argv=None):
     eval_every = max(1, args.eval_every_tokens // tokens_per_step)
     early_eval_steps = {math.ceil(t / tokens_per_step) for t in EARLY_EVAL_TOKENS}
     snap_every = args.snapshot_every_tokens // tokens_per_step
+    snap_steps = {warmup_steps, stable_end}  # schedule boundaries, kept for diagnosis
     run_eval(0)  # correctness check: must equal the init checkpoint's own numbers
 
     raw_model.train()
@@ -344,7 +347,7 @@ def main(argv=None):
                 lang_n[k] = 0
         if done % eval_every == 0 or done in early_eval_steps or done == total_steps:
             window_start += run_eval(done)  # keep eval time out of tokens_per_second
-        if snap_every and done % snap_every == 0 and done < total_steps:  # final.pt covers the end
+        if (snap_every and done % snap_every == 0 or done in snap_steps) and done < total_steps:  # final.pt covers the end
             t0 = time.perf_counter()
             snapshot(done)
             window_start += time.perf_counter() - t0  # keep snapshot time out of tokens_per_second

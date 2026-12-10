@@ -59,8 +59,8 @@ Read by the AI 10 Dec. Full text: `submission/PROPOSAL.md`. The key commitments:
   decay to 0 over 762; peak 0.3× (AdamW 1.8e-4, Muon 2.4e-4); weights only, fresh optimizer; `--compile` always.
 - **In-run evaluation:** every 50 updates (pass `--eval-every-tokens 8192000`; the default is 20M), Italian dev and
   English validation, first 128 sequences each. During training only Italian dev loss may drive a decision.
-- **Checkpoints:** final (with SHA256) plus snapshots at updates 153 and 2,289. **The trainer cannot do this yet**
-  (only every N tokens): add it before M1.
+- **Checkpoints:** final (with SHA256) plus snapshots at updates 153 and 2,289: the trainer now always snapshots the
+  end of warmup and the start of cooldown (10 Dec). Pass `--snapshot-every-tokens 0` to skip the extra 100M-token ones.
 - **Stopping:** full 3,051 updates, no early stopping. If a run diverges, stop, log it, and any fix is applied to every
   M1 and M2 run, which are all rerun.
 - **Correctness checks to record:** seed check (seeds 1337 and 1338 on the same data, 50 updates: same losses);
@@ -203,11 +203,10 @@ Known limits:
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
 1. Rent a fresh GPU and redo the setup (see Current resources); make the seed copies `italian_v1_s1338`, `_s1339`.
-2. Code before M1: snapshots at updates 153 and 2,289 (the trainer only snapshots every N tokens now).
-3. On the box: seed check (2 × 50 updates), evaluator smoke test on M0 (English totals must match L15), M0 Italian
+2. On the box: seed check (2 × 50 updates), evaluator smoke test on M0 (English totals must match L15), M0 Italian
    benchmarks and generations (task 36).
-4. M1 seeds 1337, 1338, 1339; then M2 seeds once Vittorio's replay slice (task 28) is ready.
-5. After all six runs: final evaluation (test set once), statistics, figures and tables, then `REPORT.md` and `SLIDES.md`
+3. M1 seeds 1337, 1338, 1339; then M2 seeds once Vittorio's replay slice (task 28) is ready.
+4. After all six runs: final evaluation (test set once), statistics, figures and tables, then `REPORT.md` and `SLIDES.md`
    (talk about 8 min) and the demo.
 
 ## Open questions
