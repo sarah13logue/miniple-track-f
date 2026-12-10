@@ -53,9 +53,9 @@ Owners:
   - Repeat exposure: **none planned**. The largest run uses at most 500M of the 831M Italian train tokens, in one pass; replay
     files are read once from the recorded offsets.
 - **Training token budget, evaluation grid, learning-rate schedule:**
-  - Budget: [TODO #41: fixed from the measured speed, PROPOSED 300–500M tokens per run], the same for M1 and M2.
-  - Schedule: warmup–stable–decay, linear decay to zero; warmup length and peak learning rates [TODO #40: chosen in the pilots;
-    candidates include the original peaks, Muon 8e-4 / AdamW 6e-4, and lower values].
+  - Budget: **500M tokens per run** (decided 10 Dec; ≈ 1.9 h at the measured 74k tokens/s), the same for M1 and M2.
+  - Schedule: warmup–stable–decay, linear decay to zero; peak learning rates **0.3× the original** (Muon 2.4e-4 / AdamW 1.8e-4;
+    decided 10 Dec from the pilots, ledger L12–L14). Warmup 25M and decay 125M tokens (PROPOSED: the pilots' 5% / 25% proportions).
   - Batch: 20 sequences × 4 accumulation steps × 2,048 tokens = 163,840 tokens per update.
   - Evaluation during training: Italian dev CE and English frozen CE (128 × 2,048 tokens each, the course protocol) at step 0, after
     1M, 2M, 5M and 10M tokens, then every 20M tokens and at the end. Weights-only snapshots every 100M tokens (for F1 paths).
@@ -102,5 +102,5 @@ Planned runs; every real run, including failed pilots, goes in `EXPERIMENT_LEDGE
 |---|---|---:|---:|---:|---|---|
 | control (M0) | supplied 50B checkpoint, evaluated only | 1337 (inherited) | 0 (inherits 50B EN) | ~1 (evaluations) | proposed | reproduce English CE ≈ 2.7997 first |
 | pilots | ~3 peak learning rates, short schedules, Italian only | 1337 | ~3 × 45M | ~0.5 | proposed | choose the learning rate |
-| candidate (M1) | Italian only | 1337 | [TODO #41] | ~1.75 | proposed | — |
-| ablation (M2) | [TODO #37] English replay at the same total tokens | 1337 | [TODO #41] | ~1.75 | proposed | — |
+| candidate (M1) | Italian only | 1337 | 500M | ~1.75 | proposed | — |
+| ablation (M2) | [TODO #37] English replay at the same total tokens | 1337 | 500M | ~1.75 | proposed | — |

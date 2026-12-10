@@ -88,8 +88,8 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
 | 39 | GPU smoke run of `continue_pretraining.py` (tiny budget): step-0 English CE equals 15's; measure tokens/s, peak memory, evaluation time; decide on sampled softmax and review fix 4 | 15, 25 | Sarah + AI | done | Sarah + AI, 8 Dec | step 0 = M0 exactly; 74k tokens/s; 19.25 GiB peak with `--compile` (OOM without, L10); full LR: English CE 3.58 after 10M tokens (L11) |
-| 40 | Learning-rate pilots: ~3 learning rates × ~40–50M tokens, each with its own short schedule; ledger rows; choose the learning rate on Italian dev CE and English CE (**F6**) | 39, 38 | Sarah + AI | doing | | 3 pilots run 8 Dec (L12–L14): 1× / 0.3× / 0.1× → Italian 2.38 / 2.55 / 2.86, English 4.03 / 3.32 / 3.03 at 40M; LR choice pending (group) |
-| 41 | Fix the final budget from the measured speed; update the proposal | 40 | Vittorio | doing | | |
+| 40 | Learning-rate pilots: ~3 learning rates × ~40–50M tokens, each with its own short schedule; ledger rows; choose the learning rate on Italian dev CE and English CE (**F6**) | 39, 38 | Sarah + AI | done | Sarah, 10 Dec | LR 0.3× chosen 10 Dec; 3 pilots run 8 Dec (L12–L14): 1× / 0.3× / 0.1× → Italian 2.38 / 2.55 / 2.86, English 4.03 / 3.32 / 3.03 at 40M; LR choice pending (group) |
+| 41 | Fix the final budget from the measured speed; update the proposal | 40 | Vittorio, Sarah | done | Sarah, 10 Dec | 500M tokens per run (≈ 1.9 h at 74k tokens/s); in `PROPOSAL.md` |
 | 42 | **M1** main run (Italian only) in tmux; monitor; back up `runs/` and `final.pt`; ledger row | 41 | | todo | | |
 | 43 | **M2** main run (same total budget, English replay share from the proposal); back up; ledger row | 41, 28 | | todo | | |
 | 44 | (Optional) extra replay shares (e.g. 10%, 30%) for a trade-off curve, or a second seed for M1, if budget and time allow | 42, 43 | | todo | | |
