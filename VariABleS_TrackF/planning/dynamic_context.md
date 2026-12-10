@@ -3,7 +3,7 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 9 Dec 2026 (Vittorio + AI)
+**Last updated:** 10 Dec 2026 (Bozhidar)
 
 ## Pick up here
 
@@ -19,7 +19,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 ## Status at a glance
 
-- **Dates:** **presentation 17 Dec, 16:00**; final code and report due **29 Dec** (latest announcement; the intro slides'
+- **Dates:** **presentation 17 Dec, 16:00, presenting time about 8 min**; final code and report due **29 Dec** (latest announcement; the intro slides'
   15 Dec project end and 23 Dec deadline are superseded).
 - Phase: **setup → pilots**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU and the GPU box.
 - **GPU setup done 8 Dec (tasks 11–15):** M0 English CE reproduced on our GPU: **2.799646** vs 2.799718 (diff 0.00007, course
@@ -183,7 +183,7 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 
 ## Open questions
 
-- Presentation: **17 Dec 2026, 16:00** (task 6 done 8 Dec). Still unknown: talk length (slides assume ~10 min).
+- Presentation: **17 Dec 2026, 16:00** (task 6 done 8 Dec). Talk length **about 8 min** (Information from Google Classroom post by Siria Sannino on 08.12).
 - Exact wording of the course's new AI guideline: to paste into `AI_USE_LOG.md` (task 5).
 - Does the group accept the benchmark set and FAQ prompt selection in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 44, MinHash)?
 - Group cost ceiling and how to split it (task 8).
