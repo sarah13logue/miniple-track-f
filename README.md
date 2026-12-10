@@ -22,6 +22,7 @@ Our group's work for the MiniPLE challenge (Fundamentals of Data Science, Sapien
 | `VariABleS_TrackF/src/download_italian.py` | Downloads the decided FineWeb-2 Italian slice (pinned revision, seeded row groups) with a provenance manifest |
 | `VariABleS_TrackF/src/build_italian.py` | Dedups, splits by document, tokenizes and packs the slice into `train/dev/test.bin` + `metadata.json` (format `track_f_italian_v1`) with leakage checks |
 | `VariABleS_TrackF/src/tokenizer_stats.py` | Table T3: tokenizer statistics, Italian dev vs frozen English validation (writes `VariABleS_TrackF/results/tokenizer_stats.json`) |
+| `VariABleS_TrackF/src/shuffle_italian_train.py` | Seed-specific copy of the Italian data with the training documents reshuffled (extra seeds; `--seed` alone does not change a run) |
 | `VariABleS_TrackF/src/eval_ce.py` | Per-sequence CE of a checkpoint on a token file (Italian test, English validation), with standard error and bits per byte |
 | `VariABleS_TrackF/src/eval_italian_benchmarks.py` | Four-family Italian benchmark evaluator: MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita, and Evalita FAQ prompts 1/2/5/6; saves summary JSON and per-question JSONL |
 | `VariABleS_TrackF/src/eval_english_benchmarks.py` | Task 33 wrapper for the course English HellaSwag, PIQA, ARC-Easy and ARC-Challenge evaluations; preserves course scoring and saves per-question JSONL |
