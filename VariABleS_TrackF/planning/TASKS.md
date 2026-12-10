@@ -47,7 +47,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 16 | Download and verify the 3B English corpus (needed for replay): `download_data.py`, `--validate-data-only`, `sha256sum --check` | 13 | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | all 6 files OK (L8) |
 | 17 | Sanity generations from M0 (one English prompt, one Italian prompt) to see the "before" behaviour | 14 | Sarah | ✅ done | Sarah, 10 Dec | superseded: covered by task 36 (M0 generations from all 9 frozen prompts, run on the box before M1); no separate run |
 | 18 | `pip install -r requirements-eval.txt`; functional check of `scripts/evaluate.py --limit 2` on M0 (never report `--limit` scores) | 14 | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | 4 English tasks run with `--limit 2` (L8; never report these) |
-| 19 | Backup routine: push code; copy `runs/` results to a Mac or cloud with `rsync`/`scp`; test it once | 13 | | ⬜ todo | | |
+| 19 | Backup routine: push code; copy `runs/` results to a Mac or cloud with `rsync`/`scp`; test it once | 13 | Sarah + AI | ✅ done | Sarah, 10 Dec | tested 8 Dec: run metrics, logs and M0 results copied box → Mac with rsync (`results/m0/`, `results/runs/`); checkpoints go to Sarah's Mac before the box is destroyed (Decisions, 10 Dec) |
 
 ## Italian data and tokenizer statistics (target: 9 Dec)
 
