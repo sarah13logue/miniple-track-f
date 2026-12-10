@@ -136,8 +136,10 @@ Read by the AI 10 Dec. Full text: `submission/PROPOSAL.md`. The key commitments:
 
 ## Current resources
 
-- **No GPU instance right now.** Instance 64793363 (RTX 3090, Sweden, $0.323/h) was destroyed by Sarah on 8 Dec after the pilots and
-  M0 benchmarks; all results needed are in `results/` and in git. Lost (not needed): smoke and pilot checkpoints, downloads.
+- **Vast.ai instance 65121585** (rented 10 Dec by Sarah, on-demand): 1× RTX 3090, Taiwan, machine 36023, reliability
+  99.95%, $0.282/h running, 150 GB disk, 8 CPU, 32 GB RAM, driver 610.57.04. SSH (10 Dec): `ssh -p 50345 root@220.130.209.122`.
+  Code rsynced from the Mac at `82cb25c` to `/root/miniple-track-f`; logs in `/root/logs/`. The earlier instance 64793363
+  (Sweden) was destroyed 8 Dec.
   - Next session: rent a fresh 3090 and redo the setup (ledger L6-L9): rsync code from the Mac (no GitHub login on the box), course
     venv `miniple-challenge_original/.venv`, 50B checkpoint, 3B corpus, rebuild `italian_v1` and check hashes against
     `results/italian_v1/metadata.json`, reproduce M0 CE ≈ 2.7997. Always train with `--compile`.
