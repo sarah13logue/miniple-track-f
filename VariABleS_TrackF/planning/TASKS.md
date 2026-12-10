@@ -33,7 +33,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 7 | Vast.ai account, credit, SSH key added | — | Sarah | ✅ done | Sarah, 5 Dec | |
 | 8 | Agree a group cost ceiling (e.g. $40) and how to split it; record it in `dynamic_context.md` | — | all | ✅ done | Sarah, 10 Dec | ceiling €30 for now |
 | 9 | Each teammate: clone the repo with `--recurse-submodules` (see README), read `fixed_context.md` and `dynamic_context.md`, run `python -m unittest discover -s VariABleS_TrackF/tests` | 3 | all | ⬜ todo | | |
-| 10 | Decide who has GPU access (Vast account owner, shared SSH keys) and how results are backed up off the instance | 7 | all | ⬜ todo | | |
+| 10 | Decide who has GPU access (Vast account owner, shared SSH keys) and how results are backed up off the instance | 7 | Sarah | ✅ done | Sarah, 10 Dec | Sarah rents the Vast instance; results and checkpoints are copied to Sarah's Mac before the box is destroyed (`dynamic_context.md` Decisions, 10 Dec) |
 
 ## GPU setup and reproducing M0 (target: 8 Dec) (costs money: start the instance only for a work block)
 
