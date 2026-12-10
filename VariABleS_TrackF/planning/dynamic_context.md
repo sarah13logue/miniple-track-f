@@ -10,10 +10,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 1. Get the latest code: `git pull && git submodule update --init` (first time: clone with `--recurse-submodules`, see the top-level README).
 2. Read `fixed_context.md` (rules), then this file, then `data_research.md` (the Italian data findings).
 3. Check the tests still pass: `python -m unittest discover -s VariABleS_TrackF/tests` from the repo root.
-4. **The Italian data is built** (`VariABleS_TrackF/data/italian_v1/`, not in git; provenance in `VariABleS_TrackF/results/italian_v1/`).
-   **Next: start the GPU (task 11, a group member does this) and set it up (12–15, reproduce M0).** With the group: confirm the
-   Italian benchmarks (`benchmarks.md`, task 31) and freeze the draft `prompts.json` (task 35, group reviewing 8 Dec). Before any M2 run, do task 28.
-   Tasks 5, 8, 9 (AI guideline, cost ceiling, each teammate clones and runs the tests) need no code and can be done in parallel.
+4. **The proposal is final (10 Dec, Sarah): read `submission/PROPOSAL.md`** or the summary below before running anything;
+   the runs must follow it. Data is built (`data/italian_v1/`, not in git). Before any M2 run, do task 28 (replay slice).
 5. **Everyone:** the report and slide drafts are `VariABleS_TrackF/submission/REPORT.md` and `SLIDES.md`. Put your name on the
    `Owners:` line of the sections you will write (several names are fine); find open gaps with `grep -n TODO` on either file.
 
@@ -47,6 +45,35 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   Vittorio): Sarah to freeze `prompts.json` (task 35). Alessandra is working out which Italian tests to use (tasks 31–32).
 - **9 Dec:** Vittorio took task 28 (English replay slice and its overlap check) and task 41 (budget). No job is running.
 - Repo access: all four (`sarah13logue`, `vtrbrb`, `Bokata1`, `adecocco`) have push rights (task 3 done 8 Dec).
+
+## Proposal (final, 10 Dec, Sarah): what the runs must follow
+
+Read by the AI 10 Dec. Full text: `submission/PROPOSAL.md`. The key commitments:
+
+- **Arms:** M0 (50B checkpoint, untrained), M1 (500M Italian, r = 0), M2 (r = 0.2: 99,942,400 English + 399,933,440
+  Italian, every 5th micro-batch English; the Italian part is the first 399.9M tokens of M1's stream for the same seed).
+- **Seeds:** 1337, 1338, 1339 per arm. `--seed` alone does nothing here, so seed s trains on `italian_v1_s<s>`
+  (`src/shuffle_italian_train.py`; 1337 uses the original `italian_v1`). M1 and M2 with the same seed share the Italian
+  order; the English replay slice is the same for all seeds. Fewer than 3 completed runs in an arm = "preliminary".
+- **Budget and schedule:** 3,051 updates × 163,840 = 499,875,840 tokens; warmup 153 updates, stable to 2,289, linear
+  decay to 0 over 762; peak 0.3× (AdamW 1.8e-4, Muon 2.4e-4); weights only, fresh optimizer; `--compile` always.
+- **In-run evaluation:** every 50 updates (pass `--eval-every-tokens 8192000`; the default is 20M), Italian dev and
+  English validation, first 128 sequences each. During training only Italian dev loss may drive a decision.
+- **Checkpoints:** final (with SHA256) plus snapshots at updates 153 and 2,289. **The trainer cannot do this yet**
+  (only every N tokens): add it before M1.
+- **Stopping:** full 3,051 updates, no early stopping. If a run diverges, stop, log it, and any fix is applied to every
+  M1 and M2 run, which are all rerun.
+- **Correctness checks to record:** seed check (seeds 1337 and 1338 on the same data, 50 updates: same losses);
+  M2's loader yields exactly 2,440 English and 9,764 Italian micro-batches; step 0 = M0.
+- **Final evaluation, once, after all six runs:** Italian test CE on all 2,441 sequences (`eval_ce.py`); English CE in two
+  forms: course protocol (first 128, `evaluate_loss.py`, compared with 3.008) and all 2,441 (`eval_ce.py`, used for the
+  replay test, also reported on the other 2,313 sequences alone as a robustness check). Benchmarks and generations on
+  M0 and all six checkpoints.
+- **Success criteria (fixed before any M1/M2 run):** overall: M1 mean Italian CE below M0 and English above, each by
+  more than 2 paired SE, all three seeds in the same direction. Replay: M2 English below M1 by more than 2 paired SE (mean
+  and each seed pair); M2's English rise is at most 75% of M1's; M2 keeps at least 90% of M1's Italian gain. Ratios only
+  if M1's effects exceed 2 SE, with a 95% paired bootstrap CI over sequences on seed-averaged per-sequence CE.
+- **Cost:** about 17 GPU-hours, about $5.50; ceiling €30.
 
 ## Done
 
@@ -175,12 +202,13 @@ Known limits:
 
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
-1. Vittorio: token budget (task 41) and English replay slice (task 28).
-2. Rent a fresh GPU and redo the setup (see Current resources). First jobs: smoke-test the task 32/33 evaluators on M0 (check
-   the English totals match L15), then the M0 Italian benchmarks and generations (task 36).
-3. Agree the draft `PROPOSAL.md` (task 38; LR 0.3× proposed), then M1, then M2.
-4. Evaluate (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
-   Sections that need no results (method, data, T3) can be written now.
+1. Rent a fresh GPU and redo the setup (see Current resources); make the seed copies `italian_v1_s1338`, `_s1339`.
+2. Code before M1: snapshots at updates 153 and 2,289 (the trainer only snapshots every N tokens now).
+3. On the box: seed check (2 × 50 updates), evaluator smoke test on M0 (English totals must match L15), M0 Italian
+   benchmarks and generations (task 36).
+4. M1 seeds 1337, 1338, 1339; then M2 seeds once Vittorio's replay slice (task 28) is ready.
+5. After all six runs: final evaluation (test set once), statistics, figures and tables, then `REPORT.md` and `SLIDES.md`
+   (talk about 8 min) and the demo.
 
 ## Open questions
 
