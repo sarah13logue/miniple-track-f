@@ -23,6 +23,9 @@ Our group's work for the MiniPLE challenge (Fundamentals of Data Science, Sapien
 | `VariABleS_TrackF/src/build_italian.py` | Dedups, splits by document, tokenizes and packs the slice into `train/dev/test.bin` + `metadata.json` (format `track_f_italian_v1`) with leakage checks |
 | `VariABleS_TrackF/src/tokenizer_stats.py` | Table T3: tokenizer statistics, Italian dev vs frozen English validation (writes `VariABleS_TrackF/results/tokenizer_stats.json`) |
 | `VariABleS_TrackF/src/eval_ce.py` | Per-sequence CE of a checkpoint on a token file (Italian test, English validation), with standard error and bits per byte |
+| `VariABleS_TrackF/src/eval_italian_benchmarks.py` | Four-family Italian benchmark evaluator: MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita, and Evalita FAQ prompts 1/2/5/6; saves summary JSON and per-question JSONL |
+| `VariABleS_TrackF/src/eval_english_benchmarks.py` | Task 33 wrapper for the course English HellaSwag, PIQA, ARC-Easy and ARC-Challenge evaluations; preserves course scoring and saves per-question JSONL |
+| `VariABleS_TrackF/src/eval_tasks/` | Local ITA-Bench HellaSwag/PIQA task YAMLs and source attribution/licence; Evalita FAQ uses the course-pinned built-in tasks |
 | `VariABleS_TrackF/src/continue_pretraining.py` | New training stage from the 50B weights: fresh optimizer/schedule, Italian + optional English replay, joint Italian/English evaluation |
 | `VariABleS_TrackF/tests/` | CPU tests for our code |
 | `miniple-challenge_original/` | The course repository, unchanged (submodule) |
@@ -46,7 +49,33 @@ exactly as the course docs describe.
 python -m unittest discover -s VariABleS_TrackF/tests         # our tests
 (cd miniple-challenge_original && python -m unittest discover -s tests)  # course tests
 python VariABleS_TrackF/src/continue_pretraining.py --help
+python VariABleS_TrackF/src/eval_italian_benchmarks.py --help
+python VariABleS_TrackF/src/eval_english_benchmarks.py --help
 ```
+
+After installing the course evaluation requirements and downloading the required checkpoint, run both evaluators
+from the repository root. Use the same `--data-dir` as the course evaluator:
+
+```bash
+# Task 32: four-family Italian suite
+python VariABleS_TrackF/src/eval_italian_benchmarks.py \
+  --checkpoint <checkpoint.pt> \
+  --data-dir <course-validation-dir> \
+  --out VariABleS_TrackF/results/italian_benchmarks/m0.json
+
+# Task 33: course's original English retention benchmarks, with per-question logs
+python VariABleS_TrackF/src/eval_english_benchmarks.py \
+  --checkpoint <checkpoint.pt> \
+  --data-dir <course-validation-dir> \
+  --out VariABleS_TrackF/results/english_benchmarks/m0.json
+```
+
+The Task 32 suite has four Italian benchmark families: MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita, and Evalita FAQ
+prompts 1, 2, 5 and 6. The English retention evaluation is separate in Task 33. FAQ uses the course-pinned official prompts; the harness scores the full answer texts from fields A-D, not A/B/C/D label tokens. Report each prompt and their unweighted mean without treating repeated questions as independent samples.
+See `VariABleS_TrackF/planning/benchmarks.md` for the precise task definitions, pins and scoring details. Task 33 keeps the course's
+four original English tasks and scoring unchanged; it only enables per-question sample logging.
+
+Add `--limit 8` only for a smoke test; never report limited results.
 
 The course launcher `miniple-challenge_original/scripts/train.sh` uses `miniple-challenge_original/.venv/bin/python` unless `PYTHON` is set. If your venv is
 elsewhere, run it as `PYTHON=/path/to/python bash scripts/train.sh`.

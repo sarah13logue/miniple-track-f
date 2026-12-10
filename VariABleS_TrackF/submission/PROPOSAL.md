@@ -73,9 +73,12 @@ Owners:
   CE: the forgetting curve is a result. If time runs short, M2 is cut, never the M0 vs M1 comparison. Every run saves
   weights-only snapshots every 100M tokens and a full `final.pt`; final checkpoints get a SHA256 [TODO #56].
 - **Final evaluation / untouched test plan:** after M1 and M2 finish, once each for M0, M1 and M2: Italian test CE with
-  per-sequence standard errors (`src/eval_ce.py`), English frozen CE, the four English benchmarks in full (HellaSwag acc_norm,
-  PIQA acc, ARC-Easy acc, ARC-Challenge acc_norm), the Italian benchmarks [TODO #31: PROPOSED `hellaswag_it`, `xcopa_it`,
-  `lambada_openai_mt_it`, Evalita FAQ; see `planning/benchmarks.md`], and generations from the frozen `src/prompts.json` [TODO #35].
+  per-sequence standard errors (`src/eval_ce.py`), English frozen CE, the four course English benchmarks in full (HellaSwag
+  `acc_norm`, PIQA `acc`, ARC-Easy `acc`, ARC-Challenge `acc_norm`) with per-question outputs from Task 33, the four-family
+  Italian benchmark suite from Task 32 (MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita, and Evalita FAQ prompts 1/2/5/6),
+  and generations from the frozen `src/prompts.json` [TODO #35]. Evalita FAQ reports the official prompt variants 1, 2, 5 and 6 separately
+  and by their unweighted mean; each uses the same 401 questions and the official task configs score full answer-text continuations
+  with `acc` (not letter tokens; see `planning/benchmarks.md`).
   Decisions use only the dev split; the test split is not read before then.
 - **Primary references and code revisions:**
   - Course repository `99aa2da` (submodule `miniple-challenge_original/`, unchanged); our code: this repository, commit recorded in
@@ -85,7 +88,7 @@ Owners:
     pretraining). Rust et al. (2021), ACL (tokenizer fertility). Magnini et al. (2025), Evalita-LLM, arXiv:2502.02289.
 - **Known risks or uncertainties:**
   - One seed per configuration, so differences smaller than evaluation noise cannot be claimed.
-  - Most Italian benchmarks are translated from English, and a 146M model may score near chance on them.
+  - The Task 32 Italian benchmark suite uses the Italian variants only; English retention is measured separately with the course's four Task 33 benchmarks. A 146M model may score near chance on some tasks. Evalita FAQ uses the course-pinned official answer-text multiple-choice scoring with `acc`.
   - 78–79% of Italian dev/test documents come from websites that also appear in train (no document is shared).
   - The learning rate is chosen from short pilots; the full-length run may behave differently.
   - The replay data are from the model's own pretraining corpus, so M2 partly re-shows text M0 has already seen.

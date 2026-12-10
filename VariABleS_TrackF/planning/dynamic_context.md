@@ -158,26 +158,34 @@ Known limits:
 - Exact token budget for M1/M2 (300–500M): task 41 (Vittorio). The English replay share is decided: 20% (chat 8 Dec).
 - Peak learning rate: 0.3× proposed by Sarah after the pilots (chat 8 Dec); confirm in the proposal (task 38). Warmup and decay
   lengths still open.
-- Italian benchmarks: **decided 10 Dec** (see Decisions). Evaluator: PR #1 (Bozhidar) and PR #2 (Alessandra) both implement task 32;
-  PR #2 matches the agreed set and also covers task 33. Merge one (both conflict with main now), close the other.
+- Italian benchmarks: **decided 10 Dec** (see Decisions). Evaluator: PR #2 (Alessandra, tasks 32–33) merged 10 Dec; PR #1
+  (Bozhidar) closed, its review shaped the final set. Not yet run on the GPU: smoke test on M0 first.
 - Sampled softmax on or off (off now; check speed in the first pilot).
+
+## Benchmark evaluator update (9 Dec; current plan supersedes the earlier draft)
+
+- The earlier draft used HellaSwag IT, XCOPA IT, LAMBADA IT and six Evalita FAQ prompt variants. The selected four-family Task 32 suite is: MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita and Evalita FAQ prompts 1, 2, 5 and 6.
+- Task 32 language coverage is Italian only: `multiblimp_ita`, `itabench_hellaswag_it-it`, `itabench_piqa_it-it`, and Evalita FAQ prompts 1, 2, 5 and 6. Task 33 is the separate English retention suite.
+- FAQ task review found that the course-pinned official prompts 1, 2, 5 and 6 are question-only prompts; their `doc_to_choice` already supplies full answer texts from fields A-D, and `doc_to_target` selects the correct answer text. Thus official scoring is answer-text likelihood, not A/B/C/D label prediction. We use the built-in official tasks unchanged; prompts 3 and 4 also score answer texts but include option text in the prompt. The four variants each use the same 401 questions; report them separately and by unweighted mean, not as 1,604 independent items.
+- Task 32: `src/eval_italian_benchmarks.py` runs only the seven selected Italian tasks (MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita, and four FAQ prompt variants) and saves a summary JSON plus per-question JSONL. ITA-Bench HellaSwag/PIQA task files and `utils.py` are copied unchanged at commit `9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9`, with Apache-2.0 `LICENSE` and `NOTICE.md`. The four Evalita FAQ prompts use the course-pinned official tasks unchanged. Dataset revision prefixes are resolved to full SHAs and logged.
+- Task 33: `src/eval_english_benchmarks.py` wraps the course `scripts/evaluate.py` `MiniPLEHarness`, DATASETS, task YAMLs and revisions unchanged; it adds only `log_samples=True` and saves per-question JSONL for HellaSwag, PIQA, ARC-Easy and ARC-Challenge.
+- Tests added: 13 Task 32 helper tests, 3 Task 33 wrapper tests and 2 local task-config tests (18 total, all pass in this environment). Both scripts compile and their `--help` commands work. **Not yet verified:** TaskManager loading against the full course-pinned harness, actual dataset downloads, checkpoint loading, full GPU integration or reported scores. Task 31 group confirmation and integration smoke tests remain pending.
 
 ## Next (in order)
 
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
-1. Freeze `VariABleS_TrackF/src/prompts.json` (task 35, Sarah; translations checked in the chat 8 Dec) before any adaptation run.
-2. When decisions are in: rent a fresh GPU and redo the setup (see Current resources), then run M1.
-3. Review and agree the draft `PROPOSAL.md` with the group (task 38).
-4. Choose the English replay slice (task 28, Vittorio) before M2.
-5. Pilots done (L12-L14): group picks the LR, then M1, then M2.
-6. Evaluate (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
+1. Vittorio: token budget (task 41) and English replay slice (task 28).
+2. Rent a fresh GPU and redo the setup (see Current resources). First jobs: smoke-test the task 32/33 evaluators on M0 (check
+   the English totals match L15), then the M0 Italian benchmarks and generations (task 36).
+3. Agree the draft `PROPOSAL.md` (task 38; LR 0.3× proposed), then M1, then M2.
+4. Evaluate (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
    Sections that need no results (method, data, T3) can be written now.
 
 ## Open questions
 
 - Presentation: **17 Dec 2026, 16:00** (task 6 done 8 Dec). Still unknown: talk length (slides assume ~10 min).
 - Exact wording of the course's new AI guideline: to paste into `AI_USE_LOG.md` (task 5).
-- Does the group accept the benchmark set in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 33, 44, MinHash)?
+- Does the group accept the benchmark set and FAQ prompt selection in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 44, MinHash)?
 - Group cost ceiling and how to split it (task 8).
 - What the FineWeb-2 file prefixes `000`–`004` mean (not documented; only matters if we sample by prefix).

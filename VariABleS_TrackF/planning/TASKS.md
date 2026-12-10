@@ -70,11 +70,11 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
 | 31 | Find Italian benchmarks that actually run with our model (ITA-Bench, Evalita-LLM tasks via lm-eval-harness); pick a fixed set; record task versions, prompts, metrics, n and chance level | 18 | Sarah + AI, Bozhidar, Alessandra | done | group, 10 Dec | set agreed in the group chat 10 Dec (`dynamic_context.md` Decisions) |
-| 32 | Italian benchmark evaluator in `VariABleS_TrackF/src/` (separate from `scripts/evaluate.py`) saving **per-question** results | 31 | | todo | | |
-| 33 | Save per-question results for the English benchmarks too (`scripts/evaluate.py` stores only totals; wrap it from `VariABleS_TrackF/src/` without changing the scoring) | 18 | | todo | | |
+| 32 | Italian benchmark evaluator in `VariABleS_TrackF/src/` (separate from `scripts/evaluate.py`) saving **per-question** results | 31 | Alessandra | doing | | `src/eval_italian_benchmarks.py` runs the 7 selected Italian tasks; 13 Task 32 tests + 3 Task 33 tests + 2 task-config tests pass; TaskManager/dataset/checkpoint/GPU smoke test pending |
+| 33 | Save per-question results for the English benchmarks too (`scripts/evaluate.py` stores only totals; wrap it from `VariABleS_TrackF/src/` without changing the scoring) | 18 | | doing | | `src/eval_english_benchmarks.py` wraps course scoring and logs per-question metrics; 3 CPU tests pass; course-submodule integration smoke test pending |
 | 34 | Per-sequence CE evaluator for the Italian test set and English validation (for error bars); must match `evaluate()`'s mean exactly | — | Sarah + AI | done | Sarah + AI, 8 Dec | `src/eval_ce.py`; CPU test: mean equals `evaluate()` to 1e-5, bytes match |
 | 35 | `VariABleS_TrackF/src/prompts.json`: ~5 Italian and 1–2 English prompts, sampling settings and seed. **Commit before any adaptation run; never edit afterwards** | — | Sarah + AI | doing | | draft committed 8 Dec (6 IT + 3 EN, three IT/EN pairs with identical meaning, incl. the course's example prompt, course default sampling); group to review and freeze |
-| 36 | M0 baselines: full English benchmarks, Italian benchmarks, Italian dev CE, generations from `prompts.json` | 32, 33, 35, 25 | Sarah + AI | doing | | English benchmarks done 8 Dec (L15, within 1 SE of the reference); still: Italian benchmarks (after 31), generations (after 35) |
+| 36 | M0 baselines: full English benchmarks, Italian benchmarks, Italian dev CE, generations from `prompts.json` | 32, 33, 35, 25 | Sarah + AI | doing | | Existing English aggregate scores done 8 Dec (L15); per-question English logs via Task 33 and new Italian suite still needs smoke/full runs; generations still depend on task 35 |
 
 ## Proposal (target: 10 Dec, before the pilots)
 
