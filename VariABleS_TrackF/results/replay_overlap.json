@@ -1,0 +1,782 @@
+{
+ "task": 28,
+ "ngram": 50,
+ "bos": 32759,
+ "scored_tokens": 262145,
+ "val": {
+  "file": "miniple-challenge_original/baselines/validation/val_l2.bin",
+  "bytes": 10000002,
+  "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+  "matches_manifest": true,
+  "tokens": 5000001,
+  "documents": 5809,
+  "documents_in_scored_part": 357
+ },
+ "replay": [
+  {
+   "file": "VariABleS_TrackF/data/english_replay_3b/decay_l2.bin",
+   "bytes": 1802000002,
+   "sha256": "138786abc20a07f3e162b815ac71029fe65dbfd07cec06ea013499b0323fe007",
+   "matches_manifest": true,
+   "tokens_requested": 49971201,
+   "tokens_checked": 49971456,
+   "documents": 58149,
+   "exact_shared_val_documents": 31,
+   "exact_shared_in_scored_part": 3,
+   "exact_pairs": [
+    {
+     "replay_doc": 1779,
+     "val_doc": 2663,
+     "tokens": 186
+    },
+    {
+     "replay_doc": 2250,
+     "val_doc": 1978,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 2250,
+     "val_doc": 3881,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 2304,
+     "val_doc": 2465,
+     "tokens": 611
+    },
+    {
+     "replay_doc": 4579,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 4710,
+     "val_doc": 900,
+     "tokens": 119
+    },
+    {
+     "replay_doc": 4710,
+     "val_doc": 5264,
+     "tokens": 119
+    },
+    {
+     "replay_doc": 5029,
+     "val_doc": 222,
+     "tokens": 404
+    },
+    {
+     "replay_doc": 5764,
+     "val_doc": 2465,
+     "tokens": 611
+    },
+    {
+     "replay_doc": 5794,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 7636,
+     "val_doc": 2213,
+     "tokens": 719
+    },
+    {
+     "replay_doc": 10238,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 10373,
+     "val_doc": 2295,
+     "tokens": 531
+    },
+    {
+     "replay_doc": 10492,
+     "val_doc": 1978,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 10492,
+     "val_doc": 3881,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 12746,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 12766,
+     "val_doc": 2663,
+     "tokens": 186
+    },
+    {
+     "replay_doc": 13239,
+     "val_doc": 222,
+     "tokens": 404
+    },
+    {
+     "replay_doc": 13310,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 14246,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 14265,
+     "val_doc": 217,
+     "tokens": 193
+    },
+    {
+     "replay_doc": 14638,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 15298,
+     "val_doc": 4392,
+     "tokens": 540
+    },
+    {
+     "replay_doc": 15474,
+     "val_doc": 1978,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 15474,
+     "val_doc": 3881,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 15783,
+     "val_doc": 5709,
+     "tokens": 216
+    },
+    {
+     "replay_doc": 16449,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 17164,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 17299,
+     "val_doc": 900,
+     "tokens": 119
+    },
+    {
+     "replay_doc": 17299,
+     "val_doc": 5264,
+     "tokens": 119
+    },
+    {
+     "replay_doc": 17946,
+     "val_doc": 900,
+     "tokens": 119
+    },
+    {
+     "replay_doc": 17946,
+     "val_doc": 5264,
+     "tokens": 119
+    },
+    {
+     "replay_doc": 19139,
+     "val_doc": 2452,
+     "tokens": 242
+    },
+    {
+     "replay_doc": 19925,
+     "val_doc": 3655,
+     "tokens": 149
+    },
+    {
+     "replay_doc": 19948,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 20161,
+     "val_doc": 900,
+     "tokens": 119
+    },
+    {
+     "replay_doc": 20161,
+     "val_doc": 5264,
+     "tokens": 119
+    },
+    {
+     "replay_doc": 20432,
+     "val_doc": 5709,
+     "tokens": 216
+    },
+    {
+     "replay_doc": 21085,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 21504,
+     "val_doc": 141,
+     "tokens": 447
+    },
+    {
+     "replay_doc": 21504,
+     "val_doc": 1241,
+     "tokens": 447
+    },
+    {
+     "replay_doc": 21863,
+     "val_doc": 222,
+     "tokens": 404
+    },
+    {
+     "replay_doc": 21932,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 22079,
+     "val_doc": 3679,
+     "tokens": 611
+    },
+    {
+     "replay_doc": 22914,
+     "val_doc": 2663,
+     "tokens": 186
+    },
+    {
+     "replay_doc": 24236,
+     "val_doc": 900,
+     "tokens": 119
+    },
+    {
+     "replay_doc": 24236,
+     "val_doc": 5264,
+     "tokens": 119
+    },
+    {
+     "replay_doc": 24437,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 26306,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 26684,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 27757,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 28522,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 28555,
+     "val_doc": 4563,
+     "tokens": 3259
+    },
+    {
+     "replay_doc": 28711,
+     "val_doc": 2687,
+     "tokens": 1089
+    },
+    {
+     "replay_doc": 28711,
+     "val_doc": 5518,
+     "tokens": 1089
+    },
+    {
+     "replay_doc": 28954,
+     "val_doc": 141,
+     "tokens": 447
+    },
+    {
+     "replay_doc": 28954,
+     "val_doc": 1241,
+     "tokens": 447
+    },
+    {
+     "replay_doc": 29991,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 30311,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 30369,
+     "val_doc": 2663,
+     "tokens": 186
+    },
+    {
+     "replay_doc": 30526,
+     "val_doc": 5652,
+     "tokens": 323
+    },
+    {
+     "replay_doc": 30750,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 32884,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 34959,
+     "val_doc": 3271,
+     "tokens": 97
+    },
+    {
+     "replay_doc": 36828,
+     "val_doc": 3567,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 37680,
+     "val_doc": 1978,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 37680,
+     "val_doc": 3881,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 37980,
+     "val_doc": 5152,
+     "tokens": 77
+    },
+    {
+     "replay_doc": 39190,
+     "val_doc": 3181,
+     "tokens": 180
+    },
+    {
+     "replay_doc": 39581,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 40843,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 41524,
+     "val_doc": 5152,
+     "tokens": 77
+    },
+    {
+     "replay_doc": 42786,
+     "val_doc": 5709,
+     "tokens": 216
+    },
+    {
+     "replay_doc": 43046,
+     "val_doc": 4252,
+     "tokens": 417
+    },
+    {
+     "replay_doc": 44030,
+     "val_doc": 2017,
+     "tokens": 75
+    },
+    {
+     "replay_doc": 44030,
+     "val_doc": 3914,
+     "tokens": 75
+    },
+    {
+     "replay_doc": 44557,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 44810,
+     "val_doc": 3181,
+     "tokens": 180
+    },
+    {
+     "replay_doc": 45019,
+     "val_doc": 222,
+     "tokens": 404
+    },
+    {
+     "replay_doc": 45164,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 45543,
+     "val_doc": 2213,
+     "tokens": 719
+    },
+    {
+     "replay_doc": 45713,
+     "val_doc": 222,
+     "tokens": 404
+    },
+    {
+     "replay_doc": 46000,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 46200,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 46250,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 46300,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 48787,
+     "val_doc": 1978,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 48787,
+     "val_doc": 3881,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 50522,
+     "val_doc": 1978,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 50522,
+     "val_doc": 3881,
+     "tokens": 578
+    },
+    {
+     "replay_doc": 52522,
+     "val_doc": 217,
+     "tokens": 193
+    },
+    {
+     "replay_doc": 52675,
+     "val_doc": 4660,
+     "tokens": 79
+    },
+    {
+     "replay_doc": 52868,
+     "val_doc": 5304,
+     "tokens": 258
+    },
+    {
+     "replay_doc": 53219,
+     "val_doc": 2849,
+     "tokens": 317
+    },
+    {
+     "replay_doc": 54458,
+     "val_doc": 4660,
+     "tokens": 79
+    }
+   ],
+   "near_shared_val_documents": 168,
+   "near_shared_in_scored_part": 11,
+   "near_shared_val_windows": 32122,
+   "hash_collisions": 0,
+   "scored_targets_in_shared_runs": 2506,
+   "scored_share_in_shared_runs": 0.00955963134765625,
+   "near_shared_val_doc_ids": [
+    16,
+    36,
+    124,
+    141,
+    197,
+    215,
+    217,
+    222,
+    272,
+    287,
+    322,
+    395,
+    426,
+    430,
+    510,
+    573,
+    593,
+    640,
+    684,
+    698,
+    699,
+    717,
+    744,
+    794,
+    817,
+    887,
+    900,
+    902,
+    908,
+    959,
+    1003,
+    1015,
+    1091,
+    1122,
+    1170,
+    1176,
+    1241,
+    1247,
+    1334,
+    1348,
+    1408,
+    1439,
+    1440,
+    1536,
+    1542,
+    1557,
+    1691,
+    1715,
+    1745,
+    1748,
+    1786,
+    1837,
+    1846,
+    1868,
+    1955,
+    1978,
+    2015,
+    2017,
+    2047,
+    2060,
+    2117,
+    2145,
+    2185,
+    2213,
+    2260,
+    2295,
+    2352,
+    2414,
+    2452,
+    2465,
+    2525,
+    2531,
+    2592,
+    2611,
+    2645,
+    2663,
+    2687,
+    2767,
+    2794,
+    2806,
+    2829,
+    2844,
+    2849,
+    2938,
+    2939,
+    2949,
+    2962,
+    2995,
+    3068,
+    3118,
+    3133,
+    3165,
+    3168,
+    3181,
+    3189,
+    3247,
+    3250,
+    3252,
+    3260,
+    3271,
+    3319,
+    3339,
+    3375,
+    3415,
+    3439,
+    3534,
+    3567,
+    3655,
+    3679,
+    3725,
+    3842,
+    3875,
+    3881,
+    3893,
+    3914,
+    4012,
+    4052,
+    4085,
+    4183,
+    4201,
+    4251,
+    4252,
+    4258,
+    4271,
+    4304,
+    4307,
+    4392,
+    4488,
+    4539,
+    4545,
+    4563,
+    4566,
+    4618,
+    4635,
+    4636,
+    4642,
+    4645,
+    4660,
+    4674,
+    4716,
+    4776,
+    4937,
+    4979,
+    4987,
+    5002,
+    5038,
+    5085,
+    5090,
+    5152,
+    5173,
+    5199,
+    5264,
+    5283,
+    5286,
+    5304,
+    5321,
+    5324,
+    5378,
+    5380,
+    5442,
+    5486,
+    5518,
+    5615,
+    5652,
+    5669,
+    5709,
+    5756,
+    5808
+   ]
+  },
+  {
+   "file": "VariABleS_TrackF/data/english_replay_3b/decay_l3_qa.bin",
+   "bytes": 602000002,
+   "sha256": "1c50faaeecd7f1b4dfbe3633c2482328336eab3125944c5cfde99382252f5b4c",
+   "matches_manifest": true,
+   "tokens_requested": 24985601,
+   "tokens_checked": 24985827,
+   "documents": 29079,
+   "exact_shared_val_documents": 0,
+   "exact_shared_in_scored_part": 0,
+   "exact_pairs": [],
+   "near_shared_val_documents": 48,
+   "near_shared_in_scored_part": 3,
+   "near_shared_val_windows": 4243,
+   "hash_collisions": 0,
+   "scored_targets_in_shared_runs": 572,
+   "scored_share_in_shared_runs": 0.0021820068359375,
+   "near_shared_val_doc_ids": [
+    215,
+    248,
+    287,
+    426,
+    548,
+    684,
+    698,
+    902,
+    1003,
+    1015,
+    1170,
+    1440,
+    1745,
+    1748,
+    1837,
+    2047,
+    2060,
+    2117,
+    2474,
+    2531,
+    2570,
+    2611,
+    2645,
+    2938,
+    2939,
+    3189,
+    3204,
+    3252,
+    3339,
+    3534,
+    3875,
+    4183,
+    4304,
+    4414,
+    4440,
+    4566,
+    4635,
+    4636,
+    4674,
+    4852,
+    5286,
+    5378,
+    5442,
+    5486,
+    5615,
+    5669,
+    5713,
+    5756
+   ]
+  },
+  {
+   "file": "VariABleS_TrackF/data/english_replay_3b/decay_l3_style.bin",
+   "bytes": 602000002,
+   "sha256": "4781f76e372668310009b5f67578fb6393856212ac2853c3bf6554df4cd510de",
+   "matches_manifest": true,
+   "tokens_requested": 24985601,
+   "tokens_checked": 24986531,
+   "documents": 50351,
+   "exact_shared_val_documents": 0,
+   "exact_shared_in_scored_part": 0,
+   "exact_pairs": [],
+   "near_shared_val_documents": 5,
+   "near_shared_in_scored_part": 0,
+   "near_shared_val_windows": 60,
+   "hash_collisions": 0,
+   "scored_targets_in_shared_runs": 0,
+   "scored_share_in_shared_runs": 0.0,
+   "near_shared_val_doc_ids": [
+    1122,
+    2829,
+    4440,
+    4645,
+    5173
+   ]
+  }
+ ],
+ "total": {
+  "exact_shared_val_documents": 31,
+  "exact_shared_in_scored_part": 3,
+  "near_shared_val_documents": 177,
+  "near_shared_in_scored_part": 12,
+  "scored_targets_in_shared_runs": 2697,
+  "scored_share_in_shared_runs": 0.010288238525390625
+ }
+}

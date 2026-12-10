@@ -3,7 +3,7 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 10 Dec 2026, evening (Sarah)
+**Last updated:** 10 Dec 2026, evening (Sarah; task 28 by Vittorio)
 
 ## Pick up here
 
@@ -27,7 +27,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 - Phase: **main runs (10 Dec)**. GPU instance 65121585 (Taiwan) rented 10 Dec; setup running (install, 50B checkpoint,
   Italian data rebuild). Then, in order: `eval_ce.py` check (task 64), seed copies (66) and data-order evidence (70), seed
   check (65), environment record (69), evaluator smoke test and M0 baselines (36), then M1 seeds 1337/1338/1339 (42).
-  M2 (43) waits for Vittorio's replay slice (28). Proposal review (38): reminder sent to the group 10 Dec.
+  M2 (43): replay data ready (task 28, 10 Dec evening); build the cleaned replay files on the box first (Next, item 3).
+  Proposal review (38): reminder sent to the group 10 Dec.
 - **Done 10 Dec:** proposal written (Sarah, tasks 37, 40, 41); prompts frozen (35); Italian benchmark set agreed (31) and
   PR #2 merged (evaluators, tasks 32–33); PR #1 closed; decisions LR 0.3×, 500M tokens, warmup 25M / decay 125M, 3 seeds per
   arm, €30 ceiling; code: per-seed data shuffle (`shuffle_italian_train.py`), snapshots at the schedule boundaries, peak
@@ -194,6 +195,7 @@ Known limits:
 | 7 Dec | A task or section can have several owners (`Name1, Name2`) | the whole group writes the report and slides |
 | 8 Dec | English replay share for M2: 20% of training tokens (80% Italian) | agreed in the group chat |
 | 10 Dec | M1/M2: peak LR 0.3× (Muon 2.4e-4, AdamW 1.8e-4) and 500M tokens per run; warmup 25M, decay 125M tokens (the pilots' 5% / 25%) | pilots L12–L14: 0.3× keeps English far better than 1× and still learns Italian; 500M ≈ 1.9 h ≈ $0.60 per run (Sarah, 10 Dec) |
+| 10 Dec | M2 English replay: the 3B corpus's cooldown files `decay_l2`/`decay_l3_qa`/`decay_l3_style` at 50/25/25 from offset 0, the same slice for every seed, **cleaned** of every document that copies a validation document or shares a 50-token run with one | the raw slice holds 31 exact copies of validation documents and passages covering 1.03% of the scored English targets; the cleaned files none (task 28, L16–L17) |
 | 10 Dec | Trained checkpoints are copied to Sarah's Mac (`VariABleS_TrackF/runs/<name>/`, git-ignored) and their SHA256 checked **before the GPU box is destroyed** | they exist only on the rented box; the course wants the final checkpoint with its SHA256 |
 | 10 Dec | Group GPU spending ceiling: €30 for now | planned total about $5.50 (17 GPU-hours); leaves room for reruns |
 | 10 Dec | `prompts.json` frozen (6 Italian + 3 English prompts, course sampling defaults, seed 1337) | group reviewed; must not change before the runs |
@@ -221,7 +223,25 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 1. Rent a fresh GPU and redo the setup (see Current resources); make the seed copies `italian_v1_s1338`, `_s1339`.
 2. On the box: seed check (2 × 50 updates), evaluator smoke test on M0 (English totals must match L15), M0 Italian
    benchmarks and generations (task 36).
-3. M1 seeds 1337, 1338, 1339; then M2 seeds once Vittorio's replay slice (task 28) is ready.
+3. M1 seeds 1337, 1338, 1339; then M2 seeds with the cleaned English replay files (task 28 done 10 Dec). Before M2, on
+   the box, from the repo root with the course venv's python (about 10 min, mostly the 6 GB download):
+
+   ```
+   (cd miniple-challenge_original && python scripts/download_data.py)   # 3B corpus, if not on the box yet
+   python VariABleS_TrackF/src/build_clean_replay.py \
+     --val miniple-challenge_original/baselines/validation/val_l2.bin \
+     --replay miniple-challenge_original/data/ultrafineweb_3b/decay_l2.bin:60000000 \
+     --replay miniple-challenge_original/data/ultrafineweb_3b/decay_l3_qa.bin:30000000 \
+     --replay miniple-challenge_original/data/ultrafineweb_3b/decay_l3_style.bin:30000000 \
+     --manifest miniple-challenge_original/baselines/3b/data_manifest.json \
+     --out-dir VariABleS_TrackF/data/english_replay_noval
+   sha256sum VariABleS_TrackF/data/english_replay_noval/*.bin   # must equal the output SHA256s in
+                                                                # results/english_replay_noval_metadata.json
+   ```
+
+   M2 = the M1 command plus `--english-share 0.2 --english-replay R/decay_l2_noval.bin --english-replay
+   R/decay_l3_qa_noval.bin --english-replay R/decay_l2_noval.bin --english-replay R/decay_l3_style_noval.bin`, with
+   `R = VariABleS_TrackF/data/english_replay_noval` (50/25/25; the same files for all three seeds).
 4. After all six runs: final evaluation (test set once), statistics, figures and tables, then `REPORT.md` and `SLIDES.md`
    (talk about 8 min) and the demo.
 

@@ -1,0 +1,74 @@
+{
+ "task": 28,
+ "rule": "drop documents that are an exact copy of a validation document or share a 50-token run with one; keep order and <|bos|> packing",
+ "ngram": 50,
+ "bos": 32759,
+ "val": {
+  "file": "miniple-challenge_original/baselines/validation/val_l2.bin",
+  "bytes": 10000002,
+  "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+  "matches_manifest": true
+ },
+ "files": [
+  {
+   "source": {
+    "file": "VariABleS_TrackF/data/english_replay_3b/decay_l2.bin",
+    "bytes": 1802000002,
+    "sha256": "138786abc20a07f3e162b815ac71029fe65dbfd07cec06ea013499b0323fe007",
+    "matches_manifest": true
+   },
+   "source_tokens_used": 61585167,
+   "tokens_requested": 60000000,
+   "dropped_exact_documents": 98,
+   "dropped_exact_tokens": 32222,
+   "dropped_near_documents": 586,
+   "dropped_near_tokens": 1552244,
+   "output": {
+    "file": "VariABleS_TrackF/data/english_replay_noval/decay_l2_noval.bin",
+    "bytes": 120000034,
+    "sha256": "5c065796274ec82caf4a0ade36c1600609572eac3c7ab2dd61342ca88e63e9f6"
+   },
+   "output_tokens": 60000017
+  },
+  {
+   "source": {
+    "file": "VariABleS_TrackF/data/english_replay_3b/decay_l3_qa.bin",
+    "bytes": 602000002,
+    "sha256": "1c50faaeecd7f1b4dfbe3633c2482328336eab3125944c5cfde99382252f5b4c",
+    "matches_manifest": true
+   },
+   "source_tokens_used": 30078985,
+   "tokens_requested": 30000000,
+   "dropped_exact_documents": 0,
+   "dropped_exact_tokens": 0,
+   "dropped_near_documents": 92,
+   "dropped_near_tokens": 78491,
+   "output": {
+    "file": "VariABleS_TrackF/data/english_replay_noval/decay_l3_qa_noval.bin",
+    "bytes": 60000804,
+    "sha256": "a15e1877d31f9a4676795d93ac111dd5be69c415fd48cd647ace2b535f2e4c36"
+   },
+   "output_tokens": 30000402
+  },
+  {
+   "source": {
+    "file": "VariABleS_TrackF/data/english_replay_3b/decay_l3_style.bin",
+    "bytes": 602000002,
+    "sha256": "4781f76e372668310009b5f67578fb6393856212ac2853c3bf6554df4cd510de",
+    "matches_manifest": true
+   },
+   "source_tokens_used": 30001597,
+   "tokens_requested": 30000000,
+   "dropped_exact_documents": 0,
+   "dropped_exact_tokens": 0,
+   "dropped_near_documents": 3,
+   "dropped_near_tokens": 1549,
+   "output": {
+    "file": "VariABleS_TrackF/data/english_replay_noval/decay_l3_style_noval.bin",
+    "bytes": 60000090,
+    "sha256": "0e0e1b0e7bbf26a6cc6d6abf2e4a0000c24f7462384bdf7e2e9319674b44f28a"
+   },
+   "output_tokens": 30000045
+  }
+ ]
+}

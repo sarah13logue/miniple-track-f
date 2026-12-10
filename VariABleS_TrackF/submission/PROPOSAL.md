@@ -130,13 +130,24 @@ Reported for M0 and every M1 and M2 run; not part of the success criteria.
   `VariABleS_TrackF/submission/REPORT.md`, with the data in `results/tokenizer_stats.json`: the English tokenizer
   needs 0.363 tokens per byte on Italian vs 0.214 on English, about 1.7×, and splits 64% of Italian words into several
   tokens vs 10% of English words.
-- **English replay (M2 only):** 99,942,400 tokens (19.99% of the budget) from the course's English training data,
-  built from `openbmb/Ultra-FineWeb` (revision `02c85641e3d19a854be2e09139c25adaa9518063`) and
-  `openbmb/Ultra-FineWeb-L3` (revision `bc3b1ba986fcaef6871b9790a413b16267c2de0f`); never from the frozen English
-  validation set.
-- **Repeat exposure:** none for Italian (499,875,840 of the 831,386,968 training tokens, each seen once). The 100M
-  English replay tokens come from the 50B model's own pretraining data and were already seen during pretraining, so M2
-  sees them again.
+- **English replay (M2 only):** 99,942,400 tokens (19.99% of the budget) from the course's prepared 3B English corpus
+  (release `data-3b-v1`), built from `openbmb/Ultra-FineWeb` (revision `02c85641e3d19a854be2e09139c25adaa9518063`) and
+  `openbmb/Ultra-FineWeb-L3` (revision `bc3b1ba986fcaef6871b9790a413b16267c2de0f`). It uses the corpus's cooldown files
+  in the course's cooldown mix, 50/25/25: the English micro-batches cycle `decay_l2`, `decay_l3_qa`, `decay_l2`,
+  `decay_l3_style`, so 1,220 / 610 / 610 micro-batches (49,971,200 / 24,985,600 / 24,985,600 tokens), each file read
+  in order from its start. The slice is the same for all seeds.
+- **Overlap with the English validation set (task 28):** the course never splits a document between two files, but the
+  same text can occur twice in the source. 177 validation documents share at least one 50-token passage with the slice
+  above, 31 of them as exact copies (mostly templated web pages); together they cover 1.03% of the 262,144 scored
+  English targets (`results/replay_overlap.json`). M2 therefore reads cleaned copies of the three files
+  (`src/build_clean_replay.py`): same order and packing, minus every document that copies a validation document or
+  shares a 50-token run with one (2.6% of the `decay_l2` tokens read, 0.26% of `decay_l3_qa`, 0.005% of
+  `decay_l3_style`). The cleaned files share no document and no 50-token run with the validation set
+  (`results/replay_overlap_noval.json`).
+- **Repeat exposure:** none for Italian (499,875,840 of the 831,386,968 training tokens, each seen once), and no
+  replay token is repeated within a run. The replay is Ultra-FineWeb text like the 50B model's pretraining data, but the
+  3B corpus was prepared separately (`baselines/50b/launch_plan.json` names its own data directory; `docs/BASELINE.md`:
+  "training data, budget, and schedule differ"), so whether M0 saw these exact documents is not known.
 
 ## Training Budget & Schedule
 
@@ -183,6 +194,9 @@ Reported for M0 and every M1 and M2 run; not part of the success criteria.
   - **Loading:** before any update, the loaded model's English CE equals M0's exactly (L11), which confirms the weights
     loaded correctly.
   - **Mixing:** M2's data loader yields exactly 2,440 English and 9,764 Italian micro-batches.
+  - **Replay data:** the cleaned replay files share no document and no 50-token run with the frozen English validation
+    set (`results/replay_overlap_noval.json`, task 28). Rebuilt on the GPU box, their SHA256 must match
+    `results/english_replay_noval_metadata.json`.
   - **Seeds:** two 50-update runs (seeds 1337 and 1338, same data) confirm that the seed alone does not change a run.
 - **Ablation:** M2, which changes one setting of M1's recipe (20% of the tokens replaced with English replay), tests the
   replay hypothesis.

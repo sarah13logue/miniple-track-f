@@ -1,0 +1,78 @@
+{
+ "task": 28,
+ "ngram": 50,
+ "bos": 32759,
+ "scored_tokens": 262145,
+ "val": {
+  "file": "miniple-challenge_original/baselines/validation/val_l2.bin",
+  "bytes": 10000002,
+  "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+  "tokens": 5000001,
+  "documents": 5809,
+  "documents_in_scored_part": 357
+ },
+ "replay": [
+  {
+   "file": "VariABleS_TrackF/data/english_replay_noval/decay_l2_noval.bin",
+   "bytes": 120000034,
+   "sha256": "5c065796274ec82caf4a0ade36c1600609572eac3c7ab2dd61342ca88e63e9f6",
+   "tokens_requested": 60000017,
+   "tokens_checked": 60000017,
+   "documents": 71170,
+   "exact_shared_val_documents": 0,
+   "exact_shared_in_scored_part": 0,
+   "exact_pairs": [],
+   "near_shared_val_documents": 0,
+   "near_shared_in_scored_part": 0,
+   "near_shared_val_windows": 0,
+   "hash_collisions": 0,
+   "scored_targets_in_shared_runs": 0,
+   "scored_share_in_shared_runs": 0.0,
+   "near_shared_val_doc_ids": []
+  },
+  {
+   "file": "VariABleS_TrackF/data/english_replay_noval/decay_l3_qa_noval.bin",
+   "bytes": 60000804,
+   "sha256": "a15e1877d31f9a4676795d93ac111dd5be69c415fd48cd647ace2b535f2e4c36",
+   "tokens_requested": 30000402,
+   "tokens_checked": 30000402,
+   "documents": 34881,
+   "exact_shared_val_documents": 0,
+   "exact_shared_in_scored_part": 0,
+   "exact_pairs": [],
+   "near_shared_val_documents": 0,
+   "near_shared_in_scored_part": 0,
+   "near_shared_val_windows": 0,
+   "hash_collisions": 0,
+   "scored_targets_in_shared_runs": 0,
+   "scored_share_in_shared_runs": 0.0,
+   "near_shared_val_doc_ids": []
+  },
+  {
+   "file": "VariABleS_TrackF/data/english_replay_noval/decay_l3_style_noval.bin",
+   "bytes": 60000090,
+   "sha256": "0e0e1b0e7bbf26a6cc6d6abf2e4a0000c24f7462384bdf7e2e9319674b44f28a",
+   "tokens_requested": 30000045,
+   "tokens_checked": 30000045,
+   "documents": 60630,
+   "exact_shared_val_documents": 0,
+   "exact_shared_in_scored_part": 0,
+   "exact_pairs": [],
+   "near_shared_val_documents": 0,
+   "near_shared_in_scored_part": 0,
+   "near_shared_val_windows": 0,
+   "hash_collisions": 0,
+   "scored_targets_in_shared_runs": 0,
+   "scored_share_in_shared_runs": 0.0,
+   "near_shared_val_doc_ids": []
+  }
+ ],
+ "total": {
+  "exact_shared_val_documents": 0,
+  "exact_shared_in_scored_part": 0,
+  "near_shared_val_documents": 0,
+  "near_shared_in_scored_part": 0,
+  "scored_targets_in_shared_runs": 0,
+  "scored_share_in_shared_runs": 0.0
+ }
+}
