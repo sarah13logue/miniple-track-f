@@ -33,12 +33,12 @@ Owners:
   |---|---|---|
   | M0 | supplied 50B checkpoint, unchanged | control (evaluated only) |
   | M1 | M0 + continued pretraining on Italian only | main treatment |
-  | M2 | M0 + same total token budget, [TODO #37: share, PROPOSED 20%] English replay, the rest Italian | replay ablation |
+  | M2 | M0 + same total token budget, 20% English replay (decided 8 Dec), the rest Italian | replay ablation |
 
   Held fixed across M1 and M2: starting weights, total training tokens, optimizer, learning-rate schedule, batch size, seed 1337,
   Italian data order, evaluation code and settings. Only the English share changes, so M2 sees fewer Italian tokens.
 - **Parameters:** 146,496,016 total, all trainable and active, no auxiliary parameters (architecture unchanged). Peak VRAM
-  [TODO #39: measured in the GPU smoke run]; the course trains this model with the same batch on one RTX 3090.
+  19.25 GiB at micro-batch 20 with `--compile` (measured in the GPU smoke run, ledger L11; without `--compile` it runs out of memory, L10); the course trains this model with the same batch on one RTX 3090.
 - **Starting checkpoint and inherited budget:** `miniple-challenge_original/baselines/50b/final_l3_mix.pt`, SHA256
   `957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898`; inherited training 49,999,872,000 English tokens (seed 1337,
   learning rate decayed to zero). Only the weights are loaded: fresh optimizer and schedule, not `--resume`.
@@ -59,9 +59,9 @@ Owners:
   - Batch: 20 sequences × 4 accumulation steps × 2,048 tokens = 163,840 tokens per update.
   - Evaluation during training: Italian dev CE and English frozen CE (128 × 2,048 tokens each, the course protocol) at step 0, after
     1M, 2M, 5M and 10M tokens, then every 20M tokens and at the end. Weights-only snapshots every 100M tokens (for F1 paths).
-- **GPU and hours (estimate, to be replaced by measurements):** one RTX 3090 rented on Vast.ai at about $0.23/h. At the course's
-  reference speed (about 3.5 h per 1B tokens), a 500M-token run takes about 1.75 h. Pilots 3 × ~45M tokens ≈ 0.5 h; M1 + M2
-  ≈ 3.5 h; setup, evaluations and generations ≈ 3–4 h. Total about **8 GPU-hours, about $2**, plus storage. Group ceiling
+- **GPU and hours (measured speed):** one RTX 3090 rented on Vast.ai at $0.323/h. Measured training speed 74k tokens/s
+  (ledger L11), so a 500M-token run takes about 1.9 h. Spent so far (setup, pilots, M0 English evaluations): about 1.4 h, about
+  $0.50 (ledger). Remaining: M1 + M2 ≈ 3.8 h, setup and evaluations ≈ 2–3 h. Total about **8 GPU-hours, about $2.50**, plus storage. Group ceiling
   [TODO #8].
 - **Pilot, correctness check, and ablation:**
   - Correctness: CPU tests of the training and evaluation code (`python -m unittest discover -s VariABleS_TrackF/tests`); M0's
@@ -76,7 +76,7 @@ Owners:
   per-sequence standard errors (`src/eval_ce.py`), English frozen CE, the four course English benchmarks in full (HellaSwag
   `acc_norm`, PIQA `acc`, ARC-Easy `acc`, ARC-Challenge `acc_norm`) with per-question outputs from Task 33, the four-family
   Italian benchmark suite from Task 32 (MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita, and Evalita FAQ prompts 1/2/5/6),
-  and generations from the frozen `src/prompts.json` [TODO #35]. Evalita FAQ reports the official prompt variants 1, 2, 5 and 6 separately
+  and generations from `src/prompts.json` (frozen 10 Dec). Evalita FAQ reports the official prompt variants 1, 2, 5 and 6 separately
   and by their unweighted mean; each uses the same 401 questions and the official task configs score full answer-text continuations
   with `acc` (not letter tokens; see `planning/benchmarks.md`).
   Decisions use only the dev split; the test split is not read before then.
@@ -100,7 +100,7 @@ Planned runs; every real run, including failed pilots, goes in `EXPERIMENT_LEDGE
 
 | Run | Change / hypothesis | Seed | Tokens | GPU-hours | Result / status | Next decision |
 |---|---|---:|---:|---:|---|---|
-| control (M0) | supplied 50B checkpoint, evaluated only | 1337 (inherited) | 0 (inherits 50B EN) | ~1 (evaluations) | proposed | reproduce English CE ≈ 2.7997 first |
-| pilots | ~3 peak learning rates, short schedules, Italian only | 1337 | ~3 × 45M | ~0.5 | proposed | choose the learning rate |
-| candidate (M1) | Italian only | 1337 | 500M | ~1.75 | proposed | — |
-| ablation (M2) | [TODO #37] English replay at the same total tokens | 1337 | 500M | ~1.75 | proposed | — |
+| control (M0) | supplied 50B checkpoint, evaluated only | 1337 (inherited) | 0 (inherits 50B EN) | ~1 (evaluations) | English CE 2.799646 (L7) and benchmarks (L15) reproduced; Italian evaluations to do | — |
+| pilots | ~3 peak learning rates, short schedules, Italian only | 1337 | 3 × 40M | 0.5 | done (L12–L14) | chose 0.3× |
+| candidate (M1) | Italian only | 1337 | 500M | ~1.9 | proposed | — |
+| ablation (M2) | 20% English replay at the same total tokens | 1337 | 500M | ~1.9 | proposed | — |
