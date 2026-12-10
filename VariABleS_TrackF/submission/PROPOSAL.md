@@ -55,7 +55,7 @@ Owners:
 - **Training token budget, evaluation grid, learning-rate schedule:**
   - Budget: **500M tokens per run** (decided 10 Dec; ≈ 1.9 h at the measured 74k tokens/s), the same for M1 and M2.
   - Schedule: warmup–stable–decay, linear decay to zero; peak learning rates **0.3× the original** (Muon 2.4e-4 / AdamW 1.8e-4;
-    decided 10 Dec from the pilots, ledger L12–L14). Warmup 25M and decay 125M tokens (PROPOSED: the pilots' 5% / 25% proportions).
+    decided 10 Dec from the pilots, ledger L12–L14). Warmup 25M and decay 125M tokens (decided 10 Dec: the pilots' 5% / 25% proportions).
   - Batch: 20 sequences × 4 accumulation steps × 2,048 tokens = 163,840 tokens per update.
   - Evaluation during training: Italian dev CE and English frozen CE (128 × 2,048 tokens each, the course protocol) at step 0, after
     1M, 2M, 5M and 10M tokens, then every 20M tokens and at the end. Weights-only snapshots every 100M tokens (for F1 paths).
