@@ -180,6 +180,7 @@ Known limits:
 | 7 Dec | A task or section can have several owners (`Name1, Name2`) | the whole group writes the report and slides |
 | 8 Dec | English replay share for M2: 20% of training tokens (80% Italian) | agreed in the group chat |
 | 10 Dec | M1/M2: peak LR 0.3× (Muon 2.4e-4, AdamW 1.8e-4) and 500M tokens per run; warmup 25M, decay 125M tokens (the pilots' 5% / 25%) | pilots L12–L14: 0.3× keeps English far better than 1× and still learns Italian; 500M ≈ 1.9 h ≈ $0.60 per run (Sarah, 10 Dec) |
+| 10 Dec | Trained checkpoints are copied to Sarah's Mac (`VariABleS_TrackF/runs/<name>/`, git-ignored) and their SHA256 checked **before the GPU box is destroyed** | they exist only on the rented box; the course wants the final checkpoint with its SHA256 |
 | 10 Dec | Group GPU spending ceiling: €30 for now | planned total about $5.50 (17 GPU-hours); leaves room for reruns |
 | 10 Dec | `prompts.json` frozen (6 Italian + 3 English prompts, course sampling defaults, seed 1337) | group reviewed; must not change before the runs |
 | 10 Dec | Italian benchmarks: MultiBLiMP-ita, ITA-Bench HellaSwag-it and PIQA-it, Evalita FAQ prompts 1, 2, 5, 6 (FAQ reported per prompt and as their mean). Dropped: `xcopa_it`, `lambada_openai_mt_it`, ITA-Bench ARC-Easy-it, FAQ prompts 3-4 | group chat (Alessandra's proposal, agreed): few metrics, mostly non-overlapping; FAQ 3-4 ask for a letter, which small models guess |
