@@ -149,8 +149,8 @@ Reported for M0 and every M1 and M2 run; not part of the success criteria.
   reference line drawn on the English curve.
 - **Final test:** the Italian test CE uses every whole sequence of `test.bin` (`src/eval_ce.py`), scored only at the
   end.
-- **Schedule:** warmup, stable phase and cooldown, with the same warmup and cooldown fractions as the original model's
-  pretraining (5%, 70%, 25%). The learning rate rises from 0 to its peak over 153 updates (25.07M tokens), stays at the
+- **Schedule:** warmup, stable phase and cooldown, with the same fractions as our pilots (5%, 70%,
+  25%). The learning rate rises from 0 to its peak over 153 updates (25.07M tokens), stays at the
   peak for 2,136 updates (349.96M), then falls linearly to 0 over 762 updates (124.85M).
 - **Peak learning rate:** 0.3× the original model's peak, giving Muon 2.4e-4 and AdamW 1.8e-4, chosen in the pilots
   (see Pilots, Checks & Ablation).
