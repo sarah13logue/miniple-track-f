@@ -187,5 +187,4 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 - Presentation: **17 Dec 2026, 16:00** (task 6 done 8 Dec). Talk length **about 8 min** (Information from Google Classroom post by Siria Sannino on 08.12).
 - Exact wording of the course's new AI guideline: to paste into `AI_USE_LOG.md` (task 5).
 - Does the group accept the benchmark set and FAQ prompt selection in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 44, MinHash)?
-- How to split the GPU cost within the group (ceiling decided: €30).
 - What the FineWeb-2 file prefixes `000`–`004` mean (not documented; only matters if we sample by prefix).

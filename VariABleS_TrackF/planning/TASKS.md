@@ -31,7 +31,7 @@ Statuses: `todo`, `doing`, `blocked`, `done`.
 | 5 | Get the exact wording of the course's current AI guideline; paste it into `AI_USE_LOG.md` | — | | todo | | |
 | 6 | Find the presentation date; add it to `dynamic_context.md` | — | Sarah, Bozhidar | done | Sarah, 8 Dec (date); Bozhidar, 10 Dec (talk length) | **17 Dec 2026, 16:00**; talk length about 8 minutes (Google Classroom post by Siria Sannino, 8 Dec: "Each presentation should last about 8 minutes") |
 | 7 | Vast.ai account, credit, SSH key added | — | Sarah | done | Sarah, 5 Dec | |
-| 8 | Agree a group cost ceiling (e.g. $40) and how to split it; record it in `dynamic_context.md` | — | all | done | Sarah, 10 Dec | ceiling €30 for now; how to split it not recorded yet |
+| 8 | Agree a group cost ceiling (e.g. $40) and how to split it; record it in `dynamic_context.md` | — | all | done | Sarah, 10 Dec | ceiling €30 for now |
 | 9 | Each teammate: clone the repo with `--recurse-submodules` (see README), read `fixed_context.md` and `dynamic_context.md`, run `python -m unittest discover -s VariABleS_TrackF/tests` | 3 | all | todo | | |
 | 10 | Decide who has GPU access (Vast account owner, shared SSH keys) and how results are backed up off the instance | 7 | all | todo | | |
 
