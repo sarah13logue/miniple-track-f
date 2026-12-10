@@ -7,7 +7,9 @@ Read this first, then `dynamic_context.md` for where the project stands now (its
 
 - Course: Fundamentals of Data Science (FDS-26/27), Sapienza University of Rome, Prof. Indro Spinelli. Final project: the MiniPLE challenge.
 - Group of 4. Track **F: build an Italian model**, starting condition **continued pretraining** of the supplied 50B English checkpoint.
-- Project period ends **15 Dec 2026**. Report and code due **23 Dec 2026**. Presentation: last week of lessons in December (exact date in `dynamic_context.md` once known).
+- Presentation **17 Dec 2026, 16:00** (our group's slot, assigned by the professor). Final code and report due **29 Dec 2026**.
+  These are the latest announced dates (updated 9 Dec, Vittorio); they replace the intro slides (`00_intro.pdf`: project
+  9 Nov – 15 Dec, report and code by 23 Dec). Dates have changed several times: the latest announcement wins over the slides.
 - If time runs short: cut M2, never the M0 vs M1 comparison.
 - Graded as research, not a leaderboard; a well-explained negative result is acceptable. Suggested rubric: experimental validity 30%, implementation and correctness 25%, analysis and ablation 25%, reproducibility and communication 20%.
 - AI use is allowed but must be acknowledged: every AI-assisted session gets a row in `AI_USE_LOG.md`.

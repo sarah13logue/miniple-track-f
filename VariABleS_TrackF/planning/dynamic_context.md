@@ -151,13 +151,15 @@ Known limits:
 | 7 Dec | Report and slides are drafted in the repo as Markdown (`submission/REPORT.md`, `SLIDES.md`) with `[TODO #NN]` placeholders tied to tasks | everyone can edit, versioned, numbers traceable to a task; turned into real slides at the end (task 58) |
 | 7 Dec | A task or section can have several owners (`Name1, Name2`) | the whole group writes the report and slides |
 | 8 Dec | English replay share for M2: 20% of training tokens (80% Italian) | agreed in the group chat |
+| 10 Dec | Italian benchmarks: MultiBLiMP-ita, ITA-Bench HellaSwag-it and PIQA-it, Evalita FAQ prompts 1, 2, 5, 6 (FAQ reported per prompt and as their mean). Dropped: `xcopa_it`, `lambada_openai_mt_it`, ITA-Bench ARC-Easy-it, FAQ prompts 3-4 | group chat (Alessandra's proposal, agreed): few metrics, mostly non-overlapping; FAQ 3-4 ask for a letter, which small models guess |
 
 ## Open decisions (settle in the proposal or the pilots)
 
 - Exact token budget for M1/M2 (300–500M): task 41 (Vittorio). The English replay share is decided: 20% (chat 8 Dec).
 - Peak learning rate: 0.3× proposed by Sarah after the pilots (chat 8 Dec); confirm in the proposal (task 38). Warmup and decay
   lengths still open.
-- **Benchmarks (tasks 31–33):** revised on 9 Dec after the GitHub Task 31/32 review. The selected four families for Task 32 are Italian-only: MultiBLiMP-ita, ITA-Bench HellaSwag-ita, ITA-Bench PIQA-ita, and Evalita FAQ prompts 1, 2, 5 and 6. Task 33 separately covers the course's four English retention benchmarks. Task 31 still needs group confirmation. Task 32's Italian evaluator and Task 33's course-English per-question wrapper have been implemented and have CPU/helper tests; both still need a smoke run with the actual course submodule, pinned harness and M0 checkpoint. See `planning/benchmarks.md`.
+- Italian benchmarks: **decided 10 Dec** (see Decisions). Evaluator: PR #2 (Alessandra, tasks 32–33) merged 10 Dec; PR #1
+  (Bozhidar) closed, its review shaped the final set. Not yet run on the GPU: smoke test on M0 first.
 - Sampled softmax on or off (off now; check speed in the first pilot).
 
 ## Benchmark evaluator update (9 Dec; current plan supersedes the earlier draft)
@@ -173,12 +175,11 @@ Known limits:
 
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
-1. Ask the group to confirm the revised benchmark proposal (task 31) and FAQ prompt selection (1/2/5/6).
-2. Run Task 32 and Task 33 smoke evaluations with the course submodule, pinned harness and M0 checkpoint; record actual dataset revisions and sample counts.
-3. Complete M0 Italian benchmarks and the still-open M0 generations (task 36); preserve the existing English M0 results and create per-question logs with Task 33.
-4. Freeze `VariABleS_TrackF/src/prompts.json` (task 35) and review the draft `PROPOSAL.md` with the group (task 38).
-5. Choose the English replay slice (task 28) and final token budget (task 41) before M2/M1 runs.
-6. Evaluate M1/M2 (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
+1. Vittorio: token budget (task 41) and English replay slice (task 28).
+2. Rent a fresh GPU and redo the setup (see Current resources). First jobs: smoke-test the task 32/33 evaluators on M0 (check
+   the English totals match L15), then the M0 Italian benchmarks and generations (task 36).
+3. Agree the draft `PROPOSAL.md` (task 38; LR 0.3× proposed), then M1, then M2.
+4. Evaluate (test set once), make the figures and tables, then fill the `[TODO #NN]` gaps in `REPORT.md` and `SLIDES.md` and build the demo.
    Sections that need no results (method, data, T3) can be written now.
 
 ## Open questions
