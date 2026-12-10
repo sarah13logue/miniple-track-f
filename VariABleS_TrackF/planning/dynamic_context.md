@@ -12,6 +12,11 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 3. Check the tests still pass: `python -m unittest discover -s VariABleS_TrackF/tests` from the repo root.
 4. **The proposal is written (10 Dec, Sarah); group review pending (task 38): read `submission/PROPOSAL.md`** or the summary below before running anything;
    the runs must follow it. Data is built (`data/italian_v1/`, not in git). Before any M2 run, do task 28 (replay slice).
+   **Everyone (Vittorio, Alessandra, Bozhidar): review the proposal before M1 starts (planned 11 Dec) and record it.**
+   Read `submission/PROPOSAL.md` in full, then in `planning/TASKS.md` row 38 move your name from "Still to review" to
+   "Reviewed: … (date)" and push (`git commit -am "TASKS: #38 reviewed (Name)"`). If you want something changed, say so in
+   the group chat first: the success criteria (75% / 90% thresholds) must be fixed before any M1 run. Task 38 is done
+   when all four names are under "Reviewed".
 5. **Everyone:** the report and slide drafts are `VariABleS_TrackF/submission/REPORT.md` and `SLIDES.md`. Put your name on the
    `Owners:` line of the sections you will write (several names are fine); find open gaps with `grep -n TODO` on either file.
 
