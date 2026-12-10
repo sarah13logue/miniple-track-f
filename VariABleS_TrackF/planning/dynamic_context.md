@@ -151,15 +151,15 @@ Known limits:
 | 7 Dec | Report and slides are drafted in the repo as Markdown (`submission/REPORT.md`, `SLIDES.md`) with `[TODO #NN]` placeholders tied to tasks | everyone can edit, versioned, numbers traceable to a task; turned into real slides at the end (task 58) |
 | 7 Dec | A task or section can have several owners (`Name1, Name2`) | the whole group writes the report and slides |
 | 8 Dec | English replay share for M2: 20% of training tokens (80% Italian) | agreed in the group chat |
+| 10 Dec | Italian benchmarks: MultiBLiMP-ita, ITA-Bench HellaSwag-it and PIQA-it, Evalita FAQ prompts 1, 2, 5, 6 (FAQ reported per prompt and as their mean). Dropped: `xcopa_it`, `lambada_openai_mt_it`, ITA-Bench ARC-Easy-it, FAQ prompts 3-4 | group chat (Alessandra's proposal, agreed): few metrics, mostly non-overlapping; FAQ 3-4 ask for a letter, which small models guess |
 
 ## Open decisions (settle in the proposal or the pilots)
 
 - Exact token budget for M1/M2 (300–500M): task 41 (Vittorio). The English replay share is decided: 20% (chat 8 Dec).
 - Peak learning rate: 0.3× proposed by Sarah after the pilots (chat 8 Dec); confirm in the proposal (task 38). Warmup and decay
   lengths still open.
-- **Italian benchmarks (task 31), awaiting group OK; Alessandra is working on it (chat 8 Dec):** proposal in `benchmarks.md`: `hellaswag_it`, `xcopa_it`, `lambada_openai_mt_it`,
-  Evalita FAQ (native, 6 prompts), all runnable with the course's likelihood harness; ARC-it, Belebele, Global-PIQA, other Evalita dropped.
-  If accepted, task 32 becomes a short wrapper around the course's `MiniPLEHarness`, and task 33 can be dropped.
+- Italian benchmarks: **decided 10 Dec** (see Decisions). Evaluator: PR #1 (Bozhidar) and PR #2 (Alessandra) both implement task 32;
+  PR #2 matches the agreed set and also covers task 33. Merge one (both conflict with main now), close the other.
 - Sampled softmax on or off (off now; check speed in the first pilot).
 
 ## Next (in order)
