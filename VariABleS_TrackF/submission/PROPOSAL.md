@@ -169,14 +169,15 @@ Reported for M0 and every M1 and M2 run; not part of the success criteria.
 
 ## Compute & Cost
 
-- **GPU model and allocation:** NVIDIA RTX 3090 (24 GB), one GPU rented on Vast.ai at $0.323/h, paid by the group. Group spending
-  ceiling: €30 for now (10 Dec); the plan below uses about a fifth of it.
-- **Per run:** about 2 h and $0.65 for 500M tokens: 1.9 h of training at the measured 74k tokens/s (ledger L11), plus
+- **GPU model and allocation:** NVIDIA RTX 3090 (24 GB), one GPU rented on Vast.ai, paid by the group: $0.323/h for the
+  8 Dec instance, $0.282/h for the current one (from 10 Dec). Group spending ceiling: €30 for now (10 Dec); the plan
+  below uses about a fifth of it.
+- **Per run:** about 2 h for 500M tokens ($0.56 at the current price, $0.65 at the earlier one): 1.9 h of training at the measured 74k tokens/s (ledger L11), plus
   compilation and in-run evaluations (the 40M-token pilots took 10.2 min each including both, L12–L14).
 - **Total:** 6 runs (≈ 12 h) + pilot work (measured: 0.6 h) + seed check (≈ 0.1 h) + evaluation of M0 and the six runs
-  (≈ 3.5 h at about 0.5 h each) + machine setup (≈ 1 h per fresh instance) ≈ **17 GPU-hours, about $5.50**, plus
-  storage. Spent so far: about 1.4 h of rented machine time, about $0.50 including storage; the runs and evaluations in
-  the ledger account for about 0.7 h of it.
+  (≈ 3.5 h at about 0.5 h each) + machine setup (≈ 1 h per fresh instance) ≈ **17 GPU-hours, about $5–5.50**, plus
+  storage. Spent before 10 Dec (before the current instance): about 1.4 h of rented machine time, about $0.50 including
+  storage; the runs and evaluations in the ledger account for about 0.7 h of it.
 
 ## Pilots, Checks & Ablation
 
@@ -245,6 +246,14 @@ Reported for M0 and every M1 and M2 run; not part of the success criteria.
 - All results hold for a peak learning rate of 0.3× the original. The pilots showed that a higher rate gives more
   Italian gain and much more English loss.
 - Italian uses 1.7× as many tokens per byte, so a 2,048-token sequence holds less Italian text than English text.
+- About 79% of the Italian test documents come from websites that also appear in the Italian training data
+  (`results/italian_v1/metadata.json`). Shared site text such as footers and banners can lower Italian test CE beyond
+  general Italian ability, which mostly inflates the size of the Italian gain. M2's Italian tokens are the first 80% of
+  M1's, so both arms are affected alike and the replay comparison much less. `src/check_replay_overlap.py` can measure
+  the overlap (`test.bin` against the training tokens the runs read) if time allows.
+- The course's English training data can contain copies of frozen-validation documents: task 28 found 31 in the slice
+  of the 3B corpus that M2 would have read. M0, trained on the same sources, may therefore have seen some validation
+  text during pretraining. All arms start from M0 and M2's replay data was cleaned, so this does not favour M2.
 - Many benchmarks will be near chance for a model this small, so they may show no differences.
 - GPU-hours may exceed the estimate. The pilots measured training speed, so the remaining uncertainty is evaluation
   time and machine setup.
@@ -274,6 +283,7 @@ below, followed by the two planned runs.
 | pilot, L12 | peak LR 1× (AdamW 6e-4, Muon 8e-4), warmup 2M, decay 10M | 1337 | 40M | 0.170 | Italian dev 2.382, English 4.034 | — |
 | pilot, L13 | peak LR 0.3× (AdamW 1.8e-4, Muon 2.4e-4), warmup 2M, decay 10M | 1337 | 40M | 0.169 | Italian dev 2.547, English 3.315 | chosen for M1/M2 |
 | pilot, L14 | peak LR 0.1× (AdamW 6e-5, Muon 8e-5), warmup 2M, decay 10M | 1337 | 40M | 0.168 | Italian dev 2.857, English 3.033 | — |
+| data check, L16–L17 (task 28) | English replay slice vs the frozen English validation; cleaned copies built | — | 0 | 0 | raw slice: 31 exact copies and 177 validation documents with a shared 50-token run (1.03% of scored targets); cleaned files: none | M2 reads the cleaned files |
 | candidate (M1) | Italian only, LR 0.3×, warmup 25M, decay 125M | 1337, 1338, 1339 | 500M each | ~2 each (estimate) | proposed | — |
 | ablation (M2) | as M1 with 20% English replay | 1337, 1338, 1339 | 500M each | ~2 each (estimate) | proposed | — |
 
