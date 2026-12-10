@@ -81,7 +81,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
 | 37 | Fill in `PROPOSAL.md`: question, hypothesis, control, treatments, metrics and success criteria, token budget, data lineage, correctness checks, stopping rule, risks | 21, 31 | Sarah | ✅ done | Sarah, 10 Dec | `submission/PROPOSAL.md` final 10 Dec |
-| 38 | Group review and agreement; commit | 37 | all | 🔄 doing | | done when all four have reviewed `PROPOSAL.md`. Reviewed: Sarah (10 Dec). Still to review: Vittorio, Alessandra, Bozhidar |
+| 38 | Group review and agreement; commit | 37 | all | 🔄 doing | | done when all four have reviewed `PROPOSAL.md`. Reviewed: Sarah (10 Dec), Vittorio (10 Dec; comments in the group chat). Still to review: Alessandra, Bozhidar |
 
 ## Pilots and main runs (target: pilots done 8 Dec; M1 seeds 11 Dec, M2 seeds 12 Dec)
 
