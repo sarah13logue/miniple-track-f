@@ -32,7 +32,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 6 | Find the presentation date; add it to `dynamic_context.md` | — | Sarah, Bozhidar | ✅ done | Sarah, 8 Dec (date); Bozhidar, 10 Dec (talk length) | **17 Dec 2026, 16:00**; talk length about 8 minutes (Google Classroom post by Siria Sannino, 8 Dec: "Each presentation should last about 8 minutes") |
 | 7 | Vast.ai account, credit, SSH key added | — | Sarah | ✅ done | Sarah, 5 Dec | |
 | 8 | Agree a group cost ceiling (e.g. $40) and how to split it; record it in `dynamic_context.md` | — | all | ✅ done | Sarah, 10 Dec | ceiling €30 for now |
-| 9 | Each teammate: clone the repo with `--recurse-submodules` (see README), read `fixed_context.md` and `dynamic_context.md`, run `python -m unittest discover -s VariABleS_TrackF/tests` | 3 | all | ⬜ todo | | |
+| 9 | Each teammate: clone the repo with `--recurse-submodules` (see README), read `fixed_context.md` and `dynamic_context.md`, run `python -m unittest discover -s VariABleS_TrackF/tests` | 3 | all | ✅ done | Sarah, 10 Dec | |
 | 10 | Decide who has GPU access (Vast account owner, shared SSH keys) and how results are backed up off the instance | 7 | Sarah | ✅ done | Sarah, 10 Dec | Sarah rents the Vast instance; results and checkpoints are copied to Sarah's Mac before the box is destroyed (`dynamic_context.md` Decisions, 10 Dec) |
 
 ## GPU setup and reproducing M0 (target: 8 Dec) (costs money: start the instance only for a work block)
