@@ -20,7 +20,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 
 ---
 
-## Group setup and admin (target: 8 Dec)
+## Group setup and admin (target: 8 Dec; done)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
@@ -35,7 +35,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 9 | Each teammate: clone the repo with `--recurse-submodules` (see README), read `fixed_context.md` and `dynamic_context.md`, run `python -m unittest discover -s VariABleS_TrackF/tests` | 3 | all | ✅ done | Sarah, 10 Dec | |
 | 10 | Decide who has GPU access (Vast account owner, shared SSH keys) and how results are backed up off the instance | 7 | Sarah | ✅ done | Sarah, 10 Dec | Sarah rents the Vast instance; results and checkpoints are copied to Sarah's Mac before the box is destroyed (`dynamic_context.md` Decisions, 10 Dec) |
 
-## GPU setup and reproducing M0 (target: 8 Dec) (costs money: start the instance only for a work block)
+## GPU setup and reproducing M0 (target: 8 Dec; done) (costs money: start the instance only for a work block)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
@@ -49,7 +49,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 18 | `pip install -r requirements-eval.txt`; functional check of `scripts/evaluate.py --limit 2` on M0 (never report `--limit` scores) | 14 | Sarah | ✅ done | Sarah, 8 Dec | 4 English tasks run with `--limit 2` (L8; never report these) |
 | 19 | Backup routine: push code; copy `runs/` results to a Mac or cloud with `rsync`/`scp`; test it once | 13 | Sarah | ✅ done | Sarah, 10 Dec | tested 8 Dec: run metrics, logs and M0 results copied box → Mac with rsync (`results/m0/`, `results/runs/`); checkpoints go to Sarah's Mac before the box is destroyed (Decisions, 10 Dec) |
 
-## Italian data and tokenizer statistics (target: 9 Dec)
+## Italian data and tokenizer statistics (target: 9 Dec; done)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
@@ -65,7 +65,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 29 | Tokenizer statistics (**T3**, required): tokens per character and per byte, characters per token, document length in tokens (median, mean), number of documents, word split rate; Italian vs English; script committed | 25 | Sarah | ✅ done | Sarah, 7 Dec | `tokenizer_stats.py`, `results/tokenizer_stats.json`, ledger L5 |
 | 30 | (Optional, **F5**) plot of the tokens-per-word distribution, Italian vs English | 29 | | ⬜ todo | | |
 
-## Evaluation tools and M0 baselines (target: 10 Dec)
+## Evaluation tools and M0 baselines (target: 11 Dec, on the box before M1)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
@@ -76,14 +76,14 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 35 | `VariABleS_TrackF/src/prompts.json`: ~5 Italian and 1–2 English prompts, sampling settings and seed. **Commit before any adaptation run; never edit afterwards** | — | Sarah | ✅ done | Sarah, 10 Dec | frozen 10 Dec; draft committed 8 Dec (6 IT + 3 EN, three IT/EN pairs with identical meaning, incl. the course's example prompt, course default sampling); group to review and freeze |
 | 36 | M0 baselines: full English benchmarks, Italian benchmarks, Italian dev CE, generations from `prompts.json` | 32, 33, 35, 25 | Sarah | 🔄 doing | | Existing English aggregate scores done 8 Dec (L15); per-question English logs via Task 33 and new Italian suite still needs smoke/full runs; generations still depend on task 35 |
 
-## Proposal (target: 10 Dec, before the pilots)
+## Proposal (target: 10 Dec; done)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
 | 37 | Fill in `PROPOSAL.md`: question, hypothesis, control, treatments, metrics and success criteria, token budget, data lineage, correctness checks, stopping rule, risks | 21, 31 | Sarah | ✅ done | Sarah, 10 Dec | `submission/PROPOSAL.md` final 10 Dec |
 | 38 | Group review and agreement; commit | 37 | Sarah | ✅ done | Sarah, 10 Dec | final version committed 10 Dec (`433fe02` and later) |
 
-## Pilots and main runs (target: pilots 11 Dec, M1 and M2 13 Dec)
+## Pilots and main runs (target: pilots done 8 Dec; M1 seeds 11 Dec, M2 seeds 12 Dec)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
@@ -94,7 +94,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 43 | **M2** main run (same total budget, English replay share from the proposal); back up; ledger row | 41, 28 | | ⬜ todo | | |
 | 44 | (Optional) extra replay shares (e.g. 10%, 30%) for a trade-off curve, or a second seed for M1, if budget and time allow | 42, 43 | | ⬜ todo | | |
 
-## Final evaluation (target: 15 Dec) (the test set is used only here, once)
+## Final evaluation (target: 13 Dec) (the test set is used only here, once)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
@@ -104,7 +104,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 48 | Italian benchmarks for M1 and M2 (M0 from task 36) | 42, 43, 32 | | ⬜ todo | | |
 | 49 | Generations from `prompts.json` for M0/M1/M2; label each error by type (English words, grammar, repetition, invented facts) (**T4**) | 42, 43, 35 | | ⬜ todo | | |
 
-## Analysis, figures and tables (target: 18 Dec) (committed scripts that read the logged JSON)
+## Analysis, figures and tables (target: 14 Dec, so the slides have results) (committed scripts that read the logged JSON)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
@@ -113,7 +113,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 52 | Tables: **T1** main results (CE, ppl, Δ vs M0, bits per byte, benchmarks with n and SE, tokens, GPU-hours, cost), **T2** setup and lineage, **T3** tokenizer stats, **T4** errors, **T5** run ledger summary | 45–49, 29 | | ⬜ todo | | |
 | 53 | Interpretation: what the evidence supports and what it does not; limitations (one seed, short pilots, benchmark noise near chance, possible replay overlap) | 50–52 | | ⬜ todo | | |
 
-## Write-up and submission (target: report and code by 29 Dec, the deadline; slides before the 17 Dec presentation)
+## Write-up and submission (target: slides 16 Dec for the 17 Dec 16:00 presentation, about 8 min; report and code by 29 Dec, the deadline)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|

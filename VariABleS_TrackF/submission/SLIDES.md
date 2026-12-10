@@ -7,7 +7,7 @@ How to work on this file (everyone):
 - Placeholders look like [TODO #NN: ...], NN = task in planning/TASKS.md. Every number must also appear in REPORT.md.
 - The course asks the demo to: explain the hypothesis, show one reproducible evaluation, discuss one meaningful failure case,
   with fixed, disclosed prompts and settings.
-- Presentation: 17 Dec 2026, 16:00. Talk length: [TODO #6: time limit, not yet known]. Rough plan below assumes ~10 minutes; cut slides 6 and 9 first.
+- Presentation: 17 Dec 2026, 16:00. Talk length: about 8 minutes (course announcement, 8 Dec). The rough plan below was written for ~10 minutes; cut slides 6 and 9 first.
 -->
 
 ## 1. Title
