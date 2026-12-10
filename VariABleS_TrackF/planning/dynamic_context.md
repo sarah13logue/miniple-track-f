@@ -152,6 +152,7 @@ Known limits:
 | 7 Dec | A task or section can have several owners (`Name1, Name2`) | the whole group writes the report and slides |
 | 8 Dec | English replay share for M2: 20% of training tokens (80% Italian) | agreed in the group chat |
 | 10 Dec | M1/M2: peak LR 0.3× (Muon 2.4e-4, AdamW 1.8e-4) and 500M tokens per run; warmup 25M, decay 125M tokens (the pilots' 5% / 25%) | pilots L12–L14: 0.3× keeps English far better than 1× and still learns Italian; 500M ≈ 1.9 h ≈ $0.60 per run (Sarah, 10 Dec) |
+| 10 Dec | Group GPU spending ceiling: €30 for now | planned total about $5.50 (17 GPU-hours); leaves room for reruns |
 | 10 Dec | `prompts.json` frozen (6 Italian + 3 English prompts, course sampling defaults, seed 1337) | group reviewed; must not change before the runs |
 | 10 Dec | Italian benchmarks: MultiBLiMP-ita, ITA-Bench HellaSwag-it and PIQA-it, Evalita FAQ prompts 1, 2, 5, 6 (FAQ reported per prompt and as their mean). Dropped: `xcopa_it`, `lambada_openai_mt_it`, ITA-Bench ARC-Easy-it, FAQ prompts 3-4 | group chat (Alessandra's proposal, agreed): few metrics, mostly non-overlapping; FAQ 3-4 ask for a letter, which small models guess |
 
@@ -186,5 +187,5 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 - Presentation: **17 Dec 2026, 16:00** (task 6 done 8 Dec). Talk length **about 8 min** (Information from Google Classroom post by Siria Sannino on 08.12).
 - Exact wording of the course's new AI guideline: to paste into `AI_USE_LOG.md` (task 5).
 - Does the group accept the benchmark set and FAQ prompt selection in `benchmarks.md` (task 31) and the recommended cuts (tasks 30, 44, MinHash)?
-- Group cost ceiling and how to split it (task 8).
+- How to split the GPU cost within the group (ceiling decided: €30).
 - What the FineWeb-2 file prefixes `000`–`004` mean (not documented; only matters if we sample by prefix).

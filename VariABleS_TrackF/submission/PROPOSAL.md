@@ -158,7 +158,8 @@ Reported for M0 and every M1 and M2 run; not part of the success criteria.
 
 ## Compute & Cost
 
-- **GPU model and allocation:** NVIDIA RTX 3090 (24 GB), one GPU rented on Vast.ai at $0.323/h, paid by the group.
+- **GPU model and allocation:** NVIDIA RTX 3090 (24 GB), one GPU rented on Vast.ai at $0.323/h, paid by the group. Group spending
+  ceiling: €30 for now (10 Dec); the plan below uses about a fifth of it.
 - **Per run:** about 2 h and $0.65 for 500M tokens: 1.9 h of training at the measured 74k tokens/s (ledger L11), plus
   compilation and in-run evaluations (the 40M-token pilots took 10.2 min each including both, L12–L14).
 - **Total:** 6 runs (≈ 12 h) + pilot work (measured: 0.6 h) + seed check (≈ 0.1 h) + evaluation of M0 and the six runs
