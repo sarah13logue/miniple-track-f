@@ -1,5 +1,5 @@
 {
- "status": "DRAFT 8 Dec (Sarah + AI): group to review the prompts and settings, then set status to 'frozen <date>' and commit before the first adaptation run. Never edit after that.",
+ "status": "frozen 10 Dec 2026 (group reviewed; translations checked by Alessandra and Vittorio). Never edit after this.",
  "purpose": "Table T4 and the demo: the same prompts and settings for M0, M1 and M2; every generation is labelled with error types.",
  "generator": "miniple-challenge_original/scripts/generate.py (course script, unchanged); settings keys are its command-line flags",
  "settings": {

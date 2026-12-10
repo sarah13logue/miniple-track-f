@@ -151,6 +151,7 @@ Known limits:
 | 7 Dec | Report and slides are drafted in the repo as Markdown (`submission/REPORT.md`, `SLIDES.md`) with `[TODO #NN]` placeholders tied to tasks | everyone can edit, versioned, numbers traceable to a task; turned into real slides at the end (task 58) |
 | 7 Dec | A task or section can have several owners (`Name1, Name2`) | the whole group writes the report and slides |
 | 8 Dec | English replay share for M2: 20% of training tokens (80% Italian) | agreed in the group chat |
+| 10 Dec | `prompts.json` frozen (6 Italian + 3 English prompts, course sampling defaults, seed 1337) | group reviewed; must not change before the runs |
 | 10 Dec | Italian benchmarks: MultiBLiMP-ita, ITA-Bench HellaSwag-it and PIQA-it, Evalita FAQ prompts 1, 2, 5, 6 (FAQ reported per prompt and as their mean). Dropped: `xcopa_it`, `lambada_openai_mt_it`, ITA-Bench ARC-Easy-it, FAQ prompts 3-4 | group chat (Alessandra's proposal, agreed): few metrics, mostly non-overlapping; FAQ 3-4 ask for a letter, which small models guess |
 
 ## Open decisions (settle in the proposal or the pilots)
