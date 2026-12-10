@@ -7,7 +7,7 @@ Read this first, then `dynamic_context.md` for where the project stands now (its
 
 - Course: Fundamentals of Data Science (FDS-26/27), Sapienza University of Rome, Prof. Indro Spinelli. Final project: the MiniPLE challenge.
 - Group of 4. Track **F: build an Italian model**, starting condition **continued pretraining** of the supplied 50B English checkpoint.
-- Presentation **17 Dec 2026, 16:00** (our group's slot, assigned by the professor). Final code and report due **29 Dec 2026**.
+- Presentation **17 Dec 2026, 16:00** (our group's slot, assigned by the professor); talk length **about 8 min**. Final code and report due **29 Dec 2026**.
   These are the latest announced dates (updated 9 Dec, Vittorio); they replace the intro slides (`00_intro.pdf`: project
   9 Nov – 15 Dec, report and code by 23 Dec). Dates have changed several times: the latest announcement wins over the slides.
 - If time runs short: cut M2, never the M0 vs M1 comparison.
