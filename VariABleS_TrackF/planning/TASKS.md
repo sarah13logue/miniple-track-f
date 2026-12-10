@@ -96,6 +96,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 64 | Check `eval_ce.py` on M0: first 128 English sequences must give 2.799646 (L7) within 0.001, before any M1/M2 run | 34 | | ⬜ todo | | |
 | 65 | Seed check: seeds 1337 and 1338 for 50 updates on the same data (losses must match), plus 1338 on its shuffled copy (must differ); ledger rows | 66 | | ⬜ todo | | |
 | 66 | Make the seed copies `italian_v1_s1338` and `italian_v1_s1339` on the box (`src/shuffle_italian_train.py`) | 25 | | ⬜ todo | | `shuffle_italian_train.py` + test committed 10 Dec |
+| 69 | Record the run environment for `result.json`: `nvidia-smi -q` (GPU model, UUID, power and clock policy), driver/CUDA/PyTorch, CPU/RAM/disk, thread and compile settings, compile-cache policy; save to `results/` | 66 | | ⬜ todo | | |
 
 ## Final evaluation (target: 13 Dec) (the test set is used only here, once)
 
@@ -105,13 +106,14 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 46 | English frozen-validation CE for M0 and all six runs, two forms: course protocol (first 128 sequences, `evaluate_loss.py`, compared with 3.008) and all 2,441 sequences (`eval_ce.py`, for the replay test; also reported on the other 2,313 alone) | 42, 43 | | ⬜ todo | | |
 | 47 | Full English benchmarks for all six runs (M0 from task 36), per-question results saved | 42, 43, 33 | | ⬜ todo | | |
 | 48 | Italian benchmarks for all six runs (M0 from task 36) | 42, 43, 32 | | ⬜ todo | | |
+| 68 | Task-specific evaluation curve (F/E deliverable): Italian and English benchmarks on the 100M-token snapshots of M1 and M2 seed 1337 (keep the default `--snapshot-every-tokens`), plotted against tokens | 42, 43, 32, 33 | | ⬜ todo | | |
 | 49 | Generations from `prompts.json` for M0 and all six runs; label each output (English words, grammar, repetition, invented facts, off topic, none) (**T4**) | 42, 43, 35 | | ⬜ todo | | |
 
 ## Analysis, figures and tables (target: 14 Dec, so the slides have results) (committed scripts that read the logged JSON)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 50 | Plot script: **F1** trade-off (English CE vs Italian dev CE, paths through snapshots), **F2** learning curves (two panels, end of warmup at update 153 and start of cooldown at 2,289 marked, 3.008 line on the English panel), **F3** training objective split by language | 42, 43 | Bozhidar + AI | 🔄 doing | | |
+| 50 | Plot script: **F1** trade-off (English CE vs Italian dev CE, paths through snapshots), **F2** learning curves (two panels, end of warmup at update 153 and start of cooldown at 2,289 marked, 3.008 line on the English panel), **F3** training objective split by language; every plot saved with its underlying data (CSV/JSON) | 42, 43 | Bozhidar + AI | 🔄 doing | | |
 | 51 | **F4** benchmark bars with chance line and error bars (state ±1 SE or 95% CI) | 47, 48 | | ⬜ todo | | |
 | 52 | Tables: **T1** main results (CE, ppl, Δ vs M0, bits per byte, benchmarks with n and SE, tokens, GPU-hours, cost), **T2** setup and lineage, **T3** tokenizer stats, **T4** errors, **T5** run ledger summary | 45–49, 29 | | ⬜ todo | | |
 | 67 | Statistics script: seed-averaged per-sequence CE, paired standard errors, all-seeds-same-direction checks, the 75% / 90% ratios with 95% paired-bootstrap CIs; applies the proposal's success criteria | 45, 46 | | ⬜ todo | | |

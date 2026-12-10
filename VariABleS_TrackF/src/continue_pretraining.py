@@ -338,7 +338,9 @@ def main(argv=None):
                         grad_norm=float(grad_norm),
                         tokens_per_second=window_steps * tokens_per_step / max(elapsed, 1e-9),
                         peak_memory_gib=(torch.cuda.max_memory_allocated() / 2**30
-                                         if device.type == "cuda" else None))
+                                         if device.type == "cuda" else None),
+                        peak_reserved_gib=(torch.cuda.max_memory_reserved() / 2**30  # result.json asks for both
+                                           if device.type == "cuda" else None))
             print(f"step {done}/{total_steps} | loss {window_loss / window_steps:.4f} | lr x{factor:.3f} | "
                   f"it {counters['italian'] / 1e6:.1f}M en {counters['english'] / 1e6:.1f}M")
             window_loss, window_steps, window_start = 0.0, 0, time.perf_counter()

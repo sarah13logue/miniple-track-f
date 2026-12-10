@@ -60,7 +60,7 @@ Read by the AI 10 Dec. Full text: `submission/PROPOSAL.md`. The key commitments:
 - **In-run evaluation:** every 50 updates (pass `--eval-every-tokens 8192000`; the default is 20M), Italian dev and
   English validation, first 128 sequences each. During training only Italian dev loss may drive a decision.
 - **Checkpoints:** final (with SHA256) plus snapshots at updates 153 and 2,289: the trainer now always snapshots the
-  end of warmup and the start of cooldown (10 Dec). Pass `--snapshot-every-tokens 0` to skip the extra 100M-token ones.
+  end of warmup and the start of cooldown (10 Dec). **Keep the default 100M-token snapshots:** they are needed for the task-specific benchmark curve (task 68).
 - **Stopping:** full 3,051 updates, no early stopping. If a run diverges, stop, log it, and any fix is applied to every
   M1 and M2 run, which are all rerun.
 - **Correctness checks to record:** `eval_ce.py` on M0, `--sequences 128`, English: mean must give 2.799646 (L7) within
