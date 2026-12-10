@@ -97,6 +97,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 65 | Seed check: seeds 1337 and 1338 for 50 updates on the same data (losses must match), plus 1338 on its shuffled copy (must differ); ledger rows | 66 | | ⬜ todo | | |
 | 66 | Make the seed copies `italian_v1_s1338` and `italian_v1_s1339` on the box (`src/shuffle_italian_train.py`) | 25 | | ⬜ todo | | `shuffle_italian_train.py` + test committed 10 Dec |
 | 69 | Record the run environment for `result.json`: `nvidia-smi -q` (GPU model, UUID, power and clock policy), driver/CUDA/PyTorch, CPU/RAM/disk, thread and compile settings, compile-cache policy; save to `results/` | 66 | | ⬜ todo | | |
+| 70 | Data-order evidence: first 5 document IDs of each seed's Italian order, and the SHA256 of the first 399,933,440 tokens of each seed's `train.bin` (the Italian stream M1 and M2 share); save to `results/` | 66 | | ⬜ todo | | |
 
 ## Final evaluation (target: 13 Dec) (the test set is used only here, once)
 
@@ -113,11 +114,11 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 50 | Plot script: **F1** trade-off (English CE vs Italian dev CE, paths through snapshots), **F2** learning curves (two panels, end of warmup at update 153 and start of cooldown at 2,289 marked, 3.008 line on the English panel), **F3** training objective split by language; every plot saved with its underlying data (CSV/JSON) | 42, 43 | Bozhidar + AI | 🔄 doing | | |
-| 51 | **F4** benchmark bars with chance line and error bars (state ±1 SE or 95% CI) | 47, 48 | | ⬜ todo | | |
-| 52 | Tables: **T1** main results (CE, ppl, Δ vs M0, bits per byte, benchmarks with n and SE, tokens, GPU-hours, cost), **T2** setup and lineage, **T3** tokenizer stats, **T4** errors, **T5** run ledger summary | 45–49, 29 | | ⬜ todo | | |
-| 67 | Statistics script: seed-averaged per-sequence CE, paired standard errors, all-seeds-same-direction checks, the 75% / 90% ratios with 95% paired-bootstrap CIs; applies the proposal's success criteria | 45, 46 | | ⬜ todo | | |
-| 53 | Interpretation: what the evidence supports and what it does not; limitations (three seeds give only a rough spread, fixed replay slice, M2 sees 100M fewer Italian tokens, short pilots, benchmark noise near chance, possible replay overlap) | 50–52 | | ⬜ todo | | |
+| 50 | Plot script: **F1** trade-off (English CE vs Italian dev CE, paths through snapshots), **F2** learning curves (two panels, end of warmup at update 153 and start of cooldown at 2,289 marked, 3.008 line on the English panel), **F3** training objective split by language; every plot saved with its underlying data (CSV/JSON) (spec: `planning/RESULTS_PLAN.md`) | 42, 43 | Bozhidar + AI | 🔄 doing | | |
+| 51 | **F4** benchmark bars with chance line and error bars (state ±1 SE or 95% CI) (spec: `planning/RESULTS_PLAN.md`) | 47, 48 | | ⬜ todo | | |
+| 52 | Tables: **T1** main results (CE, ppl, Δ vs M0, bits per byte, benchmarks with n and SE, tokens, GPU-hours, cost), **T2** setup and lineage, **T3** tokenizer stats, **T4** errors, **T5** run ledger summary (spec: `planning/RESULTS_PLAN.md`) | 45–49, 29 | | ⬜ todo | | |
+| 67 | Statistics script: seed-averaged per-sequence CE, paired standard errors, all-seeds-same-direction checks, the 75% / 90% ratios with 95% paired-bootstrap CIs; applies the proposal's success criteria (spec: `planning/RESULTS_PLAN.md`) | 45, 46 | | ⬜ todo | | |
+| 53 | Interpretation: what the evidence supports and what it does not; limitations (three seeds give only a rough spread, fixed replay slice, M2 sees 100M fewer Italian tokens, short pilots, benchmark noise near chance, possible replay overlap) (spec: `planning/RESULTS_PLAN.md`) | 50–52 | | ⬜ todo | | |
 
 ## Write-up and submission (target: slides 16 Dec for the 17 Dec 16:00 presentation, about 8 min; report and code by 29 Dec, the deadline)
 
@@ -128,7 +129,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 56 | Final checkpoints with SHA256 and loading instructions: copied to Sarah's Mac before the box is destroyed (not Git); how to hand them in is decided before submission | 42, 43 | | ⬜ todo | | |
 | 57 | Raw evidence: all `metrics.jsonl`, evaluation JSON, data manifests, ledger with total GPU-hours and cost | 45–49 | | ⬜ todo | | |
 | 58 | Slides: hypothesis, setup, F1/F2/F4, T1, one failure case (outline with placeholders: `submission/SLIDES.md`; claim slides there) | 50–52 | | ⬜ todo | | |
-| 59 | Demo: one reproducible evaluation command and one meaningful failure case, with fixed prompts and settings | 49 | | ⬜ todo | | |
+| 59 | Demo: one reproducible evaluation command and one meaningful failure case, with fixed prompts and settings (spec: `planning/RESULTS_PLAN.md`) | 49 | | ⬜ todo | | |
 | 60 | Reproducibility check: fresh clone, run the tests, follow the README commands; fix anything missing | 54–57 | | ⬜ todo | | |
 | 61 | AI use: `AI_USE_LOG.md` complete; acknowledgement section in the report | — | | ⬜ todo | | |
 | 62 | Submit through the course channel (confirm the channel and format) | 54–61 | | ⬜ todo | | |
