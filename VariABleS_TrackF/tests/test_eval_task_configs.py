@@ -17,8 +17,8 @@ def load_yaml_with_function_tags(path: Path):
 class TestLocalTaskConfigs(unittest.TestCase):
     def test_selected_italian_itabench_tasks_have_relative_includes_and_functions(self):
         paths = [
-            TASKS / "ita_bench/hellaswag/it-x/hellaswag_it-it.yaml",
-            TASKS / "ita_bench/piqa/it-x/piqa_it-it.yaml",
+            TASKS / "ita_bench/hellaswag/hellaswag_it-it.yaml",
+            TASKS / "ita_bench/piqa/piqa_it-it.yaml",
         ]
         for path in paths:
             with self.subTest(path=path):

@@ -1,4 +1,0 @@
-include: ../_piqa_yaml
-task: itabench_piqa_it-it
-
-process_docs: !function ../utils.process_docs_it_it
