@@ -1,39 +1,48 @@
-<!--
-DRAFT 8 Dec 2026 (Sarah + AI), task 37. Not agreed by the group yet (task 38).
-Everything marked PROPOSED is a suggestion to accept, change or reject. [TODO #NN] = still open, NN = task in planning/TASKS.md.
-Facts (hashes, counts, sizes) come from the course repo, results/italian_v1/ and the ledger. Put your name on Owners: when you edit.
--->
-
 # Experiment proposal
 
 Owners:
 
-- **Team / authors:** Team VariABleS: [TODO #61: names].
+- **Team / authors:** Team VariABleS: Vittorio Barbusci, Alessandra De Cocco, Sarah Logue, Bozhidar Mihaylov
 - **Primary track:** F (build an Italian model), starting condition **continued pretraining** of the supplied 50B-token English
   checkpoint.
-- **One-sentence research question:** how much Italian does a short continued-pretraining stage on Italian web text teach the
+- **One-sentence research question:** How much Italian does a short continued-pretraining stage on Italian web text teach the
   50B English MiniPLE model, how much English does it cost, and does mixing English replay data into that stage reduce the cost?
-- **Hypothesis and mechanism (PROPOSED):** [TODO #37: group wording]. Suggested: Italian held-out loss falls quickly in the
-  first tens of millions of tokens, because the model already has general language ability and the tokenizer covers Italian
-  (with 1.7× more tokens per byte, see T3). English loss rises at the same time, because the same weights are now fitted to a
-  different distribution and the learning rate is re-warmed from zero (Ibrahim et al. 2024). Replacing part of the Italian tokens
-  with English data from the model's own pretraining distribution (replay) keeps English loss lower, at a small Italian cost.
-- **Primary metric and exact success criterion (PROPOSED, [TODO #37]):**
-  - Primary metric: **Italian test cross-entropy** (full vocabulary, every whole 2,048-token sequence of `test.bin`, scored once
+- **Hypothesis and mechanism:** 
+  - **H1 (Italian gain).** Continued pretraining on 500M Italian tokens (M1) lowers Italian test cross-entropy relative to the supplied checkpoint which was only trained on 50B tokens of English (M0). Most of the reduction happens in the first tens of millions of tokens.
+    *Mechanism:* the model already has general language ability that carries over to Italian. Its tokenizer can also
+    already encode Italian, though at 1.7× as many tokens per byte as English (T3).
+  - **H2 (English cost).** The same stage (M1) raises English cross-entropy relative to the supplied checkpoint (M0).
+    *Mechanism:* the weights are now fitted to a different distribution, and re-warming the learning rate from zero causes
+    forgetting of the original training data (Ibrahim et al. 2024).
+  - **H3 (Replay).** Running a second pretraining (M2), replacing 20% of the Italian tokens with English text from the pretraining distribution gives a smaller English increase than Italian-only training (M1), at a small cost in Italian cross-entropy.
+    *Mechanism:* with replay, the training loss still includes the original distribution, so the weights aren't fitted to
+    Italian alone. The Italian cost comes from M2 seeing 100M fewer Italian tokens.
+
+
+
+  - **Primary metrics:** **Italian test cross-entropy** (full vocabulary, every whole 2,048-token sequence of `test.bin`, scored once
     at the end), also reported in bits per byte.
   - Success for M1: Italian test CE below M0's by more than 2 paired standard errors (per-sequence CE, `src/eval_ce.py`).
   - English retention: English frozen CE reported for every model; the line we watch is **3.008**, the course's 3B-token
     reference. Above it, adaptation cost more English than the 50B model's extra 47B tokens of training gave.
+    We expect M1 to finish above this line: the 0.3× pilot already reached English CE 3.315 after only 40M tokens (ledger
+    L13), and M1 trains 12× longer, most of it at the peak learning rate. This is a prediction, not a success condition;
+    the question is how far above the line M1 lands and how much of that gap M2's replay closes.
   - Replay (M2 vs M1): M2's English CE rise is smaller than M1's by more than 2 paired standard errors; its Italian cost is
     reported, not required to be zero.
+  - Secondary measures, reported for M0, M1 and M2 but not part of the success criterion: the Italian benchmark suite
+    (MultiBLiMP-ita, ITA-Bench HellaSwag-ita and PIQA-ita, Evalita FAQ prompts 1/2/5/6), the four course English benchmarks,
+    each with n, standard error and chance level, and generations from the frozen prompts with error labels. A model this
+    small scores near chance on several benchmarks, so a difference counts only if it exceeds 2 standard errors.
   - A negative or mixed result is reported as such.
+  
 - **Control and treatment:**
 
   | Model | What it is | Role |
   |---|---|---|
   | M0 | supplied 50B checkpoint, unchanged | control (evaluated only) |
   | M1 | M0 + continued pretraining on Italian only | main treatment |
-  | M2 | M0 + same total token budget, 20% English replay (decided 8 Dec), the rest Italian | replay ablation |
+  | M2 | M0 + same total token budget, 20% English replay the rest Italian | replay ablation |
 
   Held fixed across M1 and M2: starting weights, total training tokens, optimizer, learning-rate schedule, batch size, seed 1337,
   Italian data order, evaluation code and settings. Only the English share changes, so M2 sees fewer Italian tokens.
