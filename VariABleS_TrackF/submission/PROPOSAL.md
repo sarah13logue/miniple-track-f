@@ -177,6 +177,9 @@ Reported for M0 and every M1 and M2 run; not part of the success criteria.
   - **Scoring:** the course's English CE for the 50B checkpoint is reproduced, 2.799646 vs 2.799718, within the 0.001
     tolerance (L7). M0's scores on the four course English benchmarks are all within 1 standard error of the course's
     numbers (L15).
+  - **Per-sequence scorer:** `src/eval_ce.py`, which produces every CE used in the statistics, is run on M0 over the
+    first 128 English sequences before any M1 or M2 run; its mean must reproduce the course figure (2.799646, L7) within
+    the 0.001 tolerance. On CPU its mean already equals the course's `evaluate()` to 5 decimal places (unit test).
   - **Loading:** before any update, the loaded model's English CE equals M0's exactly (L11), which confirms the weights
     loaded correctly.
   - **Mixing:** M2's data loader yields exactly 2,440 English and 9,764 Italian micro-batches.

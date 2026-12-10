@@ -63,7 +63,8 @@ Read by the AI 10 Dec. Full text: `submission/PROPOSAL.md`. The key commitments:
   end of warmup and the start of cooldown (10 Dec). Pass `--snapshot-every-tokens 0` to skip the extra 100M-token ones.
 - **Stopping:** full 3,051 updates, no early stopping. If a run diverges, stop, log it, and any fix is applied to every
   M1 and M2 run, which are all rerun.
-- **Correctness checks to record:** seed check (seeds 1337 and 1338 on the same data, 50 updates: same losses);
+- **Correctness checks to record:** `eval_ce.py` on M0, `--sequences 128`, English: mean must give 2.799646 (L7) within
+  0.001, before any M1/M2 run; seed check (seeds 1337 and 1338 on the same data, 50 updates: same losses);
   M2's loader yields exactly 2,440 English and 9,764 Italian micro-batches; step 0 = M0.
 - **Final evaluation, once, after all six runs:** Italian test CE on all 2,441 sequences (`eval_ce.py`); English CE in two
   forms: course protocol (first 128, `evaluate_loss.py`, compared with 3.008) and all 2,441 (`eval_ce.py`, used for the
