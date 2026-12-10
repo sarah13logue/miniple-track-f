@@ -10,7 +10,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 1. Get the latest code: `git pull && git submodule update --init` (first time: clone with `--recurse-submodules`, see the top-level README).
 2. Read `fixed_context.md` (rules), then this file, then `data_research.md` (the Italian data findings).
 3. Check the tests still pass: `python -m unittest discover -s VariABleS_TrackF/tests` from the repo root.
-4. **The proposal is final (10 Dec, Sarah): read `submission/PROPOSAL.md`** or the summary below before running anything;
+4. **The proposal is written (10 Dec, Sarah); group review pending (task 38): read `submission/PROPOSAL.md`** or the summary below before running anything;
    the runs must follow it. Data is built (`data/italian_v1/`, not in git). Before any M2 run, do task 28 (replay slice).
 5. **Everyone:** the report and slide drafts are `VariABleS_TrackF/submission/REPORT.md` and `SLIDES.md`. Put your name on the
    `Owners:` line of the sections you will write (several names are fine); find open gaps with `grep -n TODO` on either file.
@@ -46,7 +46,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 - **9 Dec:** Vittorio took task 28 (English replay slice and its overlap check) and task 41 (budget). No job is running.
 - Repo access: all four (`sarah13logue`, `vtrbrb`, `Bokata1`, `adecocco`) have push rights (task 3 done 8 Dec).
 
-## Proposal (final, 10 Dec, Sarah): what the runs must follow
+## Proposal (written 10 Dec by Sarah; group review pending, task 38): what the runs must follow
 
 Read by the AI 10 Dec. Full text: `submission/PROPOSAL.md`. The key commitments:
 
