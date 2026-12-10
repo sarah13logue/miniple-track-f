@@ -14,7 +14,7 @@ Everything needed to finish the project, in order. Rules and background are in `
 
 Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, ⛔ `blocked`.
 
-- **Who:** first names, comma-separated when several people share a task. "+ AI" marks AI-assisted work, which also needs a row in `AI_USE_LOG.md`.
+- **Who:** first names, comma-separated when several people share a task. AI-assisted work is recorded in `AI_USE_LOG.md`.
 - **Due:** target dates from the plan. If time runs short, cut M2 (43), never M0 vs M1.
 - **Depends on:** what must be `done` first.
 
@@ -24,10 +24,10 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 1 | Clone course repo at `99aa2da`; `check_starter.py` and `verify_artifacts.py --checkpoints none` pass | — | Sarah | ✅ done | Sarah + AI, 5 Dec | ledger row 0 |
-| 2 | Private group repo with course repo as `upstream` (push disabled) | 1 | Sarah | ✅ done | Sarah + AI, 5 Dec | github.com/sarah13logue/miniple-track-f |
+| 1 | Clone course repo at `99aa2da`; `check_starter.py` and `verify_artifacts.py --checkpoints none` pass | — | Sarah | ✅ done | Sarah, 5 Dec | ledger row 0 |
+| 2 | Private group repo with course repo as `upstream` (push disabled) | 1 | Sarah | ✅ done | Sarah, 5 Dec | github.com/sarah13logue/miniple-track-f |
 | 3 | Invite the 3 teammates (repo → Settings → Collaborators); each accepts | 2 | Sarah | ✅ done | Sarah, 8 Dec | `vtrbrb`, `Bokata1` accepted 7 Dec; `adecocco` 8 Dec |
-| 4 | Tracking files: AI log, ledger, proposal draft, README, fixed/dynamic context, this list | 2 | Sarah | ✅ done | Sarah + AI, 5 Dec | `track_f/` |
+| 4 | Tracking files: AI log, ledger, proposal draft, README, fixed/dynamic context, this list | 2 | Sarah | ✅ done | Sarah, 5 Dec | `track_f/` |
 | 5 | Get the exact wording of the course's current AI guideline; paste it into `AI_USE_LOG.md` | — | Sarah | ✅ done | Sarah, 10 Dec | |
 | 6 | Find the presentation date; add it to `dynamic_context.md` | — | Sarah, Bozhidar | ✅ done | Sarah, 8 Dec (date); Bozhidar, 10 Dec (talk length) | **17 Dec 2026, 16:00**; talk length about 8 minutes (Google Classroom post by Siria Sannino, 8 Dec: "Each presentation should last about 8 minutes") |
 | 7 | Vast.ai account, credit, SSH key added | — | Sarah | ✅ done | Sarah, 5 Dec | |
@@ -39,42 +39,42 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 11 | Start the instance; connect with VS Code Remote-SSH; learn tmux (`tmux new -s work`, detach with Ctrl-b then d, `tmux attach -t work`) | 7 | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | instance 64793363 (Sweden); repo copied with rsync (no GitHub token on the box) |
-| 12 | First commands: `touch ~/.no_auto_tmux`, install git/tmux/python3-venv; `nvidia-smi`; check Python 3.12 (install with `uv` if missing) | 11 | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | RTX 3090, driver 595.91.07, Python 3.12.3 |
-| 13 | Clone the **group** repo with `--recurse-submodules` on the instance (`gh auth login`); in `miniple-challenge_original/`: `bash scripts/install.sh`; `pip freeze > environment.txt`; run course and our tests; record versions in the ledger | 12 | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | install OK; 44 + 15 tests pass; versions in ledger L6, `results/gpu_environment.txt` |
-| 14 | Download and verify the 50B checkpoint (`download_checkpoints.py --checkpoint 50b`, `verify_artifacts.py --checkpoints 50b`) | 13 | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | PASS, SHA256 matches (L6) |
-| 15 | **Reproduce M0 English CE ≈ 2.799718** with `scripts/evaluate_loss.py` (batch 20); record the result, hash and time in the ledger. Setup is not done until this matches | 14 | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | **2.799646** vs 2.799718, diff 0.00007 ≤ 0.001 (L7) |
-| 16 | Download and verify the 3B English corpus (needed for replay): `download_data.py`, `--validate-data-only`, `sha256sum --check` | 13 | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | all 6 files OK (L8) |
+| 11 | Start the instance; connect with VS Code Remote-SSH; learn tmux (`tmux new -s work`, detach with Ctrl-b then d, `tmux attach -t work`) | 7 | Sarah | ✅ done | Sarah, 8 Dec | instance 64793363 (Sweden); repo copied with rsync (no GitHub token on the box) |
+| 12 | First commands: `touch ~/.no_auto_tmux`, install git/tmux/python3-venv; `nvidia-smi`; check Python 3.12 (install with `uv` if missing) | 11 | Sarah | ✅ done | Sarah, 8 Dec | RTX 3090, driver 595.91.07, Python 3.12.3 |
+| 13 | Clone the **group** repo with `--recurse-submodules` on the instance (`gh auth login`); in `miniple-challenge_original/`: `bash scripts/install.sh`; `pip freeze > environment.txt`; run course and our tests; record versions in the ledger | 12 | Sarah | ✅ done | Sarah, 8 Dec | install OK; 44 + 15 tests pass; versions in ledger L6, `results/gpu_environment.txt` |
+| 14 | Download and verify the 50B checkpoint (`download_checkpoints.py --checkpoint 50b`, `verify_artifacts.py --checkpoints 50b`) | 13 | Sarah | ✅ done | Sarah, 8 Dec | PASS, SHA256 matches (L6) |
+| 15 | **Reproduce M0 English CE ≈ 2.799718** with `scripts/evaluate_loss.py` (batch 20); record the result, hash and time in the ledger. Setup is not done until this matches | 14 | Sarah | ✅ done | Sarah, 8 Dec | **2.799646** vs 2.799718, diff 0.00007 ≤ 0.001 (L7) |
+| 16 | Download and verify the 3B English corpus (needed for replay): `download_data.py`, `--validate-data-only`, `sha256sum --check` | 13 | Sarah | ✅ done | Sarah, 8 Dec | all 6 files OK (L8) |
 | 17 | Sanity generations from M0 (one English prompt, one Italian prompt) to see the "before" behaviour | 14 | Sarah | ✅ done | Sarah, 10 Dec | superseded: covered by task 36 (M0 generations from all 9 frozen prompts, run on the box before M1); no separate run |
-| 18 | `pip install -r requirements-eval.txt`; functional check of `scripts/evaluate.py --limit 2` on M0 (never report `--limit` scores) | 14 | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | 4 English tasks run with `--limit 2` (L8; never report these) |
-| 19 | Backup routine: push code; copy `runs/` results to a Mac or cloud with `rsync`/`scp`; test it once | 13 | Sarah + AI | ✅ done | Sarah, 10 Dec | tested 8 Dec: run metrics, logs and M0 results copied box → Mac with rsync (`results/m0/`, `results/runs/`); checkpoints go to Sarah's Mac before the box is destroyed (Decisions, 10 Dec) |
+| 18 | `pip install -r requirements-eval.txt`; functional check of `scripts/evaluate.py --limit 2` on M0 (never report `--limit` scores) | 14 | Sarah | ✅ done | Sarah, 8 Dec | 4 English tasks run with `--limit 2` (L8; never report these) |
+| 19 | Backup routine: push code; copy `runs/` results to a Mac or cloud with `rsync`/`scp`; test it once | 13 | Sarah | ✅ done | Sarah, 10 Dec | tested 8 Dec: run metrics, logs and M0 results copied box → Mac with rsync (`results/m0/`, `results/runs/`); checkpoints go to Sarah's Mac before the box is destroyed (Decisions, 10 Dec) |
 
 ## Italian data and tokenizer statistics (target: 9 Dec)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 20 | Research FineWeb-2 `ita_Latn`: size, licence (ODC-By 1.0), file layout, revision hash to pin, fields available (URL, language score) | — | Sarah + AI | ✅ done | Sarah + AI, 6 Dec | `planning/data_research.md` |
-| 21 | Decide the slice and filters: source files, document count, a token target with headroom (train ≥ largest budget + pilots; dev and test ≥ 262,145 tokens each, larger is better for test); any quality filter | 20 | Sarah + AI | ✅ done | Sarah + AI, 7 Dec | `planning/data_research.md` (task 21 table) |
-| 22 | Download script in `VariABleS_TrackF/src/` (pinned revision, bounded slice, provenance manifest with file names and hashes) | 21 | Sarah + AI | ✅ done | Sarah + AI, 7 Dec | `download_italian.py`, ledger L3 |
-| 23 | Exact deduplication (hash of normalised text) **before** splitting; record documents removed | 22 | Sarah + AI | ✅ done | Sarah + AI, 7 Dec | 0 duplicates removed; ledger L4 |
-| 24 | Split by whole document into train/dev/test with a fixed seed; shuffle train document order; record document and token counts | 23 | Sarah + AI | ✅ done | Sarah + AI, 7 Dec | ledger L4, `results/italian_v1/metadata.json` |
-| 25 | Tokenize with the frozen tokenizer, `<\|bos\|>` before each document (as `prepare_data.py` does); pack as uint16 `train.bin`/`dev.bin`/`test.bin` in a new `data/` folder; write `metadata.json` (`track_f_italian_v1`) and SHA256s | 24 | Sarah + AI | ✅ done | Sarah + AI, 7 Dec | `build_italian.py`, ledger L4 |
-| 26 | Leakage checks: no document in two splits; no exact duplicates across splits; optional near-duplicate check (e.g. MinHash) | 25 | Sarah + AI | ✅ done | Sarah + AI, 7 Dec | exact checks pass (L4); optional MinHash check not run |
-| 27 | CPU tests for the data pipeline (dedup, split disjointness, packing format readable by `continue_pretraining.py`) | 25 | Sarah + AI | ✅ done | Sarah + AI, 7 Dec | `tests/test_download_italian.py`, `test_build_italian.py` |
+| 20 | Research FineWeb-2 `ita_Latn`: size, licence (ODC-By 1.0), file layout, revision hash to pin, fields available (URL, language score) | — | Sarah | ✅ done | Sarah, 6 Dec | `planning/data_research.md` |
+| 21 | Decide the slice and filters: source files, document count, a token target with headroom (train ≥ largest budget + pilots; dev and test ≥ 262,145 tokens each, larger is better for test); any quality filter | 20 | Sarah | ✅ done | Sarah, 7 Dec | `planning/data_research.md` (task 21 table) |
+| 22 | Download script in `VariABleS_TrackF/src/` (pinned revision, bounded slice, provenance manifest with file names and hashes) | 21 | Sarah | ✅ done | Sarah, 7 Dec | `download_italian.py`, ledger L3 |
+| 23 | Exact deduplication (hash of normalised text) **before** splitting; record documents removed | 22 | Sarah | ✅ done | Sarah, 7 Dec | 0 duplicates removed; ledger L4 |
+| 24 | Split by whole document into train/dev/test with a fixed seed; shuffle train document order; record document and token counts | 23 | Sarah | ✅ done | Sarah, 7 Dec | ledger L4, `results/italian_v1/metadata.json` |
+| 25 | Tokenize with the frozen tokenizer, `<\|bos\|>` before each document (as `prepare_data.py` does); pack as uint16 `train.bin`/`dev.bin`/`test.bin` in a new `data/` folder; write `metadata.json` (`track_f_italian_v1`) and SHA256s | 24 | Sarah | ✅ done | Sarah, 7 Dec | `build_italian.py`, ledger L4 |
+| 26 | Leakage checks: no document in two splits; no exact duplicates across splits; optional near-duplicate check (e.g. MinHash) | 25 | Sarah | ✅ done | Sarah, 7 Dec | exact checks pass (L4); optional MinHash check not run |
+| 27 | CPU tests for the data pipeline (dedup, split disjointness, packing format readable by `continue_pretraining.py`) | 25 | Sarah | ✅ done | Sarah, 7 Dec | `tests/test_download_italian.py`, `test_build_italian.py` |
 | 28 | Choose the English replay slice (files, offsets, 50/25/25 cooldown mix or L2 only) and record it; check the slice has no duplicates with the frozen English validation | 16 | Vittorio | 🔄 doing | | |
-| 29 | Tokenizer statistics (**T3**, required): tokens per character and per byte, characters per token, document length in tokens (median, mean), number of documents, word split rate; Italian vs English; script committed | 25 | Sarah + AI | ✅ done | Sarah + AI, 7 Dec | `tokenizer_stats.py`, `results/tokenizer_stats.json`, ledger L5 |
+| 29 | Tokenizer statistics (**T3**, required): tokens per character and per byte, characters per token, document length in tokens (median, mean), number of documents, word split rate; Italian vs English; script committed | 25 | Sarah | ✅ done | Sarah, 7 Dec | `tokenizer_stats.py`, `results/tokenizer_stats.json`, ledger L5 |
 | 30 | (Optional, **F5**) plot of the tokens-per-word distribution, Italian vs English | 29 | | ⬜ todo | | |
 
 ## Evaluation tools and M0 baselines (target: 10 Dec)
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 31 | Find Italian benchmarks that actually run with our model (ITA-Bench, Evalita-LLM tasks via lm-eval-harness); pick a fixed set; record task versions, prompts, metrics, n and chance level | 18 | Sarah + AI, Bozhidar, Alessandra | ✅ done | group, 10 Dec | set agreed in the group chat 10 Dec (`dynamic_context.md` Decisions) |
+| 31 | Find Italian benchmarks that actually run with our model (ITA-Bench, Evalita-LLM tasks via lm-eval-harness); pick a fixed set; record task versions, prompts, metrics, n and chance level | 18 | Sarah, Bozhidar, Alessandra | ✅ done | group, 10 Dec | set agreed in the group chat 10 Dec (`dynamic_context.md` Decisions) |
 | 32 | Italian benchmark evaluator in `VariABleS_TrackF/src/` (separate from `scripts/evaluate.py`) saving **per-question** results | 31 | Alessandra | 🔄 doing | | `src/eval_italian_benchmarks.py` runs the 7 selected Italian tasks; 13 Task 32 tests + 3 Task 33 tests + 2 task-config tests pass; TaskManager/dataset/checkpoint/GPU smoke test pending |
 | 33 | Save per-question results for the English benchmarks too (`scripts/evaluate.py` stores only totals; wrap it from `VariABleS_TrackF/src/` without changing the scoring) | 18 | | 🔄 doing | | `src/eval_english_benchmarks.py` wraps course scoring and logs per-question metrics; 3 CPU tests pass; course-submodule integration smoke test pending |
-| 34 | Per-sequence CE evaluator for the Italian test set and English validation (for error bars); must match `evaluate()`'s mean exactly | — | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | `src/eval_ce.py`; CPU test: mean equals `evaluate()` to 1e-5, bytes match |
-| 35 | `VariABleS_TrackF/src/prompts.json`: ~5 Italian and 1–2 English prompts, sampling settings and seed. **Commit before any adaptation run; never edit afterwards** | — | Sarah + AI | ✅ done | Sarah, 10 Dec | frozen 10 Dec; draft committed 8 Dec (6 IT + 3 EN, three IT/EN pairs with identical meaning, incl. the course's example prompt, course default sampling); group to review and freeze |
-| 36 | M0 baselines: full English benchmarks, Italian benchmarks, Italian dev CE, generations from `prompts.json` | 32, 33, 35, 25 | Sarah + AI | 🔄 doing | | Existing English aggregate scores done 8 Dec (L15); per-question English logs via Task 33 and new Italian suite still needs smoke/full runs; generations still depend on task 35 |
+| 34 | Per-sequence CE evaluator for the Italian test set and English validation (for error bars); must match `evaluate()`'s mean exactly | — | Sarah | ✅ done | Sarah, 8 Dec | `src/eval_ce.py`; CPU test: mean equals `evaluate()` to 1e-5, bytes match |
+| 35 | `VariABleS_TrackF/src/prompts.json`: ~5 Italian and 1–2 English prompts, sampling settings and seed. **Commit before any adaptation run; never edit afterwards** | — | Sarah | ✅ done | Sarah, 10 Dec | frozen 10 Dec; draft committed 8 Dec (6 IT + 3 EN, three IT/EN pairs with identical meaning, incl. the course's example prompt, course default sampling); group to review and freeze |
+| 36 | M0 baselines: full English benchmarks, Italian benchmarks, Italian dev CE, generations from `prompts.json` | 32, 33, 35, 25 | Sarah | 🔄 doing | | Existing English aggregate scores done 8 Dec (L15); per-question English logs via Task 33 and new Italian suite still needs smoke/full runs; generations still depend on task 35 |
 
 ## Proposal (target: 10 Dec, before the pilots)
 
@@ -87,8 +87,8 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 39 | GPU smoke run of `continue_pretraining.py` (tiny budget): step-0 English CE equals 15's; measure tokens/s, peak memory, evaluation time; decide on sampled softmax and review fix 4 | 15, 25 | Sarah + AI | ✅ done | Sarah + AI, 8 Dec | step 0 = M0 exactly; 74k tokens/s; 19.25 GiB peak with `--compile` (OOM without, L10); full LR: English CE 3.58 after 10M tokens (L11) |
-| 40 | Learning-rate pilots: ~3 learning rates × ~40–50M tokens, each with its own short schedule; ledger rows; choose the learning rate on Italian dev CE and English CE (**F6**) | 39, 38 | Sarah + AI | ✅ done | Sarah, 10 Dec | LR 0.3× chosen 10 Dec; 3 pilots run 8 Dec (L12–L14): 1× / 0.3× / 0.1× → Italian 2.38 / 2.55 / 2.86, English 4.03 / 3.32 / 3.03 at 40M; LR choice pending (group) |
+| 39 | GPU smoke run of `continue_pretraining.py` (tiny budget): step-0 English CE equals 15's; measure tokens/s, peak memory, evaluation time; decide on sampled softmax and review fix 4 | 15, 25 | Sarah | ✅ done | Sarah, 8 Dec | step 0 = M0 exactly; 74k tokens/s; 19.25 GiB peak with `--compile` (OOM without, L10); full LR: English CE 3.58 after 10M tokens (L11) |
+| 40 | Learning-rate pilots: ~3 learning rates × ~40–50M tokens, each with its own short schedule; ledger rows; choose the learning rate on Italian dev CE and English CE (**F6**) | 39, 38 | Sarah | ✅ done | Sarah, 10 Dec | LR 0.3× chosen 10 Dec; 3 pilots run 8 Dec (L12–L14): 1× / 0.3× / 0.1× → Italian 2.38 / 2.55 / 2.86, English 4.03 / 3.32 / 3.03 at 40M; LR choice pending (group) |
 | 41 | Fix the final budget from the measured speed; update the proposal | 40 | Vittorio, Sarah | ✅ done | Sarah, 10 Dec | 500M tokens per run (≈ 1.9 h at 74k tokens/s); in `PROPOSAL.md` |
 | 42 | **M1** main run (Italian only) in tmux; monitor; back up `runs/` and `final.pt`; ledger row | 41 | | ⬜ todo | | |
 | 43 | **M2** main run (same total budget, English replay share from the proposal); back up; ledger row | 41, 28 | | ⬜ todo | | |

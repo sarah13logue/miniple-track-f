@@ -1,6 +1,6 @@
 # Italian data source: FineWeb-2 `ita_Latn` (task 20)
 
-Researched 6 Dec 2026 (Sarah + AI). Sources: the dataset card at the pinned revision, the Hugging Face Hub file listing, the
+Researched 6 Dec 2026 (Sarah). Sources: the dataset card at the pinned revision, the Hugging Face Hub file listing, the
 dataset-viewer API, and 700 sampled documents tokenized locally. Everything below was read or measured, except where marked **estimate**.
 
 ## Identity
