@@ -3,7 +3,7 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 10 Dec 2026 (Bozhidar)
+**Last updated:** 10 Dec 2026, evening (Sarah)
 
 ## Pick up here
 
@@ -24,7 +24,14 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 - **Dates:** **presentation 17 Dec, 16:00, presenting time about 8 min**; final code and report due **29 Dec** (latest announcement; the intro slides'
   15 Dec project end and 23 Dec deadline are superseded).
-- Phase: **setup → pilots**. Italian data ready (831M train / 5M dev / 5M test tokens); training-stage code tested on CPU and the GPU box.
+- Phase: **main runs (10 Dec)**. GPU instance 65121585 (Taiwan) rented 10 Dec; setup running (install, 50B checkpoint,
+  Italian data rebuild). Then, in order: `eval_ce.py` check (task 64), seed copies (66) and data-order evidence (70), seed
+  check (65), environment record (69), evaluator smoke test and M0 baselines (36), then M1 seeds 1337/1338/1339 (42).
+  M2 (43) waits for Vittorio's replay slice (28). Proposal review (38): reminder sent to the group 10 Dec.
+- **Done 10 Dec:** proposal written (Sarah, tasks 37, 40, 41); prompts frozen (35); Italian benchmark set agreed (31) and
+  PR #2 merged (evaluators, tasks 32–33); PR #1 closed; decisions LR 0.3×, 500M tokens, warmup 25M / decay 125M, 3 seeds per
+  arm, €30 ceiling; code: per-seed data shuffle (`shuffle_italian_train.py`), snapshots at the schedule boundaries, peak
+  reserved memory logged; results plan (`RESULTS_PLAN.md`); task list aligned with the proposal (tasks 64–70 added).
 - **GPU setup done 8 Dec (tasks 11–15):** M0 English CE reproduced on our GPU: **2.799646** vs 2.799718 (diff 0.00007, course
   tolerance 0.001). Ledger L6–L7.
 - **On the GPU box (8 Dec):** 3B English corpus verified; `italian_v1` rebuilt there, byte-identical to the Mac copy; benchmark
@@ -44,7 +51,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   M1/M2 (Sarah); replay share agreed at 20%; budget is task 41. Record all three in `PROPOSAL.md`.
 - **M0 English benchmarks on our GPU (L15):** HellaSwag 39.07%, PIQA 67.52%, ARC-E 58.38%, ARC-C 27.90%, all within 1 SE of the
   course's numbers. `results/m0/english_benchmarks.json`.
-- GPU spend so far: about $0.50 (ledger totals). No instance is rented now.
+- GPU spend so far: about $0.50 (ledger totals) before 10 Dec; instance 65121585 running since 10 Dec 15:26 UTC at $0.282/h.
 - **Group chat, 8 Dec evening:** English replay share for M2 agreed at **20%** (80% Italian); peak LR **0.3×** proposed by Sarah;
   final runs (M1, M2) planned to start **Thu 10 Dec**, results by the weekend. Italian prompt translations checked (Alessandra,
   Vittorio): Sarah to freeze `prompts.json` (task 35). Alessandra is working out which Italian tests to use (tasks 31–32).
