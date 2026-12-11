@@ -27,8 +27,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 - Phase: **analysis (11 Dec)**. All six runs finished overnight on instance 65121585: M1 and M2, seeds 1337/1338/1339
   (ledger L21–L27), plus English and Italian benchmarks and generations for M0 and all six (L28, L30). Results and run logs
   are in git (`results/`, `results/runs/<name>/metrics.jsonl`); checkpoints on Sarah's Mac (finals) and the group Drive
-  folder `MiniPLE_TrackF` (all, check with `results/checkpoints_sha256.txt`). **Next: final evaluation once (tasks 45, 46),
-  then statistics (67), plots and tables (50–53).**
+  folder `MiniPLE_TrackF` (all, check with `results/checkpoints_sha256.txt`). **Final evaluation done once (tasks 45, 46, L31, `results/ce/`).
+  Next: statistics (67), plots and tables (50–53), then report and slides.**
 - **First look (not the final evaluation; in-run losses on Italian dev and the first 128 English sequences, update 3,051):**
   Italian dev CE M0 4.161 → M1 2.034–2.035, M2 2.080–2.081; English CE M0 2.800 → M1 3.788–3.809, M2 3.006–3.007.
   So M2's English rise is ~21% of M1's (threshold ≤ 75%) and M2 keeps ~98% of M1's Italian gain (threshold ≥ 90%).
@@ -237,8 +237,9 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 1. Done 10–11 Dec: setup, checks, M1 and M2 ×3, benchmarks and generations (ledger L18–L30). The M2 replay build and run
    commands are in L24–L27 and `/root/m2.sh` on the box.
 2. Alessandra (task 32): explain the ITA-Bench row counts (9,998 / 10,007 and 1,713 / 1,830) before the final evaluation.
-3. Sarah: confirm the Drive copy, then destroy instance 65121585 (or keep it for step 4 the same day).
-4. Final evaluation (test set once, tasks 45, 46, on a GPU), statistics, figures and tables, then `REPORT.md` and `SLIDES.md`
+3. Done 11 Dec: final evaluation once (L31): Italian test M0 4.215, M1 2.037, M2 2.085; English (all 2,441) M0 2.820,
+   M1 3.813, M2 3.025 (seed means). Sarah: destroy instance 65121585 once the Drive copy is confirmed.
+4. Statistics (task 67, paired SEs and CIs from the per-sequence values in `results/ce/`), figures and tables, then `REPORT.md` and `SLIDES.md`
    (talk about 8 min) and the demo.
 
 ## Open questions

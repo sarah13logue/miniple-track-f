@@ -103,8 +103,8 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 
 | # | Task | Depends on | Owner | Status | Done (who, date) | Evidence |
 |---|---|---|---|---|---|---|
-| 45 | Italian **test** CE on all 2,441 sequences (`eval_ce.py`, per-sequence) for M0 and all six runs, once, after every run is finished | 42, 43, 34 | | ⬜ todo | | |
-| 46 | English frozen-validation CE for M0 and all six runs, two forms: course protocol (first 128 sequences, `evaluate_loss.py`, compared with 3.008) and all 2,441 sequences (`eval_ce.py`, for the replay test; also reported on the other 2,313 alone) | 42, 43 | | ⬜ todo | | |
+| 45 | Italian **test** CE on all 2,441 sequences (`eval_ce.py`, per-sequence) for M0 and all six runs, once, after every run is finished | 42, 43, 34 | Sarah | ✅ done | Sarah, 11 Dec | L31, `results/ce/` (per-sequence values inside each JSON) |
+| 46 | English frozen-validation CE for M0 and all six runs, two forms: course protocol (first 128 sequences, `evaluate_loss.py`, compared with 3.008) and all 2,441 sequences (`eval_ce.py`, for the replay test; also reported on the other 2,313 alone) | 42, 43 | Sarah | ✅ done | Sarah, 11 Dec | L31, `results/ce/` (per-sequence values inside each JSON) |
 | 47 | Full English benchmarks for all six runs (M0 from task 36), per-question results saved | 42, 43, 33 | | ⬜ todo | | |
 | 48 | Italian benchmarks for all six runs (M0 from task 36) | 42, 43, 32 | | ⬜ todo | | |
 | 68 | Task-specific evaluation curve (F/E deliverable): Italian and English benchmarks on the 100M-token snapshots of M1 and M2 seed 1337 (keep the default `--snapshot-every-tokens`), plotted against tokens | 42, 43, 32, 33 | | ⬜ todo | | |
