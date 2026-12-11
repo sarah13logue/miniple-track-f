@@ -3,7 +3,7 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 10 Dec 2026, evening (Sarah; task 28 by Vittorio)
+**Last updated:** 11 Dec 2026, morning (Sarah: all six runs and their evaluations done)
 
 ## Pick up here
 
@@ -24,11 +24,19 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 - **Dates:** **presentation 17 Dec, 16:00, presenting time about 8 min**; final code and report due **29 Dec** (latest announcement; the intro slides'
   15 Dec project end and 23 Dec deadline are superseded).
-- Phase: **main runs (10 Dec)**. GPU instance 65121585 (Taiwan) rented 10 Dec; setup running (install, 50B checkpoint,
-  Italian data rebuild). Then, in order: `eval_ce.py` check (task 64), seed copies (66) and data-order evidence (70), seed
-  check (65), environment record (69), evaluator smoke test and M0 baselines (36), then M1 seeds 1337/1338/1339 (42).
-  M2 (43): replay data ready (task 28, 10 Dec evening); build the cleaned replay files on the box first (Next, item 3).
-  Proposal review (38): reminder sent to the group 10 Dec.
+- Phase: **analysis (11 Dec)**. All six runs finished overnight on instance 65121585: M1 and M2, seeds 1337/1338/1339
+  (ledger L21–L27), plus English and Italian benchmarks and generations for M0 and all six (L28, L30). Results and run logs
+  are in git (`results/`, `results/runs/<name>/metrics.jsonl`); checkpoints on Sarah's Mac (finals) and the group Drive
+  folder `MiniPLE_TrackF` (all, check with `results/checkpoints_sha256.txt`). **Next: final evaluation once (tasks 45, 46),
+  then statistics (67), plots and tables (50–53).**
+- **First look (not the final evaluation; in-run losses on Italian dev and the first 128 English sequences, update 3,051):**
+  Italian dev CE M0 4.161 → M1 2.034–2.035, M2 2.080–2.081; English CE M0 2.800 → M1 3.788–3.809, M2 3.006–3.007.
+  So M2's English rise is ~21% of M1's (threshold ≤ 75%) and M2 keeps ~98% of M1's Italian gain (threshold ≥ 90%).
+  English benchmarks follow: HellaSwag acc_norm 39.1 / 31.0–31.3 / 35.7, ARC-E 58.4 / 40.3–41.5 / 52.9–54.0 (M0 / M1 / M2).
+  Italian: MultiBLiMP 55.5 → ~91 (M1) / ~90 (M2); Evalita FAQ stays at chance (25–27%) for every model.
+- **Done 11 Dec:** M1 and M2 ×3 (tasks 42, 43); M0 baselines (36); checks 64, 65, 66, 69, 70; Italian evaluator fixed twice
+  (task YAMLs next to `utils.py`, `f25038b`; Evalita FAQ pin `c78458f`, `850a91e`). Open for Alessandra (task 32): ITA-Bench
+  HellaSwag scores 9,998 of 10,007 questions and PIQA 1,713 of 1,830: explain before the final evaluation.
 - **Done 10 Dec:** proposal written (Sarah, tasks 37, 40, 41); prompts frozen (35); Italian benchmark set agreed (31) and
   PR #2 merged (evaluators, tasks 32–33); PR #1 closed; decisions LR 0.3×, 500M tokens, warmup 25M / decay 125M, 3 seeds per
   arm, €30 ceiling; code: per-seed data shuffle (`shuffle_italian_train.py`), snapshots at the schedule boundaries, peak
@@ -148,6 +156,12 @@ Read by the AI 10 Dec. Full text: `submission/PROPOSAL.md`. The key commitments:
   99.95%, $0.282/h running, 150 GB disk, 8 CPU, 32 GB RAM, driver 610.57.04. SSH (10 Dec): `ssh -p 50345 root@220.130.209.122`.
   Code rsynced from the Mac at `82cb25c` to `/root/miniple-track-f`; logs in `/root/logs/`. The earlier instance 64793363
   (Sweden) was destroyed 8 Dec.
+  - **11 Dec: all work on it is done.** Destroy it (Sarah) only after (1) the Drive copy of `runs/` is confirmed against
+    `results/checkpoints_sha256.txt` (57 checkpoint files, 66 files, 40.8 GB) and (2) all six `final.pt` are on Sarah's Mac with
+    matching SHA256. The final evaluation (tasks 45, 46) needs a GPU again: either before destroying, or on a fresh box with
+    the six `final.pt` from Drive.
+  - Copying from this box to the Mac is slow (~5 MB/s; macOS `openrsync` hangs on big files, use `scp`). Box → Drive with
+    Vast's Cloud Copy is fast.
   - Next session: rent a fresh 3090 and redo the setup (ledger L6-L9): rsync code from the Mac (no GitHub login on the box), course
     venv `miniple-challenge_original/.venv`, 50B checkpoint, 3B corpus, rebuild `italian_v1` and check hashes against
     `results/italian_v1/metadata.json`, reproduce M0 CE ≈ 2.7997. Always train with `--compile`.
@@ -220,29 +234,11 @@ Known limits:
 
 The full, detailed list with owners and status is `TASKS.md`; this is the short version.
 
-1. Rent a fresh GPU and redo the setup (see Current resources); make the seed copies `italian_v1_s1338`, `_s1339`.
-2. On the box: seed check (2 × 50 updates), evaluator smoke test on M0 (English totals must match L15), M0 Italian
-   benchmarks and generations (task 36).
-3. M1 seeds 1337, 1338, 1339; then M2 seeds with the cleaned English replay files (task 28 done 10 Dec). Before M2, on
-   the box, from the repo root with the course venv's python (about 10 min, mostly the 6 GB download):
-
-   ```
-   (cd miniple-challenge_original && python scripts/download_data.py)   # 3B corpus, if not on the box yet
-   python VariABleS_TrackF/src/build_clean_replay.py \
-     --val miniple-challenge_original/baselines/validation/val_l2.bin \
-     --replay miniple-challenge_original/data/ultrafineweb_3b/decay_l2.bin:60000000 \
-     --replay miniple-challenge_original/data/ultrafineweb_3b/decay_l3_qa.bin:30000000 \
-     --replay miniple-challenge_original/data/ultrafineweb_3b/decay_l3_style.bin:30000000 \
-     --manifest miniple-challenge_original/baselines/3b/data_manifest.json \
-     --out-dir VariABleS_TrackF/data/english_replay_noval
-   sha256sum VariABleS_TrackF/data/english_replay_noval/*.bin   # must equal the output SHA256s in
-                                                                # results/english_replay_noval_metadata.json
-   ```
-
-   M2 = the M1 command plus `--english-share 0.2 --english-replay R/decay_l2_noval.bin --english-replay
-   R/decay_l3_qa_noval.bin --english-replay R/decay_l2_noval.bin --english-replay R/decay_l3_style_noval.bin`, with
-   `R = VariABleS_TrackF/data/english_replay_noval` (50/25/25; the same files for all three seeds).
-4. After all six runs: final evaluation (test set once), statistics, figures and tables, then `REPORT.md` and `SLIDES.md`
+1. Done 10–11 Dec: setup, checks, M1 and M2 ×3, benchmarks and generations (ledger L18–L30). The M2 replay build and run
+   commands are in L24–L27 and `/root/m2.sh` on the box.
+2. Alessandra (task 32): explain the ITA-Bench row counts (9,998 / 10,007 and 1,713 / 1,830) before the final evaluation.
+3. Sarah: confirm the Drive copy, then destroy instance 65121585 (or keep it for step 4 the same day).
+4. Final evaluation (test set once, tasks 45, 46, on a GPU), statistics, figures and tables, then `REPORT.md` and `SLIDES.md`
    (talk about 8 min) and the demo.
 
 ## Open questions
