@@ -47,7 +47,7 @@ Short Hugging Face revision prefixes are resolved to one unique full commit SHA 
 | MultiBLiMP | `jumelet/multiblimp` | dataset commit prefix `de923ef` | built-in course-pinned `multiblimp_ita`; `test_split` is named `train` in the YAML |
 | ITA-Bench HellaSwag | `sapienzanlp/hellaswag_italian` | dataset commit `3677daa0f839db629f3f28fd59042970f6f6687c` | config `all`, validation; 10,007 Italian items; MIT dataset licence |
 | ITA-Bench PIQA | `sapienzanlp/piqa_italian` | dataset commit prefix `6751d4e` | default config, validation; 1,830 Italian items; AFL-3.0 dataset licence |
-| Evalita FAQ | `evalitahf/faq` | dataset commit `8ce77c6c8309a71b58ac49438f145ba56e845e4a` | `test_1`, 401 questions; CC-BY-NC-SA-4.0 dataset licence |
+| Evalita FAQ | `evalitahf/faq` | dataset commit `c78458ff3e660c06db8175550183cbe3febc39ae` | `test_1`, 401 questions; CC-BY-NC-SA-4.0 dataset licence |
 | ITA-Bench task code | `SapienzaNLP/ita-bench` | commit `9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9` | Italian HellaSwag/PIQA task YAMLs and `utils.py` copied under `src/eval_tasks/ita_bench/`; Apache-2.0 code licence and included `LICENSE`/`NOTICE.md` |
 | Evaluation harness | `EleutherAI/lm-evaluation-harness` | course-pinned commit `d6de81643928d653435c431bae19945d41d32520` | MultiBLiMP, Evalita FAQ and course task definitions |
 | Course evaluator | `miniple-challenge_original/scripts/evaluate.py` | course submodule commit `99aa2da1d91f8873be886a2662cdc4d8d21f2547` | Task 33 imports it; course submodule is not modified |

@@ -35,7 +35,7 @@ DATASET_PINS: dict[str, dict[str, str]] = {
     },
     "piqa": {"revision_prefix": "6751d4e", "repo_id": "sapienzanlp/piqa_italian"},
     "evalita_faq": {
-        "revision_prefix": "8ce77c6c8309a71b58ac49438f145ba56e845e4a",
+        "revision_prefix": "c78458ff3e660c06db8175550183cbe3febc39ae",
         "repo_id": "evalitahf/faq",
     },
 }
