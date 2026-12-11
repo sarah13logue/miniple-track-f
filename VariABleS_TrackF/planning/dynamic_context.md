@@ -60,7 +60,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   M1/M2 (Sarah); replay share agreed at 20%; budget is task 41. Record all three in `PROPOSAL.md`.
 - **M0 English benchmarks on our GPU (L15):** HellaSwag 39.07%, PIQA 67.52%, ARC-E 58.38%, ARC-C 27.90%, all within 1 SE of the
   course's numbers. `results/m0/english_benchmarks.json`.
-- GPU spend so far: about $0.50 (ledger totals) before 10 Dec; instance 65121585 running since 10 Dec 15:26 UTC at $0.282/h.
+- GPU spend so far: about $0.50 (ledger totals) before 10 Dec; instance 65121585 ran 10 Dec 15:26 UTC to 11 Dec at $0.282/h, now destroyed; total from Vast billing (task 63).
 - **Group chat, 8 Dec evening:** English replay share for M2 agreed at **20%** (80% Italian); peak LR **0.3×** proposed by Sarah;
   final runs (M1, M2) planned to start **Thu 10 Dec**, results by the weekend. Italian prompt translations checked (Alessandra,
   Vittorio): Sarah to freeze `prompts.json` (task 35). Alessandra is working out which Italian tests to use (tasks 31–32).
@@ -156,10 +156,10 @@ Read by the AI 10 Dec. Full text: `submission/PROPOSAL.md`. The key commitments:
   99.95%, $0.282/h running, 150 GB disk, 8 CPU, 32 GB RAM, driver 610.57.04. SSH (10 Dec): `ssh -p 50345 root@220.130.209.122`.
   Code rsynced from the Mac at `82cb25c` to `/root/miniple-track-f`; logs in `/root/logs/`. The earlier instance 64793363
   (Sweden) was destroyed 8 Dec.
-  - **11 Dec: all work on it is done.** Destroy it (Sarah) only after (1) the Drive copy of `runs/` is confirmed against
-    `results/checkpoints_sha256.txt` (57 checkpoint files, 66 files, 40.8 GB) and (2) all six `final.pt` are on Sarah's Mac with
-    matching SHA256 (done). Final evaluation (45, 46) and snapshot benchmarks (68) are done and on the Mac, so no GPU work is left
-    on it; only the optional demo (59) might want a GPU.
+  - **Destroyed 11 Dec by Sarah**, after a full check: all 57 checkpoints re-hashed on the box = `results/checkpoints_sha256.txt`;
+    Drive copy of `runs/` confirmed by Sarah; six `final.pt` on Sarah's Mac with matching SHA256; every result, log, script and code
+    file compared with the repo; `data/italian_v1` and `data/english_replay_noval` on Sarah's Mac, identical to the box. Lost with
+    it: `italian_v1_s1338/s1339` (rebuild with `shuffle_italian_train.py`). Final cost: from the Vast billing page (task 63).
   - Copying from this box to the Mac is slow (~5 MB/s; macOS `openrsync` hangs on big files, use `scp`). Box → Drive with
     Vast's Cloud Copy is fast.
   - Next session: rent a fresh 3090 and redo the setup (ledger L6-L9): rsync code from the Mac (no GitHub login on the box), course
@@ -238,7 +238,7 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
    commands are in L24–L27 and `/root/m2.sh` on the box.
 2. Done 11 Dec: ITA-Bench row counts explained (full pinned splits), task 68 snapshot benchmarks done (ledger 32, `results/snapshot_benchmarks/`).
 3. Done 11 Dec: final evaluation once (L31): Italian test M0 4.215, M1 2.037, M2 2.085; English (all 2,441) M0 2.820,
-   M1 3.813, M2 3.025 (seed means). Sarah: destroy instance 65121585 once the Drive copy is confirmed.
+   M1 3.813, M2 3.025 (seed means). Instance 65121585 destroyed 11 Dec after a full check; no GPU rented now.
 4. Statistics (task 67, paired SEs and CIs from the per-sequence values in `results/ce/`), figures and tables, then `REPORT.md` and `SLIDES.md`
    (talk about 8 min) and the demo.
 
