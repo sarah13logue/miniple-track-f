@@ -107,7 +107,7 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 46 | English frozen-validation CE for M0 and all six runs, two forms: course protocol (first 128 sequences, `evaluate_loss.py`, compared with 3.008) and all 2,441 sequences (`eval_ce.py`, for the replay test; also reported on the other 2,313 alone) | 42, 43 | Sarah | ✅ done | Sarah, 11 Dec | L31, `results/ce/` (per-sequence values inside each JSON) |
 | 47 | Full English benchmarks for all six runs (M0 from task 36), per-question results saved | 42, 43, 33 |  | ✅ done | Sarah, 11 Dec | L28; per-question samples in `runs/results_with_samples_2026-12-11.tgz` |
 | 48 | Italian benchmarks for all six runs (M0 from task 36) | 42, 43, 32 |  | ✅ done | Sarah, 11 Dec | L30 |
-| 68 | Task-specific evaluation curve (F/E deliverable): Italian and English benchmarks on the 100M-token snapshots of M1 and M2 seed 1337 (keep the default `--snapshot-every-tokens`), plotted against tokens | 42, 43, 32, 33 | | ⬜ todo | | |
+| 68 | Task-specific evaluation curve (F/E deliverable): Italian and English benchmarks on the 100M-token snapshots of M1 and M2 seed 1337 (keep the default `--snapshot-every-tokens`), plotted against tokens | 42, 43, 32, 33 | | ✅ done | Claude Code | 11 Dec, ledger 32 |
 | 49 | Generations from `prompts.json` for M0 and all six runs; label each output (English words, grammar, repetition, invented facts, off topic, none) (**T4**) | 42, 43, 35 |  | 🔄 doing | Sarah, 11 Dec | outputs `results/generations/*.json`; labelling still to do |
 
 ## Analysis, figures and tables (target: 14 Dec, so the slides have results) (committed scripts that read the logged JSON)

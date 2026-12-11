@@ -34,7 +34,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   So M2's English rise is ~21% of M1's (threshold ≤ 75%) and M2 keeps ~98% of M1's Italian gain (threshold ≥ 90%).
   English benchmarks follow: HellaSwag acc_norm 39.1 / 31.0–31.3 / 35.7, ARC-E 58.4 / 40.3–41.5 / 52.9–54.0 (M0 / M1 / M2).
   Italian: MultiBLiMP 55.5 → ~91 (M1) / ~90 (M2); Evalita FAQ stays at chance (25–27%) for every model.
-- **Done 11 Dec:** M1 and M2 ×3 (tasks 42, 43); M0 baselines (36); checks 64, 65, 66, 69, 70; Italian evaluator fixed twice
+- **Done 11 Dec:** M1 and M2 ×3 (tasks 42, 43); M0 baselines (36); checks 64, 65, 66, 69, 70; Italian evaluator fixed twice; final evaluation (45, 46); snapshot benchmark curve (68, ledger 32)
   (task YAMLs next to `utils.py`, `f25038b`; Evalita FAQ pin `c78458f`, `850a91e`). ITA-Bench row counts (9,998 / 1,713) are the
   full pinned validation splits; `expected_n` corrected (task 32).
 - **Done 10 Dec:** proposal written (Sarah, tasks 37, 40, 41); prompts frozen (35); Italian benchmark set agreed (31) and
@@ -158,8 +158,8 @@ Read by the AI 10 Dec. Full text: `submission/PROPOSAL.md`. The key commitments:
   (Sweden) was destroyed 8 Dec.
   - **11 Dec: all work on it is done.** Destroy it (Sarah) only after (1) the Drive copy of `runs/` is confirmed against
     `results/checkpoints_sha256.txt` (57 checkpoint files, 66 files, 40.8 GB) and (2) all six `final.pt` are on Sarah's Mac with
-    matching SHA256. The final evaluation (tasks 45, 46) needs a GPU again: either before destroying, or on a fresh box with
-    the six `final.pt` from Drive.
+    matching SHA256 (done). Final evaluation (45, 46) and snapshot benchmarks (68) are done and on the Mac, so no GPU work is left
+    on it; only the optional demo (59) might want a GPU.
   - Copying from this box to the Mac is slow (~5 MB/s; macOS `openrsync` hangs on big files, use `scp`). Box → Drive with
     Vast's Cloud Copy is fast.
   - Next session: rent a fresh 3090 and redo the setup (ledger L6-L9): rsync code from the Mac (no GitHub login on the box), course
@@ -236,7 +236,7 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 
 1. Done 10–11 Dec: setup, checks, M1 and M2 ×3, benchmarks and generations (ledger L18–L30). The M2 replay build and run
    commands are in L24–L27 and `/root/m2.sh` on the box.
-2. Done 11 Dec: ITA-Bench row counts explained (full pinned splits), task 68 snapshot benchmarks running on the box.
+2. Done 11 Dec: ITA-Bench row counts explained (full pinned splits), task 68 snapshot benchmarks done (ledger 32, `results/snapshot_benchmarks/`).
 3. Done 11 Dec: final evaluation once (L31): Italian test M0 4.215, M1 2.037, M2 2.085; English (all 2,441) M0 2.820,
    M1 3.813, M2 3.025 (seed means). Sarah: destroy instance 65121585 once the Drive copy is confirmed.
 4. Statistics (task 67, paired SEs and CIs from the per-sequence values in `results/ce/`), figures and tables, then `REPORT.md` and `SLIDES.md`

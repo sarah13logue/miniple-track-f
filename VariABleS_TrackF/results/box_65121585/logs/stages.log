@@ -58,3 +58,17 @@ seed check: {'same_data_max_abs_diff': 0.0024621725082396573, 'shuffled_max_abs_
 2026-12-11T09:45:37Z final eval m2_s1338 done: Italian test 2.0843 | English all 3.0248 | English 128 course 3.0057
 2026-12-11T09:50:34Z final eval m2_s1339 done: Italian test 2.0846 | English all 3.025 | English 128 course 3.006
 2026-12-11T09:50:34Z FINAL EVAL DONE
+2026-12-11T10:00:04Z 12 snapshot benchmarks (task 68)
+2026-12-11T10:08:38Z snapshot m1_s1337_tokens_00025067520 done
+2026-12-11T10:16:54Z snapshot m2_s1337_tokens_00025067520 done
+2026-12-11T10:25:17Z snapshot m1_s1337_tokens_00099942400 done
+2026-12-11T10:33:24Z snapshot m2_s1337_tokens_00099942400 done
+2026-12-11T10:41:35Z snapshot m1_s1337_tokens_00199884800 done
+2026-12-11T10:49:47Z snapshot m2_s1337_tokens_00199884800 done
+2026-12-11T10:58:05Z snapshot m1_s1337_tokens_00299827200 done
+2026-12-11T11:06:56Z snapshot m2_s1337_tokens_00299827200 done
+2026-12-11T11:15:03Z snapshot m1_s1337_tokens_00375029760 done
+2026-12-11T11:24:00Z snapshot m2_s1337_tokens_00375029760 done
+2026-12-11T11:32:03Z snapshot m1_s1337_tokens_00399769600 done
+2026-12-11T11:40:13Z snapshot m2_s1337_tokens_00399769600 done
+2026-12-11T11:40:13Z SNAPSHOTS DONE

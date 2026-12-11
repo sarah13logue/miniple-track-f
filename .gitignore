@@ -11,3 +11,4 @@ __pycache__/
 *.tmp
 *.part
 /VariABleS_TrackF/results/*/*_samples/
+/VariABleS_TrackF/results/snapshot_benchmarks/*/*_samples/
