@@ -60,7 +60,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   M1/M2 (Sarah); replay share agreed at 20%; budget is task 41. Record all three in `PROPOSAL.md`.
 - **M0 English benchmarks on our GPU (L15):** HellaSwag 39.07%, PIQA 67.52%, ARC-E 58.38%, ARC-C 27.90%, all within 1 SE of the
   course's numbers. `results/m0/english_benchmarks.json`.
-- GPU spend so far: about $0.50 (ledger totals) before 10 Dec; instance 65121585 ran 10 Dec 15:26 UTC to 11 Dec at $0.282/h, now destroyed; total from Vast billing (task 63).
+- GPU spend so far: about $0.50 (ledger totals) before 10 Dec; instance 65121585 ran 10 Dec 15:26 UTC to about 12:14 UTC 11 Dec (20.8 h × $0.282 = $5.87), now destroyed. **Total about $6.37, ~22.2 GPU-hours** (estimate from hourly rates, storage not included; ledger footer).
 - **Group chat, 8 Dec evening:** English replay share for M2 agreed at **20%** (80% Italian); peak LR **0.3×** proposed by Sarah;
   final runs (M1, M2) planned to start **Thu 10 Dec**, results by the weekend. Italian prompt translations checked (Alessandra,
   Vittorio): Sarah to freeze `prompts.json` (task 35). Alessandra is working out which Italian tests to use (tasks 31–32).
@@ -159,7 +159,7 @@ Read by the AI 10 Dec. Full text: `submission/PROPOSAL.md`. The key commitments:
   - **Destroyed 11 Dec by Sarah**, after a full check: all 57 checkpoints re-hashed on the box = `results/checkpoints_sha256.txt`;
     Drive copy of `runs/` confirmed by Sarah; six `final.pt` on Sarah's Mac with matching SHA256; every result, log, script and code
     file compared with the repo; `data/italian_v1` and `data/english_replay_noval` on Sarah's Mac, identical to the box. Lost with
-    it: `italian_v1_s1338/s1339` (rebuild with `shuffle_italian_train.py`). Final cost: from the Vast billing page (task 63).
+    it: `italian_v1_s1338/s1339` (rebuild with `shuffle_italian_train.py`). Final cost: about $6.37 in total (task 63, ledger footer).
   - Copying from this box to the Mac is slow (~5 MB/s; macOS `openrsync` hangs on big files, use `scp`). Box → Drive with
     Vast's Cloud Copy is fast.
   - Next session: rent a fresh 3090 and redo the setup (ledger L6-L9): rsync code from the Mac (no GitHub login on the box), course

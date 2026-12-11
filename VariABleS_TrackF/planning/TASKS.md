@@ -133,4 +133,4 @@ Statuses (write the icon and the word): ✅ `done`, 🔄 `doing`, ⬜ `todo`, �
 | 60 | Reproducibility check: fresh clone, run the tests, follow the README commands; fix anything missing | 54–57 | | ⬜ todo | | |
 | 61 | AI use: `AI_USE_LOG.md` complete; acknowledgement section in the report | — | | ⬜ todo | | |
 | 62 | Submit through the course channel (confirm the channel and format) | 54–61 | | ⬜ todo | | |
-| 63 | Copy everything off the instance (checkpoints to Sarah's Mac), check the copy against SHA256, then **destroy** the Vast instance; final cost in the ledger | 56, 57 | | ⬜ todo | | |
+| 63 | Copy everything off the instance (checkpoints to Sarah's Mac), check the copy against SHA256, then **destroy** the Vast instance; final cost in the ledger | 56, 57 | | ✅ done | Sarah, Claude Code | 11 Dec: destroyed after full check; ~$6.37 total, ledger footer |
