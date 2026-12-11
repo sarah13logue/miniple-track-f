@@ -1,0 +1,56 @@
+[
+ {
+  "id": "it_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Roma \\u00e8 la capitale d'Italia ed \\u00e8 famosa in tutto il mondo per\",\n  \"continuations\": [\n    \" le sue grandi citt\\u00e0, come Madrid, Catania, Parigi e Bologna. La capitale \\u00e8 la pi\\u00f9 grande regione d'Europa. Ha una densit\\u00e0 industriale alta e una popolazione di 2.2 milioni di persone. Roma \\u00e8 stata un'antica citt\\u00e0 di guerra, dove i popoli sono stati colpiti dalle forze spagnole e rivoluzionari, che avevano sconfitto i r\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5308853439055383,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 241.10667485816927,\n  \"tokens_per_second_per_sequence\": 241.10667485816927\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_recipe",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Per preparare una buona carbonara servono pochi ingredienti:\",\n  \"continuations\": [\n    \" l\\u2019olio di semi di girasole, le pere o il latte, una noce di burro, un gocce di cioccolato fondente. A questo punto potrete preparare i vostri ospiti, a voi stessi.\\nSe siete golosi, potete preparare una carbonara dallo stesso peso di una carbonara cotta, ma con pere, burro e l\\u2019olio extravergine di oliva.\\nIl vostro ospiti in un\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5827946048229933,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 219.63140863130715,\n  \"tokens_per_second_per_sequence\": 219.63140863130715\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_news",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per\",\n  \"continuations\": [\n    \" il G20, il 25 novembre, con l\\u2019intento di rafforzare l\\u2019iniziativa dei Paesi del Mediterraneo dell\\u2019accoglienza per soccorrere i migranti nelle aree a rischio di sicurezza. Ieri, a causa dell\\u2019isolamento delle nostre isole, la somma di 60.000 euro per ciascun gruppo di persone che soggiorneranno in una dest\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5269166119396687,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 242.92268852335187,\n  \"tokens_per_second_per_sequence\": 242.92268852335187\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"C'era una volta, in un piccolo paese di montagna, una vecchia donna che\",\n  \"continuations\": [\n    \" ha sempre dato la sua disponibilit\\u00e0 a chiedere un aiuto. Quando, per una ragione che non ho ancora fatto, gli si dicevano che le sue donne fossero in grado di aiutarla, una donna di 36 anni, che viveva in una cittadina della Liguria, che viveva per\\u00f2 in una vita sana, viveva per\\u00f2 in una societ\\u00e0 dove era vietato dal 1994 l\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5576418209820986,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 229.53802097298055,\n  \"tokens_per_second_per_sequence\": 229.53802097298055\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_science",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"L'acqua bolle a cento gradi al livello del mare perch\\u00e9\",\n  \"continuations\": [\n    \", sotto una superficie di 3 m a sua volta di acqua salata, la temperatura \\u00e8 1,25-1,6 gradi C, \\u00e8 la temperatura ideale da sfruttare per la preparazione di un brodo con le erbe, come quello di legno di cedro.\\nCosa posso fare per sfruttare i vantaggi della preparazione di questo brodo?\\nOltre alla sua utilit\\u00e0, il brodo di legn\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5624884981662035,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 227.56020863946395,\n  \"tokens_per_second_per_sequence\": 227.56020863946395\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Rome is the capital of Italy and is famous all over the world for\",\n  \"continuations\": [\n    \" its history, culture, and cuisine. It is a major transportation hub between the Mediterranean Sea and Europe. Rome is also known as Rome, Rome-Isola, Rome, Romeo-Isola or Romeo.\\nRome is also known as Rome, Romeo-Isola, Romeo, Romeo-Isola (Italy), Romeo-Isola (Italy), Romeo-Isola-Isola, Romeo-Isola (Italy), Romeo-Isola (Italy) - Romeo, Romeo-Isola (Italy).\\n|Rome ||Rome |\\n|\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5360138420946896,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 238.79980319125443,\n  \"tokens_per_second_per_sequence\": 238.79980319125443\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Once upon a time, in a small mountain village, an old woman who\",\n  \"continuations\": [\n    \" had just passed her youth, was a man who lived on the edge of the wild, with a long, broad, and broad head. She bore two sons, one of them was married to a daughter, both of whom were sons of a wealthy benefactor. The family was built on the high, rocky hillsides of the valley. The villagers were so attached to the land that they had been told by the eldest that they had to make a great effort to preserve the valley. They had taken their sons and daughters away for their own benefit to make sure that the villagers could keep the valley safe from evil spirits, and that all\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5372359189204872,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 238.25659359709428,\n  \"tokens_per_second_per_sequence\": 238.25659359709428\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"The most important discovery was\",\n  \"continuations\": [\n    \" the identification of a new species of plant, the pomifragos, which is the first time that we have been able to identify a new genus and species of plant, all within the same species. To confirm this, we analyzed the 145 samples of a set of 401 samples from 1000 individual plant samples collected over the 19th century in the field and 1,400 plant samples from the British Museum. This was followed by a genetic analysis of 351 plant samples from the museum collections. The samples were from 18 plants that had been sampled in 40 different habitats, representing all\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.7283693011850119,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 175.73502863417212,\n  \"tokens_per_second_per_sequence\": 175.73502863417212\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"La scoperta pi\\u00f9 importante fu\",\n  \"continuations\": [\n    \" da Tommaso di Tivoli, un fotografo che con la scrittura e la tecnica aiut\\u00f2 a ricostruire l'atmosfera di una citt\\u00e0, la citt\\u00e0 di Roma, con una visione ampia della storia di Roma. Il fotografo ha vinto una donazione nel 1993.\\nLe donazioni del Fotografo a Tommaso di Tivoli\\nDal 1993, con la donazione de\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5431505930610001,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 235.66208273591002,\n  \"tokens_per_second_per_sequence\": 235.66208273591002\n}\n",
+  "stderr": ""
+ }
+]

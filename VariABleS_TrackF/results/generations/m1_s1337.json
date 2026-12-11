@@ -1,0 +1,56 @@
+[
+ {
+  "id": "it_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Roma \\u00e8 la capitale d'Italia ed \\u00e8 famosa in tutto il mondo per\",\n  \"continuations\": [\n    \" la sua famosa Roma Tower, una grande piazza nella capitale.\\nRoma \\u00e8 una citt\\u00e0 europea europea, capoluogo della regione dell'Italia centrale, che si trova a 1090 metri di altitudine e ha una superficie di 25 mila metri quadrati. Da 200 a 300 anni, la sua struttura originaria era aperta solo alla cultura romana, quindi i romani h\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5292685790918767,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 241.84318710100536,\n  \"tokens_per_second_per_sequence\": 241.84318710100536\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_recipe",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Per preparare una buona carbonara servono pochi ingredienti:\",\n  \"continuations\": [\n    \" carne di manzo, carne di maiale, carne di pesce e verdure di stagione (soprattutto peperoni). Una carbonaella vuole una quantit\\u00e0 da 300 a 400 grammi.\\nPer preparare una carbonaella servono pochi ingredienti: carne di manzo, carne di maiale, carne di pesce e verdure di stagione (soprattutto peperoni). Una carbonaella vuole una quantit\\u00e0 da\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5587278613820672,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 229.0918510549656,\n  \"tokens_per_second_per_sequence\": 229.0918510549656\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_news",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per\",\n  \"continuations\": [\n    \" celebrare il 60\\u00b0 anniversario della Fondazione Fiom, con l\\u2019obiettivo di celebrare uno degli istituti pi\\u00f9 importanti in un\\u2019isola d\\u2019Europa. Nel centro si sono riunite circa 600 persone, tutti in abiti popolari e coloro che sono rimasti indietro sulla questione. Il centro storico si trova nel centro storico di Bussolengo, vic\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5208667041733861,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 245.74425467094431,\n  \"tokens_per_second_per_sequence\": 245.74425467094431\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"C'era una volta, in un piccolo paese di montagna, una vecchia donna che\",\n  \"continuations\": [\n    \" con il suo carattere e la sua personalit\\u00e0 si faceva notare per la sua bellezza. L\\u2019uomo era il Dottor Fenu Diaz, l\\u2019amata e apprezzata madre di Fenu, il miele della terra che aveva condotto sulla sua strada l\\u2019uomo in una giovinezza, in una villeggiatura che lo ha regalato ad una ragazza che aveva vissuto insieme\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5383910569362342,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 237.745405223475,\n  \"tokens_per_second_per_sequence\": 237.745405223475\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_science",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"L'acqua bolle a cento gradi al livello del mare perch\\u00e9\",\n  \"continuations\": [\n    \" hai una temperatura inferiore al metro Celsius? Non ti preoccupare, l'acqua bolle ha la temperatura minima di 0\\u00b0C (1000\\u00b0F) e la massima di 40\\u00b0C (1200\\u00b0F). A 30\\u00b0C (86\\u00b0F) non ha una temperatura inferiore al metro Celsius, ma l'acqua bolle quando \\u00e8 sotto 35\\u00b0C (123\\u00b0F) \\u00e8 un buon livello di temperatura.\\nQuesti livelli sono normalmente sufficienti\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5362833002582192,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 238.67981706379499,\n  \"tokens_per_second_per_sequence\": 238.67981706379499\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Rome is the capital of Italy and is famous all over the world for\",\n  \"continuations\": [\n    \" its stunning history. It has a vast network of restaurants, which are also known for their high prices, and is a popular target for shopping. So you may be asking: \\\"So if you like the old Roman? So you will want to know why it is so important to know it and why you will want to see it.\\\"\\nIn fact, it is so important to know it, because it was once one of the most important and expensive sites in Europe. It's also well known for its spectacular historical and artistic heritage.\\nIl Roman is famous for its famous ceramic art and ceramic works.\\nThe ceramic works are an important part of\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5280549968592823,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 242.3989939709061,\n  \"tokens_per_second_per_sequence\": 242.3989939709061\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Once upon a time, in a small mountain village, an old woman who\",\n  \"continuations\": [\n    \" used to play a role, is found dead in a blackroom. As the last of us are in the kitchen, she finds the body of a woman and then makes a request. But she wants the man on her feet, and if she ignores the instructions, she will be killed. It seems that the body of the woman was a man and he has to go to the kitchen to make sure to get to his home. But before it can go on, there is not a way to do something to the man and there is no way to change him.\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5465151253156364,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 234.21126711923006,\n  \"tokens_per_second_per_sequence\": 234.21126711923006\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"The most important discovery was\",\n  \"continuations\": [\n    \" an apparent way in which the U.S. government\\u2019s secret Department of Defence, the U.S. Army, the U.S. Army Corps of Aeronautics and Water Patriots, and the U.S. Army Corps of Aeronautics and Water Patriots were being developed as part of their former Army of Aeronautics and Water Patriots, the Army Corps of Aeronautics and Water Patriots, which was then referred to come Army of Aeronautics and Water Patriots.\\nThe first stage of the former Army Corps was the United States Army of Aeronautics and\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5248623751103878,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 243.87345344211298,\n  \"tokens_per_second_per_sequence\": 243.87345344211298\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"La scoperta pi\\u00f9 importante fu\",\n  \"continuations\": [\n    \" aumentare i controlli sulle strade per l\\u2019ingresso in citt\\u00e0 di auto, moto o altri mezzi di trasporto che non venissero pi\\u00f9 controllati, e la velocit\\u00e0 di transito non poteva essere migliorata.\\nIl risultato fu il divieto di guidare per i pedoni o per gli automobilisti senza l\\u2019autorizzazione della Polizia Locale che svolgerebbero attivit\\u00e0 non autorizzate o\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5455302824266255,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 234.63408746189293,\n  \"tokens_per_second_per_sequence\": 234.63408746189293\n}\n",
+  "stderr": ""
+ }
+]

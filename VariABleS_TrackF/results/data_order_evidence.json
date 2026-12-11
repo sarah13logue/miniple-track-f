@@ -1,0 +1,32 @@
+{
+ "1337": {
+  "first_5_document_ids": [
+   "<urn:uuid:46f4779a-fcf8-40fd-a9a7-e47270aaf854>",
+   "<urn:uuid:a371548a-5b1a-47be-85f4-579d1cb76c4a>",
+   "<urn:uuid:f66a888d-0ef3-4e57-aeef-cb57fa260768>",
+   "<urn:uuid:7140d630-b5ff-4cf1-8c80-2c121655c2d3>",
+   "<urn:uuid:55615dc8-a876-4129-9420-55a43620f419>"
+  ],
+  "sha256_first_399933440_tokens": "aeac43e0dcc5d4e99c3145b301aaf2f107794fcf92489dd958d6d49a48b514c0"
+ },
+ "1338": {
+  "first_5_document_ids": [
+   "<urn:uuid:9cb80d6e-648e-41b2-b78e-c59083c7dcbd>",
+   "<urn:uuid:fe9597f1-1214-42ee-8436-9327f4a3107d>",
+   "<urn:uuid:49d079ac-9d2d-4399-a7f2-8327de4360bf>",
+   "<urn:uuid:87f03d2c-5860-4209-9791-436b7ff93ee3>",
+   "<urn:uuid:3e9c1511-0813-42f4-a262-6ebbf921a6c7>"
+  ],
+  "sha256_first_399933440_tokens": "f5bca200b8fc6e21c54419458226e2c83ad90ea446218bcff7340167f12595b7"
+ },
+ "1339": {
+  "first_5_document_ids": [
+   "<urn:uuid:e60aeb34-c5e6-4f34-a728-62b81e11c722>",
+   "<urn:uuid:a20dd6a8-1abb-4a12-871f-e23d400402f9>",
+   "<urn:uuid:f8c376b8-607f-4afd-b58b-a1f442fb7880>",
+   "<urn:uuid:195f99aa-a1fe-47c8-95eb-5c5d543f8102>",
+   "<urn:uuid:6b7dd7a1-831c-42fc-9e81-872fcf63f218>"
+  ],
+  "sha256_first_399933440_tokens": "57d64b2f0bcd859779f383e9390c8242d372e4a9c02ffab909970b732ea232a6"
+ }
+}

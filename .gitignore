@@ -10,3 +10,4 @@ __pycache__/
 *.bin
 *.tmp
 *.part
+/VariABleS_TrackF/results/*/*_samples/

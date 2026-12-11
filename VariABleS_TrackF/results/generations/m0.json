@@ -1,0 +1,56 @@
+[
+ {
+  "id": "it_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Roma \\u00e8 la capitale d'Italia ed \\u00e8 famosa in tutto il mondo per\",\n  \"continuations\": [\n    \"i di questo tutti. Sviluppo, una della ricetta, di l'Esprit, e la ricetta d'Italia. Della ricetta ed una eterna, di sviluppo, i della ricetta ed una ricetta, e del ricetta d'Italia, della ricetta ed una ricetta, and di l'Esprit. E la ricetta ed una ricetta, di sviluppo, a ci di parere, per di ricetta. Sviluppo, una ricetta\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.38726811902597547,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 330.52036486229474,\n  \"tokens_per_second_per_sequence\": 330.52036486229474\n}\n",
+  "stderr": "at32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4\n  triton_mm_122 0.0932 ms 98.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4\n  triton_mm_124 0.0932 ms 98.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4\n  triton_mm_117 0.0941 ms 97.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4\n  triton_mm_120 0.0942 ms 97.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8\n  triton_mm_126 0.0942 ms 97.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4\n  triton_mm_125 0.0951 ms 96.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4\n  triton_mm_114 0.0952 ms 96.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4\nSingleProcess AUTOTUNE benchmarking takes 0.7448 seconds and 0.0016 seconds precompiling for 20 choices\n"
+ },
+ {
+  "id": "it_recipe",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Per preparare una buona carbonara servono pochi ingredienti:\",\n  \"continuations\": [\n    \" le vincito, la vincito, la vincito il vino, le vino, le vino. La vincito, la vino, la vino, vino, le vino, vino vino. L'adulte, la vino, la vino, l'adulte. Vino, vino, vino. Le ricetta di vino. Vino, vino, vino.\\nVino, vino, vino. In a similar way that of the other words of this sentence, there is the difference that it is more difficult\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.634545736014843,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 201.7191082299005,\n  \"tokens_per_second_per_sequence\": 201.7191082299005\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_news",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per\",\n  \"continuations\": [\n    \" i sul centro di Milano, a lui i suu sul passo di Milano, a lui i suu si sono riunite di Milano.\\nAo riunite sul Centro di Milano, a lui i suu sul Ponte di Roma, a lui i suu si sono riunite di Ponte della Lazzarelli.\\nRiunite, segnare, per uno uno i suu sul Centro di Milano, sul centro di Roma, n\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.579021021258086,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 221.06278580678128,\n  \"tokens_per_second_per_sequence\": 221.06278580678128\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"C'era una volta, in un piccolo paese di montagna, una vecchia donna che\",\n  \"continuations\": [\n    \" loro permettare, permettare di della vita, una vida, la vida, le vida\\nIn the context of the book, a voltaic system is a type of electrical system which uses electrical sparks to power a device. The word voltaic comes from the Ancient Greek word \\u201cvolta,\\u201d meaning light. The word voltaic refers to a type of energy that uses electricity.\\nIn a voltaic system, a voltage is a measure of the strength of electrical current. A positive voltage is a lower voltage than a negative voltage, which indicates an increase in current. A positive voltage will\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.6708255517296493,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 190.80966679036925,\n  \"tokens_per_second_per_sequence\": 190.80966679036925\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_science",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"L'acqua bolle a cento gradi al livello del mare perch\\u00e9\",\n  \"continuations\": [\n    \" un caso.\\nFine, but not much of that here. This is a nice example, and I would like to know how to make it better. You can see the pattern, but that would be better if you could do some more research or some of the code. (I was using a different code to generate the data and the data is stored in a database.)\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5682919528335333,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 225.23634086631938,\n  \"tokens_per_second_per_sequence\": 225.23634086631938\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Rome is the capital of Italy and is famous all over the world for\",\n  \"continuations\": [\n    \" its many monuments and temples. One of the most popular Roman temples and monuments in Rome are the Vatican Museums and the Vatican Library. The Vatican Museum is an excellent way to understand the history of the Vatican and is a great place to learn about the life of the Catholic Church. There is also a Vatican Library located in Rome which is perfect for studying religious texts. The Vatican Library is located in the basilica that is the Vatican's headquarters. It is also home to an ancient basilica where the Pope and Pope John Paul II held their sermons in\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5756179373711348,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 222.36972076405408,\n  \"tokens_per_second_per_sequence\": 222.36972076405408\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Once upon a time, in a small mountain village, an old woman who\",\n  \"continuations\": [\n    \" was still alive told her stories. In her telling, she discovered that when she was young, her father had gone to the mountains. He had seen the mountains before. He knew her name, she knew her story and told it to him. As soon as his father took her by the hand, she was taken back to the valley, and the old woman was taken back to her home. But her father could not leave her home, so she would not be taken back to any other place. As the old woman grew older, she grew older and older.\\nWhen she reached her old age, she had heard the voice of the gods\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5959669197909534,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 214.77702159190045,\n  \"tokens_per_second_per_sequence\": 214.77702159190045\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"The most important discovery was\",\n  \"continuations\": [\n    \" the observation that there was no difference in the average rates of loss of brain function between children who were treated with either the drug or a placebo. When a child was treated with a drug to treat ADD and a placebo for 12 weeks, the brain functioning was similar. The drug was not effective when a child was not treated with ADD. The researchers concluded that the drug may have a different effect on children with ADD.\\nWhen the study was re-tested with a larger sample of kids, the results were not as dramatic. In addition, the drug appeared to be more effective with younger kids.\\nThis study is very important to the ADHD epidemic\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5352032128721476,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 239.16149402970302,\n  \"tokens_per_second_per_sequence\": 239.16149402970302\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"La scoperta pi\\u00f9 importante fu\",\n  \"continuations\": [\n    \"i di una fisica di l'anno nel suo sostenibile, l'anno della scopero di Londrina e lo della mio cine dei sistemi in ao visto una fisica dei sistemi dell'anno, la scopero di Londrina dal sitio delle fiasche a ciuta in il sistem di l'anno a il sistem di l'anno. L'anno delle sistem in\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5261840960010886,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 243.26086815009927,\n  \"tokens_per_second_per_sequence\": 243.26086815009927\n}\n",
+  "stderr": ""
+ }
+]

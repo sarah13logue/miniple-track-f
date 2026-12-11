@@ -1,0 +1,56 @@
+[
+ {
+  "id": "it_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Roma \\u00e8 la capitale d'Italia ed \\u00e8 famosa in tutto il mondo per\",\n  \"continuations\": [\n    \" la sua vastit\\u00e0 e popolarit\\u00e0. Ecco alcuni consigli di viaggio da Roma da fare in tutto il mondo.\\n- Il quartiere eterno di Roma e quello della Capitale sono perfetti per un soggiorno a Roma.\\n- Qui \\u00e8 possibile scegliere fra 4 diverse offerte di alloggio a Roma.\\n- Nessun problema: tutti i prezzi sono esatti.\\nRoma \\u00e8 una citt\\u00e0 in It\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5381544749252498,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 237.84992221383894,\n  \"tokens_per_second_per_sequence\": 237.84992221383894\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_recipe",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Per preparare una buona carbonara servono pochi ingredienti:\",\n  \"continuations\": [\n    \" carne di suino, uova, peperoncino rosso, olio, sale e noce moscata. Per rendere la nostra carbonara speciale, aggiungiamo le foglie di piselli al suo interno. Dopo aver tagliato tutti gli ingredienti a met\\u00e0, aggiungiamo i semi di noce moscata, peperoncino e il pisello. In una padella antiaderente, far soffriggere uno spicchio d\\u2019aglio.\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5228832419961691,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 244.79652381159653,\n  \"tokens_per_second_per_sequence\": 244.79652381159653\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_news",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per\",\n  \"continuations\": [\n    \" portare un messaggio di vicinanza, affinch\\u00e9 le cose vengano risolte. Ecco il comunicato del Comune, che ripercorre i dettagli e le novit\\u00e0 per il prossimo anno scolastico.\\nLe novit\\u00e0 in merito alla scuola dell\\u2019infanzia, dell\\u2019adolescenza e delle materie scientifiche dal 2019 sono state presentate gioved\\u00ec sera ai docenti di tutto il Pa\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5391488559544086,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 237.41124289953774,\n  \"tokens_per_second_per_sequence\": 237.41124289953774\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"C'era una volta, in un piccolo paese di montagna, una vecchia donna che\",\n  \"continuations\": [\n    \" ha lasciato la sua casa, che cercava di riallacciare l'amore verso il figlio. La madre \\u00e8 sempre stata sola, ma in un paesino in cui la vita \\u00e8 piena di ombre e di incertezze, il bambino si \\u00e8 avvicinato alla luce della luce e le ha fatto crescere una bella storia d'amore. Ma lui \\u00e8 rimasto solo: non lo con\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5504784509539604,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 232.5249967154579,\n  \"tokens_per_second_per_sequence\": 232.5249967154579\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_science",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"L'acqua bolle a cento gradi al livello del mare perch\\u00e9\",\n  \"continuations\": [\n    \", come affermato da un esperto della Sardegna, \\u201c\\u00e8 la prima delle pi\\u00f9 grandi navi ad essere entrate in vigore\\u201d.\\nEcco il link per le previsioni meteo in tempo reale e le informazioni utili per i vostri viaggi.\\nIl portale del porto turistico\\nTrento - Porto turistico di Trento \\u00e8 il porto turistico e storico della provincia di Trento, uno dei\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.535571645013988,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 238.9969692974633,\n  \"tokens_per_second_per_sequence\": 238.9969692974633\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Rome is the capital of Italy and is famous all over the world for\",\n  \"continuations\": [\n    \" its vibrant atmosphere. It is also a popular city with some of the capital of the country, and the capital of the Italian economy, Rome is another great city as well as the capital of the Italian economy. But is Rome a good city? For answers to this question, we use the following questions to find out.\\nWhy is Rome so good to visit?\\nRome is the capital of Italy for its vibrant atmosphere and culture. It is also one of the capital of the Italian economy. It is also another great city as well as the capital of the Italian economy. But it is not the ideal city to visit?\\nIt is not perfect\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5744186528027058,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 222.83398941775636,\n  \"tokens_per_second_per_sequence\": 222.83398941775636\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Once upon a time, in a small mountain village, an old woman who\",\n  \"continuations\": [\n    \"'s a young man, has been left behind. But it'll be very hard to know how she'll be again, and the next time she takes her place.\\nNel gioco di ruolo, dovrete scegliere l'equivalente di una persona della stessa data di vita che viene scelto per l'equivalente in questione. Ogni persona che viene scelta per l'equivalente in questione viene a lui riconosciuto e sar\\u00e0 lui a decidere \"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5220261900685728,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 245.1984257402604,\n  \"tokens_per_second_per_sequence\": 245.1984257402604\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"The most important discovery was\",\n  \"continuations\": [\n    \" born at the bottom of the deep ocean. The research and technical team that made the most important discovery is still waiting. The team has been working diligently to achieve the most important discovery and research goals and still they're still waiting. A new mission and the biggest secret was born at the bottom of the deep ocean, that was a new mission.\\nThe research and technical team that made the most important discovery is still waiting\\nThe most important discovery was born at the bottom of the deep ocean, that was a new mission\\nIl 19 marzo 2022, l'Istituto nazionale di statistica\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5284029440954328,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 242.23937703284716,\n  \"tokens_per_second_per_sequence\": 242.23937703284716\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"La scoperta pi\\u00f9 importante fu\",\n  \"continuations\": [\n    \" di Antonio Giuffrida, nel 1799, che in una lettera all\\u2019imperatore Ferdinando II austriaco nel quale dichiarava la sua intenzione di abbandonare il regno di Austria, dimenticando che l\\u2019arbitrato sulla sicurezza era stato introdotto proprio nel 1805.\\nA questo proposito Giuffrida non poteva non sottolineare che la politica del regno, ancora oggi attuale, pales\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5352413686923683,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 239.14444489354935,\n  \"tokens_per_second_per_sequence\": 239.14444489354935\n}\n",
+  "stderr": ""
+ }
+]

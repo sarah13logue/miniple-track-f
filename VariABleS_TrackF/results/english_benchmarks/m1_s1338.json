@@ -1,0 +1,99 @@
+{
+  "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m1_s1338/final.pt",
+  "checkpoint_sha256": "a7895241d1c2fb94f2b6929474da9ff4cec943a1c30d6f93ab43d8470da2161e",
+  "step": 3051,
+  "zero_shot": true,
+  "fewshot": 0,
+  "limit": null,
+  "batch_size": 16,
+  "seeds": {
+    "random_seed": 0,
+    "numpy_random_seed": 1234,
+    "torch_random_seed": 1234,
+    "fewshot_random_seed": 1234
+  },
+  "course_evaluator": "miniple-challenge_original/scripts/evaluate.py",
+  "course_evaluator_scoring": "unchanged; only log_samples=True is added",
+  "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+  "dataset_revisions": {
+    "Rowan/hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "baber/piqa": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+    "allenai/ai2_arc": "210d026faf9955653af8916fad021475a3f00453"
+  },
+  "truncated_requests": 0,
+  "tasks": {
+    "hellaswag": {
+      "benchmark_family": "hellaswag",
+      "language": "en",
+      "dataset": "Rowan/hellaswag",
+      "dataset_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "sample_len": 10042,
+      "saved_rows": 10042,
+      "metrics": {
+        "name": "hellaswag",
+        "alias": "hellaswag",
+        "sample_len": 10042,
+        "acc,none": 0.2853017327225652,
+        "acc_stderr,none": 0.004506351723821133,
+        "acc_norm,none": 0.3127862975502888,
+        "acc_norm_stderr,none": 0.004626805906522437
+      },
+      "samples_file": "/root/miniple-track-f/VariABleS_TrackF/results/english_benchmarks/m1_s1338_samples/hellaswag.jsonl"
+    },
+    "piqa": {
+      "benchmark_family": "piqa",
+      "language": "en",
+      "dataset": "baber/piqa",
+      "dataset_revision": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+      "sample_len": 1838,
+      "saved_rows": 1838,
+      "metrics": {
+        "name": "piqa",
+        "alias": "piqa",
+        "sample_len": 1838,
+        "acc,none": 0.6050054406964092,
+        "acc_stderr,none": 0.011405665187969115,
+        "acc_norm,none": 0.5935799782372143,
+        "acc_norm_stderr,none": 0.01145968265012375
+      },
+      "samples_file": "/root/miniple-track-f/VariABleS_TrackF/results/english_benchmarks/m1_s1338_samples/piqa.jsonl"
+    },
+    "arc_easy": {
+      "benchmark_family": "arc",
+      "language": "en",
+      "dataset": "allenai/ai2_arc",
+      "dataset_revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sample_len": 2376,
+      "saved_rows": 2376,
+      "metrics": {
+        "name": "arc_easy",
+        "alias": "arc_easy",
+        "sample_len": 2376,
+        "acc,none": 0.4145622895622896,
+        "acc_stderr,none": 0.010108889212447719,
+        "acc_norm,none": 0.390993265993266,
+        "acc_norm_stderr,none": 0.010012992232540683
+      },
+      "samples_file": "/root/miniple-track-f/VariABleS_TrackF/results/english_benchmarks/m1_s1338_samples/arc_easy.jsonl"
+    },
+    "arc_challenge": {
+      "benchmark_family": "arc",
+      "language": "en",
+      "dataset": "allenai/ai2_arc",
+      "dataset_revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sample_len": 1172,
+      "saved_rows": 1172,
+      "metrics": {
+        "name": "arc_challenge",
+        "alias": "arc_challenge",
+        "sample_len": 1172,
+        "acc,none": 0.1945392491467577,
+        "acc_stderr,none": 0.011567709174648689,
+        "acc_norm,none": 0.24061433447098976,
+        "acc_norm_stderr,none": 0.012491468532390682
+      },
+      "samples_file": "/root/miniple-track-f/VariABleS_TrackF/results/english_benchmarks/m1_s1338_samples/arc_challenge.jsonl"
+    }
+  },
+  "sample_dir": "/root/miniple-track-f/VariABleS_TrackF/results/english_benchmarks/m1_s1338_samples"
+}

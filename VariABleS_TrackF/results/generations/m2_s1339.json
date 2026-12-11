@@ -1,0 +1,56 @@
+[
+ {
+  "id": "it_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Roma \\u00e8 la capitale d'Italia ed \\u00e8 famosa in tutto il mondo per\",\n  \"continuations\": [\n    \" la sua terra, il Monte Cingolo, in cui si tengono i festeggiamenti per il centenario della morte del maestro Cimarosa. E' un piccolo centro con una storia a s\\u00e9, ma in realt\\u00e0 \\u00e8 un luogo dove si svolgono eventi, soprattutto i giorni che vanno dal 16 al 19 novembre, i festeggiamenti che si tengono in questo tempo d\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.610039624851197,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 209.8224357659098,\n  \"tokens_per_second_per_sequence\": 209.8224357659098\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_recipe",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Per preparare una buona carbonara servono pochi ingredienti:\",\n  \"continuations\": [\n    \" pane, burro, formaggio, formaggio o mozzarella di bufala. La preparazione del pane \\u00e8 molto semplice. Dopo aver scolato e tritato i funghi, si fa soffriggere in una padella antiaderente per 20-25 minuti. Dopo questa fase, il sugo deve essere steso e si prepara con il burro fuso, la farina di cocco e una manciata di sale, poi aggiungere il\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5196479028090835,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 246.32063231288876,\n  \"tokens_per_second_per_sequence\": 246.32063231288876\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_news",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per\",\n  \"continuations\": [\n    \" pregare, per riunire le loro volontarie nel luogo che si chiama \\u201cLa Sorgente della Gloria\\u201d. Le donne in missione hanno ricevuto il loro nome e il loro nome \\u201cBianco\\u201d, che \\u00e8 la loro nome e il nome del lavoro che loro hanno svolto.\\nSono stati presentati nella sala di preghiera e hanno partecipato a una serata di pregh\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5471583968028426,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 233.93591462349832,\n  \"tokens_per_second_per_sequence\": 233.93591462349832\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"C'era una volta, in un piccolo paese di montagna, una vecchia donna che\",\n  \"continuations\": [\n    \" sbarcava in una piccola chiesa. Aveva il cuore, le braccia, le mani. Una donna che nel suo piccolo tempo le aveva fatto le cose che le aveva fatte in vita: i rametti, le pere, le bacche, le bianche stelle e le bianche chioccioline; le mani, le foglie, le foglie, le cipolle, le foglie, le cipolle, le st\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5369199519045651,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 238.39680299820816,\n  \"tokens_per_second_per_sequence\": 238.39680299820816\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_science",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"L'acqua bolle a cento gradi al livello del mare perch\\u00e9\",\n  \"continuations\": [\n    \" a causa delle condizioni meteorologiche. 13/06/2019 \\u00b7 La storia di un gruppo di persone che si \\u00e8 avvicinata al vento a causa della scelta di una casa in una delle zone di Monti Fiorentini \\u00e8 stata raccontata da diverse persone della scuola. Quanti bambini sono stati coinvolti? La maggior parte hanno avuto un bambino. La storia delle bambine e dei gen\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.6219578189775348,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 205.80173782592703,\n  \"tokens_per_second_per_sequence\": 205.80173782592703\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Rome is the capital of Italy and is famous all over the world for\",\n  \"continuations\": [\n    \" its history, culture, cuisine, and architecture. The city itself is also known for the great architecture of Rome, which is a hallmark of the capital\\u2019s history. Rome is known for its high temperature climate, which has allowed the city to develop many centuries of urban development. The city has a unique culture, which has led to many of Rome\\u2019s famous architecture and buildings. Rome\\u2019s historical significance, culture, cuisine, and architecture has been made possible by its modern urban development, which has allowed the city to grow into a global capital of culture and architecture.\\nRome is a great capital city because of the quality of its economy and population\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5977564728818834,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 214.13402582307592,\n  \"tokens_per_second_per_sequence\": 214.13402582307592\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Once upon a time, in a small mountain village, an old woman who\",\n  \"continuations\": [\n    \" had lived for almost 30 years with her husband was in trouble. In the village she was in danger of falling into a hole, and she didn't want to kill her. It was a bad place, the old woman was afraid. She tried to escape the hole, but she couldn't because she was afraid that anyone would kill her. She was taken to a cave, and she was left alone for about 6 months. After her second, 2nd, and the last, 1nd month she was put up in a cave where she lived for 5 months.\\nShe went to the cave, and she tried to\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5237992107868195,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 244.36844761130158,\n  \"tokens_per_second_per_sequence\": 244.36844761130158\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"The most important discovery was\",\n  \"continuations\": [\n    \" the identification of a new class of cancer-causing substances called carcinogens. It was the discovery that cancer-causing substances (such as asbestos and polycyclic aromatic hydrocarbons) are present in large amounts in water supplies and public water systems. The carcinogens have several important functions. They are important in the human body and are involved in the growth and development of many kinds of cancer. The cancer-causing substances that were identified can be useful in the prevention and treatment of some types of cancer. This is called cancer research. Cancer research is important because it can help people live longer and get better treatments. The research is done from the public. Most cancer\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5360436309129,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 238.78653269699666,\n  \"tokens_per_second_per_sequence\": 238.78653269699666\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"La scoperta pi\\u00f9 importante fu\",\n  \"continuations\": [\n    \" fatta dagli uomini di Nizza: durante una gita a cavallo tra il 1800 e il 1810, per esempio, furono raccolti in un lago dal fiume Arno, le cui acque furono trasformate in acqua d\\u2019acqua di nuova coltivazione.\\nOggi \\u00e8 un vero gioiello naturalistico e archeologico. Nella piccola citt\\u00e0 dell\\u2019isola, dal 1989 \"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5450500496663153,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 234.84081889060056,\n  \"tokens_per_second_per_sequence\": 234.84081889060056\n}\n",
+  "stderr": ""
+ }
+]

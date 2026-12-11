@@ -1,0 +1,56 @@
+[
+ {
+  "id": "it_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Roma \\u00e8 la capitale d'Italia ed \\u00e8 famosa in tutto il mondo per\",\n  \"continuations\": [\n    \" la sua meravigliosa architettura ed il mare cristallino che lo circonda. Ma anche per la grande gente che la citt\\u00e0 porta dietro a noi. Ciascuna delle 18.000 e' una delle localit\\u00e0 turistiche pi\\u00f9 belle del mondo.\\nInformazioni\\n- Inizio e fine: 2013\\n- Durata: 120 minuti\\n- Durata finale: 180 minuti\\n- Dove: Piazza\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5844893511384726,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 218.99458005638715,\n  \"tokens_per_second_per_sequence\": 218.99458005638715\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_recipe",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Per preparare una buona carbonara servono pochi ingredienti:\",\n  \"continuations\": [\n    \" pasta di zucchine e pomodori, mozzarella, salvia, pomodorini e pomodorini, panna e olio extravergine di oliva.\\nPer un piatto molto gustoso, preparando la carne, i pomodori, il panna e il salvia, unite i pomodori, la mozzarella e l\\u2019olio extravergine di oliva. Mettete da parte la carne tritata, la farina e il sale e fate raffreddare bene.\\nAggiungete l\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5484512839466333,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 233.38444771050067,\n  \"tokens_per_second_per_sequence\": 233.38444771050067\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_news",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per\",\n  \"continuations\": [\n    \" manifestare contro la caduta di un mosaico di alberi, per la protesta, che si \\u00e8 svolta a piazza del Popolo, dopo il grande evento del 10 giugno.\\nIl 10 giugno 2005 si sono svolti, in occasione del Giorno del Ringraziamento, il secondo giorno del nostro anniversario umano. La manifestazione, che inizier\\u00e0 in Piazza del Popolo la prossima settim\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5215389807708561,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 245.4274842712825,\n  \"tokens_per_second_per_sequence\": 245.4274842712825\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"C'era una volta, in un piccolo paese di montagna, una vecchia donna che\",\n  \"continuations\": [\n    \" lavorava a un'azienda di lusso. Il suo lavoro, che l'ha vissuta dal 1945 al 1975, la stava in piedi e, dopo poche ore, aveva perso il lavoro. Sarebbe stata l'ultima donna in piedi che voleva fare la sposa alla vecchia. Aveva 32 anni. E' andata in pensione il 23 dicembre 2014. L'epis\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5267576831392944,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 242.9959810688742,\n  \"tokens_per_second_per_sequence\": 242.9959810688742\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_science",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"L'acqua bolle a cento gradi al livello del mare perch\\u00e9\",\n  \"continuations\": [\n    \" sulle scogliere dell'Aurelia si staglia la nebbia. Ma non \\u00e8 solo questo che ha fatto l'Aurelia. Crescevano anche le case di legno delle popolazioni sommersi. Nel lontano 1860, una famiglia di venticinquenni rinomata era l'acqua, come oggi c'\\u00e8 l'acqua del mare: oggi si pu\\u00f2 dire che l'acqua bolla\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5337046701461077,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 239.83301469885689,\n  \"tokens_per_second_per_sequence\": 239.83301469885689\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Rome is the capital of Italy and is famous all over the world for\",\n  \"continuations\": [\n    \" its amazing architecture, its ancient history, its beauty and its beautiful landscapes. Rome is one of the world\\u2019s great cities and it\\u2019s one of the best places to live in the world.\\nRome was founded by Julius Caesar, who wanted to create a city that would be as strong as Rome itself. The city was called the Roman Republic, which was founded in 44 BC. The Republic was led by the Roman Emperor Hadrian. Rome\\u2019s history began with the destruction of the Roman Republic by the Roman Emperor Augustus, who was responsible for the fall of the Republic. Augustus was a warrior who wanted to protect\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5524922166951001,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 231.67747188489074,\n  \"tokens_per_second_per_sequence\": 231.67747188489074\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Once upon a time, in a small mountain village, an old woman who\",\n  \"continuations\": [\n    \" had come from a remote, remote location, had found a large, red, and black, old man who appeared to her. He was a boy of 5 years old who had never been the size of a child. He was so old that a boy with a small head would be called a \\\"boy of a half-broy.\\\" He was so large that a boy with a big head would be called a \\\"boy of a half moon.\\\" He was so small that a small boy would be called a \\\"boy of a big moon.\\\" He was so big that a boy would be called a \\\"boy of a small moon.\\\" His\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5435039792209864,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 235.5088553049135,\n  \"tokens_per_second_per_sequence\": 235.5088553049135\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"The most important discovery was\",\n  \"continuations\": [\n    \" the identification of a new type of microorganism in the same soil where the original parasite was isolated, and its subsequent identification as an antibiotic-resistant species, which became known as methicillin-resistant Staphylococcus aureus, or MRSA, according to the World Health Organization (WHO).\\nThe bacteria were isolated from soil samples collected from the area and have remained unchanged since 2000. The study, published in the journal Antimicrob Agents in Food, demonstrated that the bacterium was not resistant to antibiotic drugs, and therefore it is not considered a major threat to human health.\\nThe researchers concluded that MRSA was the causative agent of the epidemic in the Netherlands\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5181806460022926,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 247.0181026395063,\n  \"tokens_per_second_per_sequence\": 247.0181026395063\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"La scoperta pi\\u00f9 importante fu\",\n  \"continuations\": [\n    \" proprio la conoscenza della natura e di luoghi, delle persone e delle cose, della morte e della vita.\\nTuttavia c'\\u00e8 anche da dire il contrario, che in una situazione di grande violenza e di guerra, la scienza si \\u00e8 trasformata in una scienza.\\nIn questo momento il mondo intero \\u00e8 diviso tra uomini e donne, cio\\u00e8, tra uomini e donne, in\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5186585211195052,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 246.790508181986,\n  \"tokens_per_second_per_sequence\": 246.790508181986\n}\n",
+  "stderr": ""
+ }
+]

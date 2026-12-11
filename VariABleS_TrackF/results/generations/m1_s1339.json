@@ -1,0 +1,56 @@
+[
+ {
+  "id": "it_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Roma \\u00e8 la capitale d'Italia ed \\u00e8 famosa in tutto il mondo per\",\n  \"continuations\": [\n    \" la sua architettura. La citt\\u00e0 d'Italia \\u00e8 uno dei capoluoghi pi\\u00f9 grandi d'Europa e ha dato il nome alla citt\\u00e0. Roma \\u00e8 una citt\\u00e0 conosciuta per i suoi monumenti. Roma \\u00e8 famosa per la sua gente, per le sue ville e per le sue bellezze architettoniche.\\nLe citt\\u00e0 che vengono conosciute come Roma sono: Roma\\n\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5197146111167967,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 246.28901566755115,\n  \"tokens_per_second_per_sequence\": 246.28901566755115\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_recipe",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Per preparare una buona carbonara servono pochi ingredienti:\",\n  \"continuations\": [\n    \" fiocchi di avena, zucchero di canna, acqua, succo e un pizzico di sale. La carbonara con zucchero di canna \\u00e8 una preparazione sfiziosa e leggera per una colazione o una merenda.\\nPuoi utilizzare la carbonara con zucchero di canna anche a fine passo per una colazione o una merenda. Con il lievito madre puoi ottenere una crema morbida e cremosa, perfetta per \"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5296941408887506,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 241.64888776234983,\n  \"tokens_per_second_per_sequence\": 241.64888776234983\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_news",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per\",\n  \"continuations\": [\n    \" svolgere una serata di ballo a favore delle donne che si trovano nella loro condizione. A Milano, nell'ambito del Patti Award, la citt\\u00e0 di Milano \\u00e8 stata premiata per la qualit\\u00e0 e l'innovazione delle proposte per migliorare le condizioni di vita di donne di ogni et\\u00e0, dai giovani alla loro famiglia. I partecipanti hanno partecipato alle\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5800577369518578,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 220.6676884832646,\n  \"tokens_per_second_per_sequence\": 220.6676884832646\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"C'era una volta, in un piccolo paese di montagna, una vecchia donna che\",\n  \"continuations\": [\n    \" sosteneva che il lavoro non avrebbe mai avuto fine.\\nQuell'uomo, che per anni aveva fatto il mestiere di guardia, era andato dai suoi genitori a cercare di sopravvivere. E quella notte, in una piccola villa vicino, si trattava di una donna dalle mani tagliate, con la testa rovente e gli occhi spunti. Era una vera e propria scapp\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5240203109569848,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 244.26534110145806,\n  \"tokens_per_second_per_sequence\": 244.26534110145806\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_science",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"L'acqua bolle a cento gradi al livello del mare perch\\u00e9\",\n  \"continuations\": [\n    \" cade fuori dal fondo della bocca. Questo \\u00e8 un problema che va risolto. Il giudice ha chiesto all'Uefa di far accertare il presidente del Cile, Raul Castro, perch\\u00e9 \\\"non sono ancora sicuro se il giudice cileiano vuole accertare se Castro ha pagato il prezzo sulla carta\\\".\\nL'accusa \\u00e8 che Castro abbia \\\"fondato la mia carriera come\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5279741762205958,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 242.43609965219133,\n  \"tokens_per_second_per_sequence\": 242.43609965219133\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Rome is the capital of Italy and is famous all over the world for\",\n  \"continuations\": [\n    \" its vibrant underground economy. The city is also famous for its unique blend of art and design, which is the precursors of the modern urban design. Roma is also known for its unique blend of culture and identity that is the precursors of modern urban design. The city is also known for its vibrant underground economy. The city is known for its vibrant underground economy, which is the precursors of modern urban design.\\nIt is known as Rome for its vibrant underground economy\\nIt is known as Rome for its vibrant underground economy\\nIt is known as Rome for its vibrant underground economy\\nRomania\\nRomania, il pi\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.522271417081356,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 245.08329541622416,\n  \"tokens_per_second_per_sequence\": 245.08329541622416\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Once upon a time, in a small mountain village, an old woman who\",\n  \"continuations\": [\n    \" wanted to write and write a book was a lot of night air. And she decided that she needed to write it, and she wanted to write, but she couldn\\u2019t find the right way to say, she did a very long word to her like and then she decided to write her words. As a writer, you may have some questions about this kind of writing. Here is what you need to do.\\nThe world today is full of new ways to write. Today, we need to write more writing.\\nThe world today has vast new ways to write. Today, we need to write more writing.\\nThere are many different ways to write\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5196476639248431,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 246.32074554753066,\n  \"tokens_per_second_per_sequence\": 246.32074554753066\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"The most important discovery was\",\n  \"continuations\": [\n    \" found on a large collection of dinosaur fossil found in an area within the Great Wall of the U.K., in England, and the discovery was made after an international team of paleontologists who worked with the team of paleontologists of the National Trust of Ireland had been unable to find the fossil. The new discovery was made in an area within the Great Wall of the U.K., in England, and the discovery was made by the paleontologists from the National Trust of Ireland.\\nThe new discovery was made in an area within the Great Wall of the U.K., in England, and the team was able to find an una consistent number of dinosaur\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5214308630675077,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 245.47837319600376,\n  \"tokens_per_second_per_sequence\": 245.47837319600376\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"La scoperta pi\\u00f9 importante fu\",\n  \"continuations\": [\n    \" da Sergio Marchese ai tempi della sua famiglia. Nasce da una storia di amore. Una storia di dolore.\\nNasce nel 1972 da un sogno di una signora che la sua famiglia portava in giro. Era una bella ragazza e non poteva dimenticarsi dei suoi amici pi\\u00f9 stretti.\\nUn giorno in cui la sognava una donna, ma anche di una bella ragaz\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.53846873389557,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 237.71110919287685,\n  \"tokens_per_second_per_sequence\": 237.71110919287685\n}\n",
+  "stderr": ""
+ }
+]
