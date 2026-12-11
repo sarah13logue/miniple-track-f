@@ -3,22 +3,41 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 11 Dec 2026, morning (Sarah: all six runs and their evaluations done)
+**Last updated:** 11 Dec 2026, afternoon (Sarah: all GPU work done, box destroyed, open tasks listed below)
 
 ## Pick up here
 
 1. Get the latest code: `git pull && git submodule update --init` (first time: clone with `--recurse-submodules`, see the top-level README).
 2. Read `fixed_context.md` (rules), then this file, then `data_research.md` (the Italian data findings).
 3. Check the tests still pass: `python -m unittest discover -s VariABleS_TrackF/tests` from the repo root.
-4. **The proposal is written (10 Dec, Sarah); group review pending (task 38): read `submission/PROPOSAL.md`** or the summary below before running anything;
-   the runs must follow it. Data is built (`data/italian_v1/`, not in git). Before any M2 run, do task 28 (replay slice).
-   **Everyone (Vittorio, Alessandra, Bozhidar): review the proposal before M1 starts (planned 11 Dec) and record it.**
-   Read `submission/PROPOSAL.md` in full, then in `planning/TASKS.md` row 38 move your name from "Still to review" to
-   "Reviewed: … (date)" and push (`git commit -am "TASKS: #38 reviewed (Name)"`). If you want something changed, say so in
-   the group chat first: the success criteria (75% / 90% thresholds) must be fixed before any M1 run. Task 38 is done
-   when all four names are under "Reviewed".
-5. **Everyone:** the report and slide drafts are `VariABleS_TrackF/submission/REPORT.md` and `SLIDES.md`. Put your name on the
-   `Owners:` line of the sections you will write (several names are fine); find open gaps with `grep -n TODO` on either file.
+4. **All GPU work is done (11 Dec); no GPU is rented.** Training, evaluation and the snapshot curve are in git under
+   `results/` (ledger rows 18–32). Checkpoints: the six `final.pt` on Sarah's Mac, all 57 on the group Drive folder
+   `MiniPLE_TrackF` (check with `results/checkpoints_sha256.txt`). Per-question samples: two `.tgz` archives on the same Drive.
+   What is left is analysis and writing; nothing needs to be re-run.
+5. **Open tasks (11 Dec); pick one without an owner, put your name in `TASKS.md` and push:**
+
+   | # | Task | Owner | Waits on | Still to do |
+   |---|---|---|---|---|
+   | 38 | Proposal review | Alessandra, Bozhidar | | Both review `submission/PROPOSAL.md`, then move your name to "Reviewed" in `TASKS.md` row 38 |
+   | 67 | Statistics | Vittorio | | Paired standard errors and the 75% / 90% ratios with confidence intervals, from `results/ce/` |
+   | 56 | Final checkpoints | Sarah | | Loading instructions; decide how to hand them in |
+   | 49 | Label the generated texts | | | Label every output in `results/generations/` |
+   | 30 | Tokens-per-word plot (F5) | | | Plot Italian vs English from the task 29 stats |
+   | 51 | Benchmark bar chart (F4) | | | Run `plot_runs.py` on the final results and make the chart |
+   | 52 | Tables T1–T5 | | 49, 67 | Build all five tables |
+   | 53 | Interpretation and limitations | | 51, 52 | Write it |
+   | 54 | Report | | 53 | Fill in the draft `submission/REPORT.md` |
+   | 55 | `result.json` | | 52 | Fill in from the course template |
+   | 58 | Slides (about 8 min, 17 Dec) | | 51, 52 | Fill in the outline in `submission/SLIDES.md` |
+   | 59 | Demo | | 49 | One evaluation command and one failure case |
+   | 61 | AI use | | | Paste the course's guideline wording; acknowledgement section in the report |
+   | 60 | Reproducibility check (documentation only) | | 54–57 | README and report list every command, version and seed; add matplotlib to the README setup |
+   | 62 | Submit (29 Dec) | | everything | Confirm the channel and format, then submit |
+
+   Task 44 (extra replay shares) was dropped on 11 Dec (Sarah). Report and slide drafts: put your name on the `Owners:` line
+   of the sections you will write; find gaps with `grep -n TODO`.
+6. Git (11 Dec): `main` is the only live branch. `italian-eval` is the closed PR #1 (replaced by PR #2), nothing to merge;
+   `task32-33-benchmarks-adeco` is merged (PR #2).
 
 ## Status at a glance
 
