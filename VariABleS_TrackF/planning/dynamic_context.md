@@ -35,8 +35,8 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   English benchmarks follow: HellaSwag acc_norm 39.1 / 31.0–31.3 / 35.7, ARC-E 58.4 / 40.3–41.5 / 52.9–54.0 (M0 / M1 / M2).
   Italian: MultiBLiMP 55.5 → ~91 (M1) / ~90 (M2); Evalita FAQ stays at chance (25–27%) for every model.
 - **Done 11 Dec:** M1 and M2 ×3 (tasks 42, 43); M0 baselines (36); checks 64, 65, 66, 69, 70; Italian evaluator fixed twice
-  (task YAMLs next to `utils.py`, `f25038b`; Evalita FAQ pin `c78458f`, `850a91e`). Open for Alessandra (task 32): ITA-Bench
-  HellaSwag scores 9,998 of 10,007 questions and PIQA 1,713 of 1,830: explain before the final evaluation.
+  (task YAMLs next to `utils.py`, `f25038b`; Evalita FAQ pin `c78458f`, `850a91e`). ITA-Bench row counts (9,998 / 1,713) are the
+  full pinned validation splits; `expected_n` corrected (task 32).
 - **Done 10 Dec:** proposal written (Sarah, tasks 37, 40, 41); prompts frozen (35); Italian benchmark set agreed (31) and
   PR #2 merged (evaluators, tasks 32–33); PR #1 closed; decisions LR 0.3×, 500M tokens, warmup 25M / decay 125M, 3 seeds per
   arm, €30 ceiling; code: per-seed data shuffle (`shuffle_italian_train.py`), snapshots at the schedule boundaries, peak
@@ -236,7 +236,7 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
 
 1. Done 10–11 Dec: setup, checks, M1 and M2 ×3, benchmarks and generations (ledger L18–L30). The M2 replay build and run
    commands are in L24–L27 and `/root/m2.sh` on the box.
-2. Alessandra (task 32): explain the ITA-Bench row counts (9,998 / 10,007 and 1,713 / 1,830) before the final evaluation.
+2. Done 11 Dec: ITA-Bench row counts explained (full pinned splits), task 68 snapshot benchmarks running on the box.
 3. Done 11 Dec: final evaluation once (L31): Italian test M0 4.215, M1 2.037, M2 2.085; English (all 2,441) M0 2.820,
    M1 3.813, M2 3.025 (seed means). Sarah: destroy instance 65121585 once the Drive copy is confirmed.
 4. Statistics (task 67, paired SEs and CIs from the per-sequence values in `results/ce/`), figures and tables, then `REPORT.md` and `SLIDES.md`

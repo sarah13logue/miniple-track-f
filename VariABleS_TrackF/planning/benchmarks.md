@@ -7,8 +7,8 @@
 | Family | Exact task | Dataset / split | Expected n | Primary metric | Also report | Chance |
 |---|---|---|---:|---|---|---:|
 | MultiBLiMP Italian | `multiblimp_ita` | `jumelet/multiblimp`, config `ita`, split `train` | 2,999 | `acc_norm` | `acc` | 50% |
-| HellaSwag (ITA-Bench Italian) | `itabench_hellaswag_it-it` | `sapienzanlp/hellaswag_italian`, config `all`, split `validation` | 10,007 | `acc_norm` | `acc` | 25% |
-| PIQA (ITA-Bench Italian) | `itabench_piqa_it-it` | `sapienzanlp/piqa_italian`, default config, split `validation` | 1,830 | `acc_norm` | `acc` | 50% |
+| HellaSwag (ITA-Bench Italian) | `itabench_hellaswag_it-it` | `sapienzanlp/hellaswag_italian`, config `all`, split `validation` | 9,998 | `acc_norm` | `acc` | 25% |
+| PIQA (ITA-Bench Italian) | `itabench_piqa_it-it` | `sapienzanlp/piqa_italian`, default config, split `validation` | 1,713 | `acc_norm` | `acc` | 50% |
 | Evalita FAQ prompt 1 | `evalita-mp_faq_prompt-1` | `evalitahf/faq`, split `test_1` | 401 | `acc` | — | 25% |
 | Evalita FAQ prompt 2 | `evalita-mp_faq_prompt-2` | same | 401 | `acc` | — | 25% |
 | Evalita FAQ prompt 5 | `evalita-mp_faq_prompt-5` | same | 401 | `acc` | — | 25% |
@@ -45,8 +45,8 @@ Short Hugging Face revision prefixes are resolved to one unique full commit SHA 
 | Source | Dataset / code | Pin | Split and notes |
 |---|---|---|---|
 | MultiBLiMP | `jumelet/multiblimp` | dataset commit prefix `de923ef` | built-in course-pinned `multiblimp_ita`; `test_split` is named `train` in the YAML |
-| ITA-Bench HellaSwag | `sapienzanlp/hellaswag_italian` | dataset commit `3677daa0f839db629f3f28fd59042970f6f6687c` | config `all`, validation; 10,007 Italian items; MIT dataset licence |
-| ITA-Bench PIQA | `sapienzanlp/piqa_italian` | dataset commit prefix `6751d4e` | default config, validation; 1,830 Italian items; AFL-3.0 dataset licence |
+| ITA-Bench HellaSwag | `sapienzanlp/hellaswag_italian` | dataset commit `3677daa0f839db629f3f28fd59042970f6f6687c` | config `all`, validation; 9,998 Italian items (validation rows at this commit, counted 11 Dec); MIT dataset licence |
+| ITA-Bench PIQA | `sapienzanlp/piqa_italian` | dataset commit prefix `6751d4e` | default config, validation; 1,713 Italian items (validation rows at this commit, counted 11 Dec); AFL-3.0 dataset licence |
 | Evalita FAQ | `evalitahf/faq` | dataset commit `c78458ff3e660c06db8175550183cbe3febc39ae` | `test_1`, 401 questions; CC-BY-NC-SA-4.0 dataset licence |
 | ITA-Bench task code | `SapienzaNLP/ita-bench` | commit `9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9` | Italian HellaSwag/PIQA task YAMLs and `utils.py` copied under `src/eval_tasks/ita_bench/`; Apache-2.0 code licence and included `LICENSE`/`NOTICE.md` |
 | Evaluation harness | `EleutherAI/lm-evaluation-harness` | course-pinned commit `d6de81643928d653435c431bae19945d41d32520` | MultiBLiMP, Evalita FAQ and course task definitions |

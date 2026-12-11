@@ -131,8 +131,8 @@ revisions, model scoring and aggregate metrics are unchanged.
 | Family / task | Primary metric | Secondary metric | n | Chance | M0 | M1 | M2 |
 |---|---|---|---:|---:|---:|---:|---:|
 | MultiBLiMP-ita | acc_norm | acc | 2,999 | 50% | [TODO #36] | [TODO #48] | [TODO #48] |
-| ITA-Bench HellaSwag-ita | acc_norm | acc | 10,007 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
-| ITA-Bench PIQA-ita | acc_norm | acc | 1,830 | 50% | [TODO #36] | [TODO #48] | [TODO #48] |
+| ITA-Bench HellaSwag-ita | acc_norm | acc | 9,998 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
+| ITA-Bench PIQA-ita | acc_norm | acc | 1,713 | 50% | [TODO #36] | [TODO #48] | [TODO #48] |
 | Evalita FAQ prompt 1 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
 | Evalita FAQ prompt 2 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
 | Evalita FAQ prompt 5 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
