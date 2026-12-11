@@ -241,6 +241,8 @@ The full, detailed list with owners and status is `TASKS.md`; this is the short 
    M1 3.813, M2 3.025 (seed means). Instance 65121585 destroyed 11 Dec after a full check; no GPU rented now.
 4. Statistics (task 67, paired SEs and CIs from the per-sequence values in `results/ce/`), figures and tables, then `REPORT.md` and `SLIDES.md`
    (talk about 8 min) and the demo.
+5. Before submission, task 60: a documentation check only, nothing is re-run. Check that the README and the report's Reproduction
+   section give every command, version and seed (`docs/DELIVERABLES.md`, 20% of the grade). Known gap: matplotlib missing from the README setup.
 
 ## Open questions
 
