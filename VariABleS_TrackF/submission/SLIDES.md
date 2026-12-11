@@ -50,7 +50,7 @@ Owners:
 
 ## 5. Main result (T1)
 
-Owners:
+Owners: Vittorio
 
 [TODO #52: T1 with Italian test CE / bits per byte, English CE / bits per byte, Δ vs M0, GPU-hours.]
 
@@ -74,12 +74,12 @@ Owners:
 
 ## 9. One failure case (T4)
 
-Owners:
+Owners: Vittorio
 
 [TODO #49: one generation from `prompts.json` (fixed prompt, settings and seed) showing a typical error, M0 vs M1 vs M2.]
 
 ## 10. What we can and cannot claim
 
-Owners:
+Owners: Vittorio
 
 [TODO #53: supported conclusion; limitations (one seed, near-chance benchmarks, translated tasks); total cost [TODO #57]; next experiment.]

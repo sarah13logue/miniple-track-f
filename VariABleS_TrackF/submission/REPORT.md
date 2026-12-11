@@ -105,7 +105,7 @@ python VariABleS_TrackF/src/eval_english_benchmarks.py --checkpoint <checkpoint.
 
 ## Results
 
-Owners:
+Owners: Vittorio
 
 ### T1: main results
 
@@ -179,14 +179,14 @@ for Italian elision (*l'acqua*). This is why Italian and English are compared in
 
 ## Interpretation
 
-Owners:
+Owners: Vittorio
 
 [TODO #53: what the evidence supports and what it does not. Size of the effects relative to evaluation noise. Could the learning
 rate, the data slice, or the single seed explain the result? One representative failure case.]
 
 ## Cost and limitations
 
-Owners:
+Owners: Vittorio
 
 - Total GPU-hours and cost, including failed pilots: about 22.2 GPU-hours and about 6.37 USD (estimate from hourly rates, storage not included; ledger footer). Inherited pretraining: 50B English tokens (not ours).
 - Three seeds per configuration (1337, 1338, 1339): enough for a rough spread, not a precise one. Only one replay share (20%) was tried.
@@ -214,6 +214,6 @@ References
 
 ## Acknowledgement of AI use
 
-Owners:
+Owners: Vittorio
 
 [TODO #61: summary of `AI_USE_LOG.md` in the wording the course's AI guideline requires (#5).]

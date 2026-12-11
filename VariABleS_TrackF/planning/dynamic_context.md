@@ -21,16 +21,16 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
    | 38 | Proposal review | Alessandra, Bozhidar | | Both review `submission/PROPOSAL.md`, then move your name to "Reviewed" in `TASKS.md` row 38 |
    | 67 | Statistics | Vittorio | | ✅ done 11 Dec: `results/statistics/ce_scorecard.md` (both hypotheses supported) |
    | 56 | Final checkpoints | Sarah | | Loading instructions; decide how to hand them in |
-   | 49 | Label the generated texts | | | Label every output in `results/generations/` |
+   | 49 | Label the generated texts | Vittorio | | Label every output in `results/generations/` |
    | 30 | Tokens-per-word plot (F5) | | | Plot Italian vs English from the task 29 stats |
    | 51 | Benchmark bar chart (F4) | | | Run `plot_runs.py` on the final results and make the chart |
-   | 52 | Tables T1–T5 | | 49 | Build all five tables; the CE numbers and criteria are in `results/statistics/ce_stats.json` |
-   | 53 | Interpretation and limitations | | 51, 52 | Write it |
+   | 52 | Tables T1–T5 | Vittorio | 49 | Build all five tables; the CE numbers and criteria are in `results/statistics/ce_stats.json` |
+   | 53 | Interpretation and limitations | Vittorio | 51, 52 | Write it |
    | 54 | Report | | 53 | Fill in the draft `submission/REPORT.md` |
-   | 55 | `result.json` | | 52 | Fill in from the course template |
+   | 55 | `result.json` | Vittorio | 52 | Fill in from the course template |
    | 58 | Slides (about 8 min, 17 Dec) | | 51, 52 | Fill in the outline in `submission/SLIDES.md` |
    | 59 | Demo | | 49 | One evaluation command and one failure case |
-   | 61 | AI use | | | Paste the course's guideline wording; acknowledgement section in the report |
+   | 61 | AI use | Vittorio | | Paste the course's guideline wording; acknowledgement section in the report |
    | 60 | Reproducibility check (documentation only) | | 54–57 | README and report list every command, version and seed; add matplotlib to the README setup |
    | 62 | Submit (29 Dec) | | everything | Confirm the channel and format, then submit |
 
