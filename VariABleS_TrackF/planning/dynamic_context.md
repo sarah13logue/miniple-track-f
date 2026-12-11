@@ -3,7 +3,7 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 11 Dec 2026, afternoon (Sarah: all GPU work done, box destroyed, open tasks listed below)
+**Last updated:** 11 Dec 2026, afternoon (Sarah: all GPU work done, box destroyed, open tasks listed below); evening: task 67 (Vittorio)
 
 ## Pick up here
 
@@ -19,12 +19,12 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
    | # | Task | Owner | Waits on | Still to do |
    |---|---|---|---|---|
    | 38 | Proposal review | Alessandra, Bozhidar | | Both review `submission/PROPOSAL.md`, then move your name to "Reviewed" in `TASKS.md` row 38 |
-   | 67 | Statistics | Vittorio | | Paired standard errors and the 75% / 90% ratios with confidence intervals, from `results/ce/` |
+   | 67 | Statistics | Vittorio | | ✅ done 11 Dec: `results/statistics/ce_scorecard.md` (both hypotheses supported) |
    | 56 | Final checkpoints | Sarah | | Loading instructions; decide how to hand them in |
    | 49 | Label the generated texts | | | Label every output in `results/generations/` |
    | 30 | Tokens-per-word plot (F5) | | | Plot Italian vs English from the task 29 stats |
    | 51 | Benchmark bar chart (F4) | | | Run `plot_runs.py` on the final results and make the chart |
-   | 52 | Tables T1–T5 | | 49, 67 | Build all five tables |
+   | 52 | Tables T1–T5 | | 49 | Build all five tables; the CE numbers and criteria are in `results/statistics/ce_stats.json` |
    | 53 | Interpretation and limitations | | 51, 52 | Write it |
    | 54 | Report | | 53 | Fill in the draft `submission/REPORT.md` |
    | 55 | `result.json` | | 52 | Fill in from the course template |
@@ -53,6 +53,11 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
   So M2's English rise is ~21% of M1's (threshold ≤ 75%) and M2 keeps ~98% of M1's Italian gain (threshold ≥ 90%).
   English benchmarks follow: HellaSwag acc_norm 39.1 / 31.0–31.3 / 35.7, ARC-E 58.4 / 40.3–41.5 / 52.9–54.0 (M0 / M1 / M2).
   Italian: MultiBLiMP 55.5 → ~91 (M1) / ~90 (M2); Evalita FAQ stays at chance (25–27%) for every model.
+- **Final CE statistics (task 67, Vittorio, 11 Dec; `results/statistics/ce_scorecard.md`):** overall hypothesis supported
+  (Italian test CE 4.215 → 2.037, English 2.820 → 3.813 on all 2,441 sequences, all seeds agree). Replay hypothesis supported:
+  M2 is 0.788 ± 0.005 below M1 on English (every seed pair), keeps 0.206 of M1's English rise (95% CI 0.204–0.209; ≤ 0.75)
+  and 0.978 of its Italian gain (≥ 0.90); same on the 2,313 sequences not used for the LR choice. Italian cost of replay
+  +0.048 ± 0.001 nats. Course protocol: M1 3.798, M2 3.006 vs the 3B model's 3.008.
 - **Done 11 Dec:** M1 and M2 ×3 (tasks 42, 43); M0 baselines (36); checks 64, 65, 66, 69, 70; Italian evaluator fixed twice; final evaluation (45, 46); snapshot benchmark curve (68, ledger 32)
   (task YAMLs next to `utils.py`, `f25038b`; Evalita FAQ pin `c78458f`, `850a91e`). ITA-Bench row counts (9,998 / 1,713) are the
   full pinned validation splits; `expected_n` corrected (task 32).
