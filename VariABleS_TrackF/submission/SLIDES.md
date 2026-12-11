@@ -29,7 +29,7 @@ Owners:
 
 ## 3. Why Italian is expensive for this tokenizer (T3, measured)
 
-Owners:
+Owners:Bozhidar
 
 | | Italian | English |
 |---|---:|---:|
@@ -56,13 +56,13 @@ Owners: Vittorio
 
 ## 6. The trade-off (F1) and learning curves (F2)
 
-Owners:
+Owners:Bozhidar
 
 [TODO #50: F1 English CE vs Italian dev CE with paths through snapshots; F2 curves, warmup and cooldown marked.]
 
 ## 7. Benchmarks (F4)
 
-Owners:
+Owners:Bozhidar
 
 [TODO #51: English and Italian benchmark bars, chance line, error bars (state ±1 SE or 95% CI).]
 
