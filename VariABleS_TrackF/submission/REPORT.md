@@ -188,8 +188,8 @@ rate, the data slice, or the single seed explain the result? One representative 
 
 Owners:
 
-- Total GPU-hours and cost, including failed pilots: [TODO #57, from the ledger]. Inherited pretraining: 50B English tokens (not ours).
-- One seed per configuration: results are preliminary in the sense of the course protocol. [TODO #44 if a second seed is run]
+- Total GPU-hours and cost, including failed pilots: about 22.2 GPU-hours and about 6.37 USD (estimate from hourly rates, storage not included; ledger footer). Inherited pretraining: 50B English tokens (not ours).
+- Three seeds per configuration (1337, 1338, 1339): enough for a rough spread, not a precise one. Only one replay share (20%) was tried.
 - Italian benchmarks are mostly translations of English tasks; scores near chance are expected for a 146M model.
 - 78–79% of dev/test documents share a website with train data (whole documents never shared).
 - [TODO #53: further limitations; one next experiment that would resolve the largest uncertainty.]
