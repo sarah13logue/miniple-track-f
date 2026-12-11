@@ -12,3 +12,4 @@ __pycache__/
 *.part
 /VariABleS_TrackF/results/*/*_samples/
 /VariABleS_TrackF/results/snapshot_benchmarks/*/*_samples/
+/VariABleS_TrackF/planning/whatsapp_chat/
