@@ -1,0 +1,129 @@
+SMOKE TEST ONLY: do not report these limited scores.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/39905 [00:00<?, ? examples/s]Generating train split:  73%|███████▎  | 29000/39905 [00:00<00:00, 286041.40 examples/s]Generating train split: 100%|██████████| 39905/39905 [00:00<00:00, 290763.09 examples/s]
+Generating test split:   0%|          | 0/10003 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 10003/10003 [00:00<00:00, 313989.74 examples/s]
+Generating validation split:   0%|          | 0/10042 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 10042/10042 [00:00<00:00, 323166.05 examples/s]
+Map:   0%|          | 0/39905 [00:00<?, ? examples/s]Map:   3%|▎         | 1000/39905 [00:00<00:04, 8631.57 examples/s]Map:   5%|▌         | 2000/39905 [00:00<00:04, 9041.86 examples/s]Map:   8%|▊         | 3000/39905 [00:00<00:04, 9161.87 examples/s]Map:  10%|█         | 4000/39905 [00:00<00:03, 9185.34 examples/s]Map:  13%|█▎        | 5000/39905 [00:00<00:03, 9233.60 examples/s]Map:  15%|█▌        | 6000/39905 [00:00<00:03, 9278.33 examples/s]Map:  18%|█▊        | 7000/39905 [00:00<00:03, 9291.65 examples/s]Map:  20%|██        | 8000/39905 [00:00<00:03, 9147.84 examples/s]Map:  23%|██▎       | 9000/39905 [00:00<00:03, 9188.10 examples/s]Map:  25%|██▌       | 10000/39905 [00:01<00:03, 9239.52 examples/s]Map:  28%|██▊       | 11000/39905 [00:01<00:03, 9286.79 examples/s]Map:  30%|███       | 12000/39905 [00:01<00:05, 5310.90 examples/s]Map:  33%|███▎      | 13000/39905 [00:01<00:04, 6090.27 examples/s]Map:  35%|███▌      | 14000/39905 [00:01<00:03, 6796.33 examples/s]Map:  38%|███▊      | 15000/39905 [00:01<00:03, 7315.85 examples/s]Map:  40%|███▉      | 15960/39905 [00:01<00:03, 7860.46 examples/s]Map:  43%|████▎     | 17082/39905 [00:02<00:02, 7729.42 examples/s]Map:  45%|████▌     | 18000/39905 [00:02<00:02, 7876.31 examples/s]Map:  48%|████▊     | 18987/39905 [00:02<00:02, 8378.89 examples/s]Map:  50%|█████     | 20082/39905 [00:02<00:02, 7993.04 examples/s]Map:  53%|█████▎    | 21000/39905 [00:02<00:02, 8111.95 examples/s]Map:  55%|█████▌    | 21982/39905 [00:02<00:02, 8552.77 examples/s]Map:  58%|█████▊    | 23133/39905 [00:02<00:02, 8234.63 examples/s]Map:  60%|██████    | 24000/39905 [00:02<00:01, 8163.09 examples/s]Map:  63%|██████▎   | 24965/39905 [00:03<00:01, 8550.05 examples/s]Map:  65%|██████▌   | 26095/39905 [00:03<00:01, 8181.70 examples/s]Map:  68%|██████▊   | 27000/39905 [00:03<00:01, 8245.44 examples/s]Map:  70%|███████   | 27965/39905 [00:03<00:01, 8612.73 examples/s]Map:  73%|███████▎  | 29071/39905 [00:03<00:01, 8161.74 examples/s]Map:  75%|███████▌  | 30023/39905 [00:03<00:01, 5017.16 examples/s]Map:  78%|███████▊  | 30947/39905 [00:04<00:01, 5764.20 examples/s]Map:  80%|███████▉  | 31755/39905 [00:04<00:01, 6230.06 examples/s]Map:  82%|████████▏ | 32577/39905 [00:04<00:01, 6673.90 examples/s]Map:  84%|████████▍ | 33496/39905 [00:04<00:00, 7113.47 examples/s]Map:  86%|████████▌ | 34317/39905 [00:04<00:00, 7387.97 examples/s]Map:  88%|████████▊ | 35145/39905 [00:04<00:00, 7622.01 examples/s]Map:  90%|█████████ | 36000/39905 [00:04<00:00, 7664.97 examples/s]Map:  93%|█████████▎| 36982/39905 [00:04<00:00, 8257.97 examples/s]Map:  96%|█████████▌| 38139/39905 [00:04<00:00, 8052.18 examples/s]Map:  98%|█████████▊| 39000/39905 [00:05<00:00, 8010.34 examples/s]Map: 100%|██████████| 39905/39905 [00:05<00:00, 8129.64 examples/s]Map: 100%|██████████| 39905/39905 [00:05<00:00, 7752.92 examples/s]
+Map:   0%|          | 0/10042 [00:00<?, ? examples/s]Map:  10%|▉         | 1000/10042 [00:00<00:01, 8606.84 examples/s]Map:  20%|█▉        | 2000/10042 [00:00<00:00, 9093.30 examples/s]Map:  30%|██▉       | 3000/10042 [00:00<00:00, 9000.59 examples/s]Map:  40%|███▉      | 4000/10042 [00:00<00:00, 8793.68 examples/s]Map:  50%|████▉     | 4999/10042 [00:00<00:00, 9186.49 examples/s]Map:  60%|██████    | 6064/10042 [00:00<00:00, 8316.58 examples/s]Map:  70%|██████▉   | 7000/10042 [00:00<00:00, 8405.96 examples/s]Map:  80%|███████▉  | 7990/10042 [00:00<00:00, 8826.05 examples/s]Map:  90%|████████▉ | 9000/10042 [00:01<00:00, 4672.46 examples/s]Map:  99%|█████████▉| 9980/10042 [00:01<00:00, 5558.25 examples/s]Map: 100%|██████████| 10042/10042 [00:01<00:00, 6795.54 examples/s]
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 16113 examples [00:00, 918344.66 examples/s]
+Generating validation split: 0 examples [00:00, ? examples/s]Generating validation split: 1838 examples [00:00, 396295.21 examples/s]
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 3084 examples [00:00, 593277.69 examples/s]
+Generating train split:   0%|          | 0/2251 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 2251/2251 [00:00<00:00, 260035.76 examples/s]
+Generating test split:   0%|          | 0/2376 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2376/2376 [00:00<00:00, 291180.90 examples/s]
+Generating validation split:   0%|          | 0/570 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 570/570 [00:00<00:00, 154063.23 examples/s]
+Generating train split:   0%|          | 0/1119 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1119/1119 [00:00<00:00, 179295.80 examples/s]
+Generating test split:   0%|          | 0/1172 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1172/1172 [00:00<00:00, 221219.76 examples/s]
+Generating validation split:   0%|          | 0/299 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 299/299 [00:00<00:00, 97194.21 examples/s]
+Overwriting default num_fewshot of hellaswag from None to 0
+Overwriting default num_fewshot of piqa from None to 0
+Overwriting default num_fewshot of arc_easy from None to 0
+Overwriting default num_fewshot of arc_challenge from None to 0
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 1040.56it/s]
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 620.88it/s]
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 432.39it/s]
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 416.96it/s]
+Tokenizing inputs:   0%|          | 0/70 [00:00<?, ?it/s]Tokenizing inputs: 100%|██████████| 70/70 [00:00<00:00, 7308.79it/s]
+Scoring choices:   0%|          | 0/5 [00:00<?, ?it/s]Scoring choices:  20%|██        | 1/5 [00:00<00:01,  2.06it/s]Scoring choices:  80%|████████  | 4/5 [00:00<00:00,  7.13it/s]Scoring choices: 100%|██████████| 5/5 [00:00<00:00,  7.06it/s]
+fatal: detected dubious ownership in repository at '/root/miniple-track-f'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /root/miniple-track-f
+{
+  "checkpoint": "/root/miniple-track-f/miniple-challenge_original/baselines/50b/final_l3_mix.pt",
+  "checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+  "step": 305175,
+  "zero_shot": true,
+  "fewshot": 0,
+  "limit": 5,
+  "batch_size": 16,
+  "seeds": {
+    "random_seed": 0,
+    "numpy_random_seed": 1234,
+    "torch_random_seed": 1234,
+    "fewshot_random_seed": 1234
+  },
+  "course_evaluator": "miniple-challenge_original/scripts/evaluate.py",
+  "course_evaluator_scoring": "unchanged; only log_samples=True is added",
+  "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+  "dataset_revisions": {
+    "Rowan/hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "baber/piqa": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+    "allenai/ai2_arc": "210d026faf9955653af8916fad021475a3f00453"
+  },
+  "truncated_requests": 0,
+  "tasks": {
+    "hellaswag": {
+      "benchmark_family": "hellaswag",
+      "language": "en",
+      "dataset": "Rowan/hellaswag",
+      "dataset_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "sample_len": 5,
+      "saved_rows": 5,
+      "metrics": {
+        "name": "hellaswag",
+        "alias": "hellaswag",
+        "sample_len": 5,
+        "acc,none": 0.4,
+        "acc_stderr,none": 0.24494897427831783,
+        "acc_norm,none": 0.4,
+        "acc_norm_stderr,none": 0.24494897427831783
+      },
+      "samples_file": "/root/logs/smoke_en_samples/hellaswag.jsonl"
+    },
+    "piqa": {
+      "benchmark_family": "piqa",
+      "language": "en",
+      "dataset": "baber/piqa",
+      "dataset_revision": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+      "sample_len": 5,
+      "saved_rows": 5,
+      "metrics": {
+        "name": "piqa",
+        "alias": "piqa",
+        "sample_len": 5,
+        "acc,none": 0.4,
+        "acc_stderr,none": 0.24494897427831783,
+        "acc_norm,none": 0.6,
+        "acc_norm_stderr,none": 0.24494897427831783
+      },
+      "samples_file": "/root/logs/smoke_en_samples/piqa.jsonl"
+    },
+    "arc_easy": {
+      "benchmark_family": "arc",
+      "language": "en",
+      "dataset": "allenai/ai2_arc",
+      "dataset_revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sample_len": 5,
+      "saved_rows": 5,
+      "metrics": {
+        "name": "arc_easy",
+        "alias": "arc_easy",
+        "sample_len": 5,
+        "acc,none": 0.0,
+        "acc_stderr,none": 0.0,
+        "acc_norm,none": 0.4,
+        "acc_norm_stderr,none": 0.24494897427831783
+      },
+      "samples_file": "/root/logs/smoke_en_samples/arc_easy.jsonl"
+    },
+    "arc_challenge": {
+      "benchmark_family": "arc",
+      "language": "en",
+      "dataset": "allenai/ai2_arc",
+      "dataset_revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sample_len": 5,
+      "saved_rows": 5,
+      "metrics": {
+        "name": "arc_challenge",
+        "alias": "arc_challenge",
+        "sample_len": 5,
+        "acc,none": 0.2,
+        "acc_stderr,none": 0.2,
+        "acc_norm,none": 0.0,
+        "acc_norm_stderr,none": 0.0
+      },
+      "samples_file": "/root/logs/smoke_en_samples/arc_challenge.jsonl"
+    }
+  },
+  "sample_dir": "/root/logs/smoke_en_samples"
+}

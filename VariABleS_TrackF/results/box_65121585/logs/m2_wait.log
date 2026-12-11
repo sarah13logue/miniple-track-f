@@ -1,0 +1,14 @@
+2026-12-10T22:49:08Z 8 M2 seeds (task 43)
+2026-12-10T22:49:08Z M2 seed 1337 start
+2026-12-11T00:44:24Z M2 seed 1337 done: {"time_unix": 1796949862.3894951, "event": "complete", "step": 3051, "tokens": 499875840, "italian_tokens": 399933440, "english_tokens": 99942400, "checkpoint": "VariABleS_TrackF/runs/m2_s1337/final.pt", "checkpoint_sha256": "95cd53ef9409bcdd3e9aef4f9bec09b96fd1e8124597a71bea38cb32c35d667b", "wall_c
+2026-12-11T00:44:24Z M2 seed 1338 start
+2026-12-11T02:39:40Z M2 seed 1338 done: {"time_unix": 1796956778.8993077, "event": "complete", "step": 3051, "tokens": 499875840, "italian_tokens": 399933440, "english_tokens": 99942400, "checkpoint": "VariABleS_TrackF/runs/m2_s1338/final.pt", "checkpoint_sha256": "34e640cec7608335d143f9f37d503e0c53897f49f119c70c1c95626277f14a77", "wall_c
+2026-12-11T02:39:41Z M2 seed 1339 start
+2026-12-11T04:35:20Z M2 seed 1339 done: {"time_unix": 1796963718.469573, "event": "complete", "step": 3051, "tokens": 499875840, "italian_tokens": 399933440, "english_tokens": 99942400, "checkpoint": "VariABleS_TrackF/runs/m2_s1339/final.pt", "checkpoint_sha256": "a8682568eabfb4124faa763083ff8f159ed61e9ac2580b29c8d8217cb9d5fa7f", "wall_cl
+2026-12-11T04:35:20Z M2 ALL DONE
+2026-12-11T04:35:20Z 9 evaluations: Italian reruns, then M2
+2026-12-11T04:35:52Z Italian evaluator smoke test FAILED again: skipping Italian benchmarks
+2026-12-11T04:43:38Z evaluations m2_s1337 finished
+2026-12-11T04:51:23Z evaluations m2_s1338 finished
+2026-12-11T04:59:07Z evaluations m2_s1339 finished
+2026-12-11T04:59:07Z EVERYTHING DONE

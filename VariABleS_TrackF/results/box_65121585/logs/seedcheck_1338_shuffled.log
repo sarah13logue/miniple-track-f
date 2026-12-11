@@ -1,0 +1,27 @@
+optimizer muon: 87,736,320 parameters; peak_lr=0.00024; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.00018; decay=0.0
+{
+  "tokens_per_step": 163840,
+  "total_steps": 50,
+  "warmup_steps": 10,
+  "decay_start_step": 40,
+  "decay_steps": 10,
+  "total_scheduled_tokens": 8192000,
+  "italian_tokens": 8192000,
+  "english_tokens": 0,
+  "lr": 0.00018,
+  "muon_lr": 0.00024,
+  "dtype": "torch.bfloat16",
+  "sampled_softmax": "off"
+}
+  eval @ step 0: Italian dev CE 4.1607 | English CE 2.7996
+  eval @ step 7: Italian dev CE 3.9157 | English CE 2.8124
+step 10/50 | loss 4.0775 | lr x1.000 | it 1.6M en 0.0M
+  eval @ step 13: Italian dev CE 3.6712 | English CE 2.8731
+step 20/50 | loss 3.6787 | lr x1.000 | it 3.3M en 0.0M
+step 30/50 | loss 3.4580 | lr x1.000 | it 4.9M en 0.0M
+  eval @ step 31: Italian dev CE 3.3247 | English CE 2.9827
+step 40/50 | loss 3.3072 | lr x1.000 | it 6.6M en 0.0M
+step 50/50 | loss 3.2299 | lr x0.000 | it 8.2M en 0.0M
+  eval @ step 50: Italian dev CE 3.1623 | English CE 3.0289
+saved /root/miniple-track-f/VariABleS_TrackF/runs/seedcheck_1338_shuffled/final.pt

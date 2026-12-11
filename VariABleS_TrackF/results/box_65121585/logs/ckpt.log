@@ -1,0 +1,8 @@
+Downloading 50b checkpoint (1.41 GB)
+  5%
+  10%
+  14%
+  19%
+  24%
+ckpt exit 143
+ckpt exit 0 (parallel aria2c download, verified by verify_artifacts.py)

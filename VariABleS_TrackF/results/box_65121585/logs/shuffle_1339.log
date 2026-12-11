@@ -1,0 +1,9 @@
+{
+ "out_dir": "/root/miniple-track-f/VariABleS_TrackF/data/italian_v1_s1339",
+ "seed": 1339,
+ "method": "numpy default_rng(seed).permutation over whole training documents",
+ "documents": 691591,
+ "from_dir": "/root/miniple-track-f/VariABleS_TrackF/data/italian_v1",
+ "from_train_sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d",
+ "train_sha256": "1d4e399403155e7d82695829c2adba54cceba3c0a10237ce099a9e17a678f198"
+}

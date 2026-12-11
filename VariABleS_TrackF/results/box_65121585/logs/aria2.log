@@ -1,0 +1,124 @@
+
+12/10 15:42:31 [[1;32mNOTICE[0m] Downloading 1 item(s)
+
+12/10 15:42:32 [[1;32mNOTICE[0m] CUID#7 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A31%3A46Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A31%3A37Z&ske=2026-12-10T16%3A31%3A46Z&sks=b&skv=2018-11-09&sig=3U%2FLeBAFakLx1XJlydqPKMXJUXagj1cNC1XqX5hYxyI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDk1MiwibmJmIjoxNzk2OTE3MzUyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.-wjXNGxvcqKESfqwLYNc0yXdJpZxobwV8c9Cl0QdUBc&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+[#560fe2 0B/0B CN:1 DL:0B]
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#8 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#21 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#9 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#10 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#11 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+[#560fe2 224KiB/1.3GiB(0%) CN:16 DL:1.8MiB ETA:11m46s]
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#15 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#17 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#19 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#12 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#13 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#14 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#20 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#18 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#22 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;32mNOTICE[0m] CUID#16 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+
+12/10 15:42:46 [[1;31mERROR[0m] CUID#18 - Download aborted. URI=https://github.com/spindro/miniple-challenge/releases/download/v1.1.0/miniple-50b.pt
+Exception: [AbstractCommand.cc:351] errorCode=29 URI=https://release-assets.githubusercontent.com/github-production-release-asset/1452094370/3e3be60a-a031-4e76-bf5d-ab7e78195c46?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-10T16%3A33%3A25Z&rscd=attachment%3B+filename%3Dminiple-50b.pt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-10T15%3A32%3A28Z&ske=2026-12-10T16%3A33%3A25Z&sks=b&skv=2018-11-09&sig=zJjB1YceCUSr5e1%2Be0bHXGLo9RRW1gv7Y3xTrWCOIuA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjkyMDkyOCwibmJmIjoxNzk2OTE3MzI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8Ic-si2fa7OhjMSRRdKL1ByWtZ0o9yaljFsMXBxe3iM&response-content-disposition=attachment%3B%20filename%3Dminiple-50b.pt&response-content-type=application%2Foctet-stream
+  -> [HttpSkipResponseCommand.cc:231] errorCode=29 The response status is not successful. status=503
+[#560fe2 43MiB/1.3GiB(3%) CN:15 DL:38MiB ETA:33s]
+[#560fe2 76MiB/1.3GiB(5%) CN:15 DL:36MiB ETA:35s]
+[#560fe2 92MiB/1.3GiB(6%) CN:15 DL:29MiB ETA:42s]
+[#560fe2 100MiB/1.3GiB(7%) CN:15 DL:24MiB ETA:50s]
+[#560fe2 102MiB/1.3GiB(7%) CN:15 DL:19MiB ETA:1m3s]
+[#560fe2 122MiB/1.3GiB(9%) CN:15 DL:19MiB ETA:1m1s]
+[#560fe2 132MiB/1.3GiB(9%) CN:15 DL:17MiB ETA:1m7s]
+[#560fe2 132MiB/1.3GiB(9%) CN:15 DL:15MiB ETA:1m15s]
+[#560fe2 176MiB/1.3GiB(13%) CN:15 DL:18MiB ETA:1m1s]
+[#560fe2 197MiB/1.3GiB(14%) CN:15 DL:17MiB ETA:1m6s]
+[#560fe2 216MiB/1.3GiB(16%) CN:15 DL:15MiB ETA:1m13s]
+[#560fe2 260MiB/1.3GiB(19%) CN:15 DL:18MiB ETA:59s]
+[#560fe2 291MiB/1.3GiB(21%) CN:15 DL:20MiB ETA:50s]
+[#560fe2 339MiB/1.3GiB(25%) CN:15 DL:26MiB ETA:38s]
+[#560fe2 371MiB/1.3GiB(27%) CN:15 DL:27MiB ETA:35s]
+[#560fe2 387MiB/1.3GiB(28%) CN:15 DL:31MiB ETA:30s]
+[#560fe2 389MiB/1.3GiB(29%) CN:15 DL:28MiB ETA:33s]
+[#560fe2 401MiB/1.3GiB(29%) CN:15 DL:26MiB ETA:35s]
+[#560fe2 413MiB/1.3GiB(30%) CN:15 DL:23MiB ETA:38s]
+[#560fe2 425MiB/1.3GiB(31%) CN:15 DL:23MiB ETA:39s]
+[#560fe2 428MiB/1.3GiB(31%) CN:15 DL:18MiB ETA:49s]
+[#560fe2 471MiB/1.3GiB(35%) CN:15 DL:19MiB ETA:44s]
+[#560fe2 534MiB/1.3GiB(39%) CN:15 DL:22MiB ETA:36s]
+[#560fe2 591MiB/1.3GiB(44%) CN:15 DL:23MiB ETA:31s]
+[#560fe2 624MiB/1.3GiB(46%) CN:15 DL:25MiB ETA:28s]
+[#560fe2 673MiB/1.3GiB(50%) CN:15 DL:30MiB ETA:21s]
+[#560fe2 713MiB/1.3GiB(53%) CN:15 DL:33MiB ETA:18s]
+[#560fe2 768MiB/1.3GiB(57%) CN:15 DL:38MiB ETA:14s]
+[#560fe2 829MiB/1.3GiB(61%) CN:15 DL:43MiB ETA:11s]
+[#560fe2 882MiB/1.3GiB(65%) CN:15 DL:49MiB ETA:9s]
+[#560fe2 921MiB/1.3GiB(68%) CN:15 DL:49MiB ETA:8s]
+[#560fe2 0.9GiB/1.3GiB(69%) CN:15 DL:44MiB ETA:9s]
+[#560fe2 0.9GiB/1.3GiB(70%) CN:15 DL:41MiB ETA:9s]
+[#560fe2 0.9GiB/1.3GiB(74%) CN:15 DL:42MiB ETA:7s]
+[#560fe2 1.0GiB/1.3GiB(79%) CN:15 DL:43MiB ETA:6s]
+[#560fe2 1.0GiB/1.3GiB(81%) CN:15 DL:42MiB ETA:5s]
+[#560fe2 1.1GiB/1.3GiB(85%) CN:15 DL:41MiB ETA:4s]
+[#560fe2 1.1GiB/1.3GiB(88%) CN:15 DL:40MiB ETA:3s]
+[#560fe2 1.1GiB/1.3GiB(90%) CN:15 DL:37MiB ETA:3s]
+[#560fe2 1.2GiB/1.3GiB(92%) CN:12 DL:34MiB ETA:2s]
+[#560fe2 1.2GiB/1.3GiB(92%) CN:12 DL:34MiB ETA:2s]
+[#560fe2 1.2GiB/1.3GiB(94%) CN:10 DL:35MiB ETA:2s]
+[#560fe2 1.2GiB/1.3GiB(96%) CN:8 DL:34MiB ETA:1s]
+[#560fe2 1.2GiB/1.3GiB(98%) CN:5 DL:31MiB]
+ *** Download Progress Summary as of Thu Dec 10 15:43:31 2026 *** 
+===============================================================================
+[#560fe2 1.2GiB/1.3GiB(98%) CN:3 DL:24MiB]
+FILE: /root/dl/miniple-50b.pt
+-------------------------------------------------------------------------------
+
+[#560fe2 1.2GiB/1.3GiB(98%) CN:3 DL:24MiB]
+[#560fe2 1.2GiB/1.3GiB(98%) CN:3 DL:15MiB ETA:1s]
+[#560fe2 1.2GiB/1.3GiB(98%) CN:3 DL:12MiB ETA:1s]
+[#560fe2 1.2GiB/1.3GiB(98%) CN:3 DL:9.7MiB ETA:1s]
+[#560fe2 1.2GiB/1.3GiB(98%) CN:3 DL:9.2MiB ETA:1s]
+[#560fe2 1.2GiB/1.3GiB(99%) CN:3 DL:7.0MiB ETA:1s]
+[#560fe2 1.3GiB/1.3GiB(99%) CN:2 DL:4.0MiB ETA:1s]
+[#560fe2 1.3GiB/1.3GiB(99%) CN:2 DL:1.5MiB ETA:3s]
+[#560fe2 1.3GiB/1.3GiB(99%) CN:2 DL:1.7MiB ETA:3s]
+[#560fe2 1.3GiB/1.3GiB(99%) CN:2 DL:1.7MiB ETA:2s]
+[#560fe2 1.3GiB/1.3GiB(99%) CN:1 DL:1.5MiB ETA:2s]
+[#560fe2 1.3GiB/1.3GiB(99%) CN:1 DL:1.3MiB ETA:2s]
+
+12/10 15:43:44 [[1;32mNOTICE[0m] Download complete: /root/dl/miniple-50b.pt
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+560fe2|OK  |    22MiB/s|/root/dl/miniple-50b.pt
+
+Status Legend:
+(OK):download completed.

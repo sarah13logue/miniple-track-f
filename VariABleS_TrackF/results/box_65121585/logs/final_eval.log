@@ -1,0 +1,12 @@
+2026-12-11T09:15:38Z 11 final evaluation (tasks 45, 46)
+test.bin sha256 OK 298bff5a3772
+2026-12-11T09:20:40Z final eval m0 done: Italian test 4.2152 | English all 2.82 | English 128 course 2.7996
+M0 course CE 2.799645945429802
+2026-12-11T09:20:40Z M0 gate OK
+2026-12-11T09:25:41Z final eval m1_s1337 done: Italian test 2.0368 | English all 3.8039 | English 128 course 3.7875
+2026-12-11T09:30:40Z final eval m1_s1338 done: Italian test 2.036 | English all 3.8104 | English 128 course 3.7961
+2026-12-11T09:35:41Z final eval m1_s1339 done: Italian test 2.0374 | English all 3.8244 | English 128 course 3.8089
+2026-12-11T09:40:39Z final eval m2_s1337 done: Italian test 2.0847 | English all 3.0244 | English 128 course 3.0066
+2026-12-11T09:45:37Z final eval m2_s1338 done: Italian test 2.0843 | English all 3.0248 | English 128 course 3.0057
+2026-12-11T09:50:34Z final eval m2_s1339 done: Italian test 2.0846 | English all 3.025 | English 128 course 3.006
+2026-12-11T09:50:34Z FINAL EVAL DONE

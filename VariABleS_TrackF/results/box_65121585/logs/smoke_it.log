@@ -1,0 +1,41 @@
+SMOKE TEST ONLY: do not report limited scores.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Using the latest cached version of the dataset since sapienzanlp/hellaswag_italian couldn't be found on the Hugging Face Hub
+Found the latest cached dataset configuration 'all' at /workspace/.hf_home/datasets/sapienzanlp___hellaswag_italian/all/0.0.0/10038db5c00a2d40acdba29a2d9e0813f1a6869d (last modified on Thu Dec 10 22:38:35 2026).
+Traceback (most recent call last):
+  File "/root/miniple-track-f/VariABleS_TrackF/src/eval_italian_benchmarks.py", line 479, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/root/miniple-track-f/VariABleS_TrackF/src/eval_italian_benchmarks.py", line 474, in main
+    run_evaluation(args)
+  File "/root/miniple-track-f/VariABleS_TrackF/src/eval_italian_benchmarks.py", line 379, in run_evaluation
+    result = simple_evaluate(
+             ^^^^^^^^^^^^^^^^
+  File "/root/miniple-track-f/miniple-challenge_original/.venv/lib/python3.12/site-packages/lm_eval/utils.py", line 580, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniple-track-f/miniple-challenge_original/.venv/lib/python3.12/site-packages/lm_eval/evaluator.py", line 302, in simple_evaluate
+    loaded = task_manager.load(tasks)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniple-track-f/miniple-challenge_original/.venv/lib/python3.12/site-packages/lm_eval/tasks/manager.py", line 208, in load
+    obj = self._load_spec(spec) if not isinstance(spec, (Task, Group)) else spec  # type:ignore[invalid-argument-type]
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniple-track-f/miniple-challenge_original/.venv/lib/python3.12/site-packages/lm_eval/tasks/manager.py", line 170, in _load_spec
+    return self._factory.build(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniple-track-f/miniple-challenge_original/.venv/lib/python3.12/site-packages/lm_eval/tasks/_factory.py", line 61, in build
+    return self._build_task(entry, overrides)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniple-track-f/miniple-challenge_original/.venv/lib/python3.12/site-packages/lm_eval/tasks/_factory.py", line 81, in _build_task
+    obj = ConfigurableTask(config=cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniple-track-f/miniple-challenge_original/.venv/lib/python3.12/site-packages/lm_eval/api/task.py", line 786, in __init__
+    if (_fs_docs := self.fewshot_docs()) is not None:
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniple-track-f/miniple-challenge_original/.venv/lib/python3.12/site-packages/lm_eval/api/task.py", line 910, in fewshot_docs
+    return self.dataset[split]
+           ~~~~~~~~~~~~^^^^^^^
+  File "/root/miniple-track-f/miniple-challenge_original/.venv/lib/python3.12/site-packages/datasets/dataset_dict.py", line 92, in __getitem__
+    return super().__getitem__(k)
+           ^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'dev_1'

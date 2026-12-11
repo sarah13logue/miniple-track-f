@@ -1,0 +1,16 @@
+{
+ "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m1_s1338/final.pt",
+ "checkpoint_sha256": "a7895241d1c2fb94f2b6929474da9ff4cec943a1c30d6f93ab43d8470da2161e",
+ "data": "/root/miniple-track-f/miniple-challenge_original/baselines/validation/val_l2.bin",
+ "data_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+ "sequences": 2441,
+ "sequence_length": 2048,
+ "tokens_scored": 4999168,
+ "ce": 3.8103835989050765,
+ "ce_se": 0.007946902945570525,
+ "perplexity": 45.16776184755746,
+ "bits_per_byte": 1.1789709711685465,
+ "device": "cuda",
+ "dtype": "torch.bfloat16",
+ "torch_version": "2.8.0+cu128"
+}

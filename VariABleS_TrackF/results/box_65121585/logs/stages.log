@@ -1,0 +1,60 @@
+2026-12-10T15:41:09Z 0 waiting for setup
+2026-12-10T16:09:09Z 1 environment record (task 69)
+2026-12-10T16:09:09Z 2 eval_ce check on M0 (task 64)
+eval_ce M0 English 128: 2.799484864808619
+2026-12-10T16:09:31Z 3 seed copies (task 66)
+2026-12-10T16:10:09Z 4 data-order evidence (task 70)
+2026-12-10T16:10:17Z 5 seed check (task 65)
+seed check: {'same_data_max_abs_diff': 0.0024621725082396573, 'shuffled_max_abs_diff': 0.02211396694183332, 'steps': [10, 20, 30, 40, 50]}
+2026-12-10T16:24:43Z 6 M1 seeds (task 42)
+2026-12-10T16:24:43Z M1 seed 1337 start
+2026-12-10T18:20:11Z M1 seed 1337 done: {"time_unix": 1796926809.698842, "event": "complete", "step": 3051, "tokens": 499875840, "italian_tokens": 499875840, "english_tokens": 0, "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m1_s1337/final.pt", "checkpoint_sha256": "0411ab6ae58201541c0dc60440e32a4ce4278ba7b66b7a7249386e11c08e
+2026-12-10T18:20:11Z M1 seed 1338 start
+2026-12-10T20:15:39Z M1 seed 1338 done: {"time_unix": 1796933737.2245317, "event": "complete", "step": 3051, "tokens": 499875840, "italian_tokens": 499875840, "english_tokens": 0, "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m1_s1338/final.pt", "checkpoint_sha256": "a7895241d1c2fb94f2b6929474da9ff4cec943a1c30d6f93ab43d8470da
+2026-12-10T20:15:39Z M1 seed 1339 start
+2026-12-10T22:11:02Z M1 seed 1339 done: {"time_unix": 1796940660.546683, "event": "complete", "step": 3051, "tokens": 499875840, "italian_tokens": 499875840, "english_tokens": 0, "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m1_s1339/final.pt", "checkpoint_sha256": "f914ea9754a2f21ed7ad6b7a0c33c0b21f54ad8c7fce9d1e9435a689285e
+2026-12-10T22:11:02Z 7 overnight evaluations (non-blocking): M0 then M1 benchmarks and generations
+2026-12-10T22:11:25Z Italian evaluator smoke test FAILED
+2026-12-10T22:12:37Z English evaluator smoke test OK
+2026-12-10T22:17:08Z Italian benchmarks m0 failed
+2026-12-10T22:23:44Z evaluations m0 finished
+2026-12-10T22:28:23Z Italian benchmarks m1_s1337 failed
+2026-12-10T22:32:05Z evaluations m1_s1337 finished
+2026-12-10T22:36:36Z Italian benchmarks m1_s1338 failed
+2026-12-10T22:40:14Z evaluations m1_s1338 finished
+2026-12-10T22:45:03Z Italian benchmarks m1_s1339 failed
+2026-12-10T22:48:35Z evaluations m1_s1339 finished
+2026-12-10T22:48:35Z ALL DONE
+2026-12-10T22:49:08Z 8 M2 seeds (task 43)
+2026-12-10T22:49:08Z M2 seed 1337 start
+2026-12-11T00:44:24Z M2 seed 1337 done: {"time_unix": 1796949862.3894951, "event": "complete", "step": 3051, "tokens": 499875840, "italian_tokens": 399933440, "english_tokens": 99942400, "checkpoint": "VariABleS_TrackF/runs/m2_s1337/final.pt", "checkpoint_sha256": "95cd53ef9409bcdd3e9aef4f9bec09b96fd1e8124597a71bea38cb32c35d667b", "wall_c
+2026-12-11T00:44:24Z M2 seed 1338 start
+2026-12-11T02:39:40Z M2 seed 1338 done: {"time_unix": 1796956778.8993077, "event": "complete", "step": 3051, "tokens": 499875840, "italian_tokens": 399933440, "english_tokens": 99942400, "checkpoint": "VariABleS_TrackF/runs/m2_s1338/final.pt", "checkpoint_sha256": "34e640cec7608335d143f9f37d503e0c53897f49f119c70c1c95626277f14a77", "wall_c
+2026-12-11T02:39:41Z M2 seed 1339 start
+2026-12-11T04:35:20Z M2 seed 1339 done: {"time_unix": 1796963718.469573, "event": "complete", "step": 3051, "tokens": 499875840, "italian_tokens": 399933440, "english_tokens": 99942400, "checkpoint": "VariABleS_TrackF/runs/m2_s1339/final.pt", "checkpoint_sha256": "a8682568eabfb4124faa763083ff8f159ed61e9ac2580b29c8d8217cb9d5fa7f", "wall_cl
+2026-12-11T04:35:20Z M2 ALL DONE
+2026-12-11T04:35:20Z 9 evaluations: Italian reruns, then M2
+2026-12-11T04:35:52Z Italian evaluator smoke test FAILED again: skipping Italian benchmarks
+2026-12-11T04:43:38Z evaluations m2_s1337 finished
+2026-12-11T04:51:23Z evaluations m2_s1338 finished
+2026-12-11T04:59:07Z evaluations m2_s1339 finished
+2026-12-11T04:59:07Z EVERYTHING DONE
+2026-12-11T08:09:13Z 10 Italian benchmarks, all models (FAQ pin fixed)
+2026-12-11T08:13:33Z Italian benchmarks m0 OK
+2026-12-11T08:18:20Z Italian benchmarks m1_s1337 OK
+2026-12-11T08:22:30Z Italian benchmarks m1_s1338 OK
+2026-12-11T08:26:37Z Italian benchmarks m1_s1339 OK
+2026-12-11T08:30:42Z Italian benchmarks m2_s1337 OK
+2026-12-11T08:34:51Z Italian benchmarks m2_s1338 OK
+2026-12-11T08:38:57Z Italian benchmarks m2_s1339 OK
+2026-12-11T08:38:57Z ITALIAN DONE
+2026-12-11T09:15:38Z 11 final evaluation (tasks 45, 46)
+2026-12-11T09:20:40Z final eval m0 done: Italian test 4.2152 | English all 2.82 | English 128 course 2.7996
+2026-12-11T09:20:40Z M0 gate OK
+2026-12-11T09:25:41Z final eval m1_s1337 done: Italian test 2.0368 | English all 3.8039 | English 128 course 3.7875
+2026-12-11T09:30:40Z final eval m1_s1338 done: Italian test 2.036 | English all 3.8104 | English 128 course 3.7961
+2026-12-11T09:35:41Z final eval m1_s1339 done: Italian test 2.0374 | English all 3.8244 | English 128 course 3.8089
+2026-12-11T09:40:39Z final eval m2_s1337 done: Italian test 2.0847 | English all 3.0244 | English 128 course 3.0066
+2026-12-11T09:45:37Z final eval m2_s1338 done: Italian test 2.0843 | English all 3.0248 | English 128 course 3.0057
+2026-12-11T09:50:34Z final eval m2_s1339 done: Italian test 2.0846 | English all 3.025 | English 128 course 3.006
+2026-12-11T09:50:34Z FINAL EVAL DONE
