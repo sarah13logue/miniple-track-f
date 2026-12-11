@@ -29,7 +29,7 @@ Owners:
 
 ## Method
 
-Owners:
+Owners:Bozhidar
 
 ### Models compared
 
@@ -83,7 +83,7 @@ Code: `VariABleS_TrackF/src/continue_pretraining.py`, reusing the course trainer
 
 ## Reproduction
 
-Owners:
+Owners:Bozhidar
 
 ```bash
 git clone --recurse-submodules https://github.com/sarah13logue/miniple-track-f.git && cd miniple-track-f
