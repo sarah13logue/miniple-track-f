@@ -93,6 +93,32 @@ Code: `VariABleS_TrackF/src/continue_pretraining.py`, reusing the course trainer
   mean, not a pooled n. See `planning/benchmarks.md` and `src/eval_italian_benchmarks.py`.
 - **Generations** from fixed prompts ([TODO #35: `prompts.json`]) to label typical errors.
 
+### T2: setup and lineage
+
+<!-- table:T2 -->
+**Data**
+
+| Data | Source | Processing | Documents | Tokens | Used for | SHA256 |
+|---|---|---|---:|---:|---|---|
+| Italian train | FineWeb-2 `ita_Latn` (`HuggingFaceFW/fineweb-2`), revision `af9c133`: 700 row groups of a seed-1337 permutation, 700,000 documents | exact deduplication (0 removed), no other filter; shuffled with seed 1337, split as whole documents | 691,591 | 831,386,968 | M1 and M2, seed 1337: the first 499,875,840 (M1) or 399,933,440 (M2) tokens | `745588a3cc53…` |
+| Italian train, seeds 1338 and 1339 | the same documents | reshuffled as whole documents with the seed | 691,591 | 831,386,968 | M1 and M2 with that seed, same lengths | `f7f7a5b4661a…` / `1d4e39940315…` |
+| Italian dev | the same slice | whole documents | 4,259 | 5,002,252 | evaluation during training: the first 128 × 2,048 tokens | `6349fd931e60…` |
+| Italian test | the same slice | whole documents | 4,150 | 5,000,106 | final evaluation, once: 2,441 × 2,048 tokens | `298bff5a3772…` |
+| English replay (M2) | course 3B English corpus (`data-3b-v1`): `decay_l2`, `decay_l3_qa`, `decay_l3_style` (`138786abc20a…` / `1c50faaeecd7…` / `4781f76e3726…`) | read from the start; dropped: documents that copy a validation document or share a 50-token run with one (684 / 92 / 3) | — | 60,000,017 / 30,000,402 / 30,000,045; each M2 run reads 49,971,200 / 24,985,600 / 24,985,600 | M2, every seed (the same slice) | `5c065796274e…` / `a15e1877d31f…` / `0e0e1b0e7bbf…` |
+| English validation | course, frozen (`val_l2.bin`) | unchanged | — | 5,000,001 | English CE: the first 128 × 2,048 tokens (course protocol, comparable with the 3B reference) and all 2,441 sequences | `cd9b0e5cbf20…` |
+| Tokenizer | course, frozen; vocabulary 32,768 | — | — | — | every file and model above | `78025606dd6a…` |
+
+**Models**
+
+| Model | Starts from | Training data | Tokens (IT / EN) | Updates | Final checkpoint SHA256 (seeds 1337 / 1338 / 1339) | Ledger |
+|---|---|---|---:|---:|---|---|
+| M0 | supplied by the course: `final_l3_mix.pt`, 146,496,016 parameters, 49,999,872,000 English tokens (305,175 updates) | — | — | — | `957249a427b3…` | L6, L7 |
+| M1 | M0's weights only: new optimizer state, schedule and data order | Italian train in the seed's order | 499,875,840 / 0 | 3,051 | `0411ab6ae582…` / `a7895241d1c2…` / `f914ea9754a2…` | L21–L23 |
+| M2 | as M1 | the first 399,933,440 Italian tokens of the same order as M1 (SHA256 `aeac43e0dcc5…` / `f5bca200b8fc…` / `57d64b2f0bcd…`), plus 2,440 of the 12,204 micro-batches from the English replay files, cycled `decay_l2`, `decay_l3_qa`, `decay_l2`, `decay_l3_style` | 399,933,440 / 99,942,400 | 3,051 | `95cd53ef9409…` / `34e640cec760…` / `a8682568eabf…` | L25–L27 |
+
+Common to the six runs (from each run's `metrics.jsonl`): batches of 20 sequences × 4 accumulation steps × 2,048 tokens = 163,840 tokens per update; 3,051 updates: warmup over 153 updates (25,000,000 tokens), constant until update 2,289, then linear decay to zero over 762 updates (125,000,000 tokens). Peak learning rates: AdamW 1.8e-4, Muon 2.4e-4 (0.3× the original ones, chosen in the pilots); weight decay 0.1, AdamW betas 0.9 and 0.95, gradient clipping 1.0, Muon momentum 0.95; bfloat16, `torch.compile`. Evaluation every 8,192,000 tokens on the first 128 sequences of the Italian dev and English validation sets. Hardware: NVIDIA GeForce RTX 3090; PyTorch 2.8.0+cu128, FlashAttention 2.8.3.post1, Liger 0.8.4; peak GPU memory reserved 19.52 GiB. Code: `82cb25c` (+ `f4ff0e7` replay scripts), as recorded in the ledger; the copy on the GPU machine was not a git checkout, so `metrics.jsonl` logs the revision as `unknown`. Data manifests: `results/italian_v1/`, `results/english_replay_noval_metadata.json`, `results/data_order_evidence.json`; every checkpoint hash: `results/checkpoints_sha256.txt`.
+<!-- /table:T2 -->
+
 ## Reproduction
 
 Owners:Bozhidar
@@ -129,8 +155,23 @@ Owners: Vittorio
 | M2, 20% replay (3 seeds) | 399.9M / 99.9M | 2.085 (8.0)<br>[2.084–2.085] | 1.094 | 3.025 (20.6)<br>[3.024–3.025] | 0.936 | 3.006<br>[3.006–3.007] | -2.131 ± 0.013 / +0.205 ± 0.003 | 1.92 ($0.54) |
 | Course 3B model (reference) | 3.0B English, from scratch | — | — | — | — | 3.008 | — | — |
 
-M2 − M1 (the replay test, paired over sequences): Italian +0.048 ± 0.001, English -0.788 ± 0.005. All success criteria and the robustness check: `results/statistics/ce_scorecard.md`. Brackets: range across the three seeds.
+M2 − M1 (the replay test, paired over sequences): Italian +0.048 ± 0.001, English -0.788 ± 0.005. Success criteria: the next table. Brackets: range across the three seeds.
 <!-- /table:T1 -->
+
+### Success criteria (fixed in the proposal before the runs)
+
+<!-- table:criteria -->
+| Criterion | Threshold | Value | Value on the 2,313 English sequences not used to choose the learning rate | Result |
+|---|---|---:|---:|---|
+| M1 vs M0: lower Italian test CE (2,441 sequences) | more than 2 paired SE; every seed lower | -2.178 (SE 0.007) | — | pass |
+| M1 vs M0: higher English CE (all 2,441 sequences) | more than 2 paired SE; every seed higher | +0.993 (SE 0.003) | +0.993 (SE 0.004) | pass |
+| M2 vs M1: lower English CE, seed means | more than 2 paired SE | -0.788 (SE 0.002) | -0.788 (SE 0.002) | pass |
+| M2 vs M1: lower English CE in each seed pair | more than 2 paired SE | 3 of 3 seed pairs | 3 of 3 seed pairs | pass |
+| Share of M1's English rise that M2 keeps | ≤ 0.75 | 0.206 (95% CI 0.204–0.209) | 0.206 (95% CI 0.204–0.209) | pass |
+| Share of M1's Italian gain that M2 keeps | ≥ 0.9 | 0.978 (95% CI 0.978–0.979) | — | pass |
+
+Overall hypothesis (M1 vs M0) supported: yes. Replay hypothesis (M2 vs M1) supported: yes (also on the 2,313 sequences). Italian rows use the whole test set, which no decision used. SE: paired standard error over sequences, after averaging the seeds per sequence; ratio intervals: paired bootstrap (10,000 draws). Per-seed values: `results/statistics/ce_scorecard.md`.
+<!-- /table:criteria -->
 
 ### English retention benchmarks (Task 33; course scoring unchanged)
 
@@ -209,7 +250,7 @@ for Italian elision (*l'acqua*). This is why Italian and English are compared in
 | M2 | Italian (18) | 3 | 8 | 2 | 3 | 2 | 0 | 0 |
 | M2 | English (9) | 4 | 3 | 2 | 0 | 0 | 0 | 1 |
 
-One output per prompt and run (6 Italian and 3 English prompts; M1 and M2 counted over three seeds), one label each from the frozen list in `prompts.json`; rule and per-output notes in `results/generations/labels.json`. Illustrations, not a measurement.
+One output per prompt and run (6 Italian and 3 English prompts; M1 and M2 counted over three seeds), one label each from the frozen list in `prompts.json`; rule and per-output notes in `results/generations/labels.json`. Illustrations, not a measurement. All 63 outputs with their labels: `results/tables/generations_appendix.md`.
 
 Representative outputs (start of the continuation):
 
@@ -231,11 +272,27 @@ rate, the data slice, or the single seed explain the result? One representative 
 
 Owners: Vittorio
 
-- Total GPU-hours and cost, including failed pilots: about 22.2 GPU-hours and about 6.37 USD (estimate from hourly rates, storage not included; ledger footer). Inherited pretraining: 50B English tokens (not ours).
+- Total GPU-hours and cost, including failed pilots: about 22.2 GPU-hours and about 6.37 USD (estimate from hourly rates, storage not included; ledger footer; every run in T5). Inherited pretraining: 50B English tokens (not ours).
 - Three seeds per configuration (1337, 1338, 1339): enough for a rough spread, not a precise one. Only one replay share (20%) was tried.
 - Italian benchmarks are mostly translations of English tasks; scores near chance are expected for a 146M model.
 - 78–79% of dev/test documents share a website with train data (whole documents never shared).
 - [TODO #53: further limitations; one next experiment that would resolve the largest uncertainty.]
+
+### T5: run ledger summary
+
+<!-- table:T5 -->
+| What was run | Ledger rows | Tokens trained (IT / EN) | GPU-hours | Cost (USD) |
+|---|---|---:|---:|---:|
+| **M1**, Italian only (3 seeds) | L21–L23 | 1,499.6M / 0 | 5.76 | 1.63 |
+| **M2**, 20% English replay (3 seeds) | L25–L27 | 1,199.8M / 299.8M | 5.76 | 1.63 |
+| Development runs: smoke run at the original learning rate; learning-rate pilots 1×, 0.3× and 0.1×; seed check | L11–L14, L20 | 154.5M / 0 | 0.84 | 0.26 |
+| Failed attempts: smoke run without `--compile` (out of memory at the first update); first Italian benchmark run (two configuration errors, fixed and run again) | L10, L29 (not timed: L29) | — | <0.02 | <0.01 |
+| Evaluations: M0 checks and benchmarks; benchmarks and generations of every final model; final evaluation (test set, once); benchmarks on training snapshots | L7, L15, L19, L28, L30–L32 (not timed: L19, L28) | — | ~2.79 | ~0.79 |
+| Setup and data preparation on the GPU machines: installs, checkpoint download, data rebuilds, cleaned replay files; one instance rented and stopped unused | L0a, L6, L8, L9, L18, L24 (not timed: L18, L24) | — | ~0.60 | ~0.25 |
+| **Total: rented instance time, idle time included** | ledger totals | 2,853.9M / 299.8M | **~22.2** | **~6.37** |
+
+GPU-hours: wall-clock hours of each job, from `metrics.jsonl` for training runs and from the ledger for the other rows (~ approximate, < at most). Cost: hours × the machine's hourly price ($0.323 for the first GPU, $0.282 for the second); storage and bandwidth not included. The rows count only jobs with a logged time, about 15.8 GPU-hours and 4.56 USD. The total is the rented time from the ledger, so it also covers the rows not timed on their own (L18, L19, L24, L28, L29) and the idle time between stages; on the first GPU several jobs ran in parallel, so their hours overlap. Every completed training run has a single start event in its `metrics.jsonl`: none was interrupted or resumed. Not included: the 50B-token English pretraining of M0 (done by the course) and CPU work on our laptops (Italian data build, overlap checks).
+<!-- /table:T5 -->
 
 ## Artifact index and references
 
