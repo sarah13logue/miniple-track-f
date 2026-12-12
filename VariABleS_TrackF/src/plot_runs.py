@@ -148,12 +148,19 @@ def style(ax, xlabel: str, ylabel: str) -> None:
     ax.tick_params(colors=TEXT_2)
 
 
-def legend(ax, grouped: dict[str, list[Run]], col: dict[str, str], **kw) -> None:
+def legend_below(fig, grouped: dict[str, list[Run]], col: dict[str, str], schedule=None) -> None:
+    """One legend under the panels, so it never covers a curve; names the schedule lines too."""
     handles = [plt.Line2D([], [], color=col[label], linewidth=2.5, label=arm_name(label, members))
                for label, members in grouped.items()]
     if any(len(m) > 1 for m in grouped.values()):
         handles.append(plt.Line2D([], [], color=REF, linewidth=1, alpha=0.6, label="single runs (thin)"))
-    ax.legend(handles=handles, frameon=False, labelcolor=TEXT, **kw)
+    if schedule:
+        handles.append(plt.Line2D([], [], color=REF, linestyle=":", linewidth=1.2,
+                                  label=f"end of warmup (update {schedule[0]:,})"))
+        handles.append(plt.Line2D([], [], color=REF, linestyle="-.", linewidth=1.2,
+                                  label=f"start of cooldown (update {schedule[1]:,})"))
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=min(len(handles), 3),
+               frameon=False, labelcolor=TEXT)
 
 
 def draw_arm_curves(ax, grouped, col, getter, markers: bool) -> None:
@@ -171,16 +178,15 @@ def draw_arm_curves(ax, grouped, col, getter, markers: bool) -> None:
         ax.plot([t / 1e6 for t in mean], list(mean.values()), color=col[label], linewidth=2.5)
 
 
-def mark_schedule(ax, runs: list[Run]) -> bool:
+def mark_schedule(ax, runs: list[Run]) -> tuple[int, int] | None:
+    """Vertical lines at the end of warmup and the start of cooldown; the legend names them (no text over the data)."""
     updates = shared([r.schedule_updates() for r in runs])
     tpu = shared([r.tokens_per_update for r in runs])
     if not updates or not tpu:
-        return False
-    for update, text in ((updates[0], "end of warmup"), (updates[1], "start of cooldown")):
-        ax.axvline(update * tpu / 1e6, color=REF, linestyle=":", linewidth=1)
-        ax.annotate(f"update {update:,}: {text}", (update * tpu / 1e6, 1), xycoords=("data", "axes fraction"),
-                    xytext=(3, -3), textcoords="offset points", va="top", fontsize=7.5, color=TEXT_2, rotation=90)
-    return True
+        return None
+    ax.axvline(updates[0] * tpu / 1e6, color=REF, linestyle=":", linewidth=1.2)
+    ax.axvline(updates[1] * tpu / 1e6, color=REF, linestyle="-.", linewidth=1.2)
+    return updates
 
 
 def protocol(runs: list[Run]) -> str:
@@ -219,9 +225,9 @@ def figure_f1(runs, col, metric, out_dir, title_note) -> list[Path]:
         ax.annotate("English 3B reference (3.008)", (ENGLISH_3B_REFERENCE, 0), xycoords=("data", "axes fraction"),
                     xytext=(4, 4), textcoords="offset points", va="bottom", color=TEXT_2, fontsize=8)
     proto = protocol(runs)
-    style(ax, f"English validation {unit}, {proto}  (lower is better, ←)",
-          f"Italian dev {unit}, {proto}  (lower is better, ↓)")
-    ax.set_title(f"F1 / P3. Italian gain vs English forgetting{title_note}", color=TEXT, loc="left", fontsize=11)
+    style(ax, f"English validation {unit}", f"Italian dev {unit}")
+    ax.set_title(f"F1 / P3. Italian gain vs English forgetting{title_note}\n{proto}; lower is better on both axes",
+                 color=TEXT, loc="left", fontsize=10.5)
     handles = [plt.Line2D([], [], color=col[l], marker="o", linewidth=2, label=l + ("" if len(m) == 1 else f" ({len(m)} runs)"))
                for l, m in grouped.items()]
     ax.legend(handles=handles, frameon=False, labelcolor=TEXT, loc="upper right")
@@ -234,7 +240,7 @@ def figure_f2(runs, col, metric, out_dir, title_note) -> list[Path]:
     grouped = arms(runs)
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharex=True)
     proto = protocol(runs)
-    marked = False
+    marked = None
     for ax, split in zip(axes, SPLITS):
         draw_arm_curves(ax, grouped, col, lambda r, s=split: series(r, s, key), markers=True)
         start = m0_value(runs, split, key)
@@ -255,7 +261,7 @@ def figure_f2(runs, col, metric, out_dir, title_note) -> list[Path]:
             axes[1].axhline(en_start, color=TEXT, linestyle=(0, (1, 3)), linewidth=1)
             axes[1].annotate(f"M0 {en_start:.3f}", (1, en_start), xycoords=("axes fraction", "data"),
                              xytext=(-4, -10), textcoords="offset points", ha="right", fontsize=8, color=TEXT_2)
-    legend(axes[0], grouped, col, loc="lower left")
+    legend_below(fig, grouped, col, schedule=marked)
     note = "" if marked else " (runs differ in schedule: phases not marked)"
     fig.suptitle(f"F2 / P1-P2. Learning curves{title_note}{note}", color=TEXT, x=0.01, ha="left", fontsize=11)
     fig.tight_layout()
@@ -270,14 +276,15 @@ def figure_f3(runs, col, out_dir, title_note) -> list[Path]:
     if has_english:
         panels.append(("loss_english", "English replay micro-batches"))
     fig, axes = plt.subplots(1, len(panels), figsize=(5.5 * len(panels), 4.0), sharex=True, squeeze=False)
+    marked = None
     for ax, (key, name) in zip(axes[0], panels):
         with_data = {label: [r for r in members if train_series(r, key)] for label, members in grouped.items()}
         with_data = {label: members for label, members in with_data.items() if members}
         draw_arm_curves(ax, with_data, col, lambda r, k=key: train_series(r, k), markers=False)
-        mark_schedule(ax, [r for members in with_data.values() for r in members])
+        marked = mark_schedule(ax, [r for members in with_data.values() for r in members]) or marked
         style(ax, "consumed training tokens (millions)", "training loss (nats/token)")
         ax.set_title(name, color=TEXT, loc="left", fontsize=10)
-    legend(axes[0][0], grouped, col, loc="upper right")
+    legend_below(fig, grouped, col, schedule=marked)
     fig.suptitle(f"F3 / P4. Training objective by data type{title_note}"
                  + ("" if has_english else " (no English replay in these runs)"),
                  color=TEXT, x=0.01, ha="left", fontsize=11)
