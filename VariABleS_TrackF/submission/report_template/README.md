@@ -12,6 +12,14 @@ The LaTeX template for the final project report, posted by the TA on Google Clas
 >
 > In the following days we'll share a Google Form for deliverables.
 
+## Another TA tip (not posted on Classroom)
+
+- **Connected Papers** (connectedpapers.com): a web tool that shows, as a graph, how connected or similar papers
+  are. Useful for finding related papers, starting from the ones in the course slides (for example Multi-Token
+  Prediction or SmolLM2). For Track F, natural starting points are the papers we already cite: Ibrahim et al.
+  (2024) on continual pretraining with replay, Penedo et al. (2025) on FineWeb2 and Rust et al. (2021) on
+  tokenizers. (Suggested by the TA outside Classroom; noted by Vittorio, 12 Dec 2026.)
+
 ## What the template asks for
 
 - **Length:** at most 2 pages, references excluded, in the two-column CVPR format (repeated in `sec/1_intro.tex`).
