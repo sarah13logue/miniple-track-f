@@ -1,0 +1,78 @@
+{
+ "script": "VariABleS_TrackF/src/plot_runs.py",
+ "metric": "ce",
+ "inputs": [
+  {
+   "label": "M1",
+   "metrics_file": "VariABleS_TrackF\\results\\runs\\m1_s1337\\metrics.jsonl",
+   "sha256": "87bfe677537fee9c669f0d0b0320af53a2af840d6aa770069dae2162cb42b747",
+   "complete": true,
+   "evaluations": 67
+  },
+  {
+   "label": "M1",
+   "metrics_file": "VariABleS_TrackF\\results\\runs\\m1_s1338\\metrics.jsonl",
+   "sha256": "fc825e850c616e70e07404c1c274269e9f59cea69b82b3f69d1c21a818a65258",
+   "complete": true,
+   "evaluations": 67
+  },
+  {
+   "label": "M1",
+   "metrics_file": "VariABleS_TrackF\\results\\runs\\m1_s1339\\metrics.jsonl",
+   "sha256": "4e88c0ffc74ac488ae82ae563a5eb8702164ee14728a29b74f65784ad03a3166",
+   "complete": true,
+   "evaluations": 67
+  },
+  {
+   "label": "M2",
+   "metrics_file": "VariABleS_TrackF\\results\\runs\\m2_s1337\\metrics.jsonl",
+   "sha256": "54bc8083d19392a381079bcec531e84497bddd2eacd7dc61aa5d5cb1558f467a",
+   "complete": true,
+   "evaluations": 67
+  },
+  {
+   "label": "M2",
+   "metrics_file": "VariABleS_TrackF\\results\\runs\\m2_s1338\\metrics.jsonl",
+   "sha256": "552528d3ab182b513aaf0f9d3cdee255a2fd9de26fa6b8ccba8f599b9e654fdc",
+   "complete": true,
+   "evaluations": 67
+  },
+  {
+   "label": "M2",
+   "metrics_file": "VariABleS_TrackF\\results\\runs\\m2_s1339\\metrics.jsonl",
+   "sha256": "5106be21fbbe08e9832b885a92b2951307c673f87ac3530712fa102fd6840abc",
+   "complete": true,
+   "evaluations": 67
+  }
+ ],
+ "figures": {
+  "F1_P3_tradeoff": {
+   "files": [
+    "F1_P3_tradeoff.png",
+    "F1_P3_tradeoff.svg"
+   ],
+   "data": [
+    "eval_points.csv"
+   ]
+  },
+  "F2_P1_P2_learning_curves": {
+   "files": [
+    "F2_P1_P2_learning_curves.png",
+    "F2_P1_P2_learning_curves.svg"
+   ],
+   "data": [
+    "eval_points.csv",
+    "arm_means.csv"
+   ]
+  },
+  "F3_P4_training_loss_by_language": {
+   "files": [
+    "F3_P4_training_loss_by_language.png",
+    "F3_P4_training_loss_by_language.svg"
+   ],
+   "data": [
+    "train_points.csv"
+   ]
+  }
+ }
+}
