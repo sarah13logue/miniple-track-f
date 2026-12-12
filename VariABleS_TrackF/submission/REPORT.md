@@ -29,7 +29,7 @@ Owners:
 
 ## Method
 
-Owners:Bozhidar
+Owners: Bozhidar, Vittorio (English replay)
 
 ### Models compared
 
@@ -64,7 +64,19 @@ Code: `VariABleS_TrackF/src/continue_pretraining.py`, reusing the course trainer
 
 ### English replay (M2 only)
 
-[TODO #28: files, offsets and share from the course's prepared 3B corpus; check of no overlap with the frozen English validation.]
+- **Source:** the course's prepared 3B English corpus (release `data-3b-v1`; Ultra-FineWeb L2 and Ultra-FineWeb-L3 at the
+  revisions given in `PROPOSAL.md`), its cooldown files `decay_l2`, `decay_l3_qa` and `decay_l3_style`, mixed 50/25/25 like the
+  course's cooldown: the English micro-batches cycle `decay_l2`, `decay_l3_qa`, `decay_l2`, `decay_l3_style`, each file read in
+  order from its start, the same slice for every seed.
+- **Share:** 20% of the tokens: 2,440 of 12,204 micro-batches, 99,942,400 English and 399,933,440 Italian tokens (the first 80%
+  of M1's Italian stream for the same seed).
+- **Overlap with the English validation set (task 28):** the course never splits a document between two files, but the same
+  text can occur twice in the source. The raw slice held exact copies of 31 validation documents (mostly templated web pages),
+  and 177 validation documents shared at least one 50-token passage with it, covering 1.03% of the 262,144 scored English
+  targets (`results/replay_overlap.json`). M2 therefore read cleaned copies (`src/build_clean_replay.py`): every document that
+  copies a validation document or shares a 50-token run with one was dropped (2.6% of the `decay_l2` tokens read, 0.26% of
+  `decay_l3_qa`, under 0.01% of `decay_l3_style`). The cleaned files share no document and no 50-token run with the validation
+  set (`results/replay_overlap_noval.json`); rebuilt on the GPU box, their SHA256s matched (ledger L17, L24).
 
 ### Evaluation
 
@@ -109,42 +121,54 @@ Owners: Vittorio
 
 ### T1: main results
 
-| Model | Training tokens (IT / EN) | Italian test CE | Italian bits/byte | English CE | English bits/byte | ΔCE vs M0 (IT / EN) | GPU-hours |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| M0 (supplied) | 0 / 0 (inherits 50B EN) | [TODO #45] | [TODO #45] | [TODO #15] (supplied: 2.799718) | [TODO #46] | — | 0 |
-| M1 | [TODO #42] | [TODO #45] | [TODO #45] | [TODO #46] | [TODO #46] | [TODO #52] | [TODO #42] |
-| M2 | [TODO #43] | [TODO #45] | [TODO #45] | [TODO #46] | [TODO #46] | [TODO #52] | [TODO #43] |
+<!-- table:T1 -->
+| Model | Training tokens (IT / EN) | Italian test CE (ppl) | Italian bits/byte | English CE, all 2,441 seq. (ppl) | English bits/byte | English CE, course protocol (128 seq.) | ΔCE vs M0, Italian / English (± 2 paired SE) | GPU-hours (cost) per run |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| M0 (supplied 50B) | 0 / 0 (inherits 50B English) | 4.215 (67.7) | 2.213 | 2.820 (16.8) | 0.873 | 2.800 | — | 0 |
+| M1, Italian only (3 seeds) | 499.9M / 0 | 2.037 (7.7)<br>[2.036–2.037] | 1.069 | 3.813 (45.3)<br>[3.804–3.824] | 1.180 | 3.798<br>[3.788–3.809] | -2.178 ± 0.014 / +0.993 ± 0.007 | 1.92 ($0.54) |
+| M2, 20% replay (3 seeds) | 399.9M / 99.9M | 2.085 (8.0)<br>[2.084–2.085] | 1.094 | 3.025 (20.6)<br>[3.024–3.025] | 0.936 | 3.006<br>[3.006–3.007] | -2.131 ± 0.013 / +0.205 ± 0.003 | 1.92 ($0.54) |
+| Course 3B model (reference) | 3.0B English, from scratch | — | — | — | — | 3.008 | — | — |
+
+M2 − M1 (the replay test, paired over sequences): Italian +0.048 ± 0.001, English -0.788 ± 0.005. All success criteria and the robustness check: `results/statistics/ce_scorecard.md`. Brackets: range across the three seeds.
+<!-- /table:T1 -->
 
 ### English retention benchmarks (Task 33; course scoring unchanged)
 
-| Model | HellaSwag acc_norm | PIQA acc | ARC-Easy acc | ARC-Challenge acc_norm |
+<!-- table:english_benchmarks -->
+| Model | HellaSwag acc_norm (n = 10,042; chance 25%) | PIQA acc (n = 1,838; chance 50%) | ARC-Easy acc (n = 2,376; chance 25%) | ARC-Challenge acc_norm (n = 1,172; chance 25%) |
 |---|---:|---:|---:|---:|
-| M0 | 39.07% (n=10,042) | 67.52% (n=1,838) | 58.38% (n=2,376) | 27.90% (n=1,172) |
-| M1 | [TODO #47] | | | |
-| M2 | [TODO #47] | | | |
+| M0 | 39.1 ± 1.0 | 67.5 ± 2.2 | 58.4 ± 2.0 | 27.9 ± 2.6 |
+| M1 | 31.1 ± 0.9<br>[31.0–31.3] | 60.0 ± 2.3<br>[59.6–60.5] | 40.9 ± 2.0<br>[40.3–41.5] | 23.6 ± 2.5<br>[22.8–24.1] |
+| M2 | 35.7 ± 1.0<br>[35.7–35.7] | 65.5 ± 2.2<br>[65.3–65.8] | 53.4 ± 2.0<br>[52.9–54.0] | 26.3 ± 2.6<br>[25.0–27.2] |
+
+Accuracy in %. ± = 2 standard errors of one run; brackets: range across the three seeds of M1 and M2.
+<!-- /table:english_benchmarks -->
 
 Task 33's wrapper adds per-question JSONL logging to the course `scripts/evaluate.py`; the course task definitions, dataset
 revisions, model scoring and aggregate metrics are unchanged.
 
 ### Italian benchmark suite (Task 32)
 
-| Family / task | Primary metric | Secondary metric | n | Chance | M0 | M1 | M2 |
-|---|---|---|---:|---:|---:|---:|---:|
-| MultiBLiMP-ita | acc_norm | acc | 2,999 | 50% | [TODO #36] | [TODO #48] | [TODO #48] |
-| ITA-Bench HellaSwag-ita | acc_norm | acc | 9,998 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
-| ITA-Bench PIQA-ita | acc_norm | acc | 1,713 | 50% | [TODO #36] | [TODO #48] | [TODO #48] |
-| Evalita FAQ prompt 1 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
-| Evalita FAQ prompt 2 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
-| Evalita FAQ prompt 5 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
-| Evalita FAQ prompt 6 | acc | — | 401 | 25% | [TODO #36] | [TODO #48] | [TODO #48] |
+<!-- table:italian_benchmarks -->
+| Benchmark | Metric | n | Chance | M0 | M1 | M2 |
+|---|---|---:|---:|---:|---:|---:|
+| MultiBLiMP-ita | acc_norm | 2,999 | 50% | 55.5 ± 1.8 | 90.9 ± 1.1<br>[90.7–91.0] | 89.8 ± 1.1<br>[89.6–90.0] |
+| ITA-Bench HellaSwag-ita | acc_norm | 9,998 | 25% | 28.9 ± 0.9 | 32.1 ± 0.9<br>[32.0–32.2] | 32.2 ± 0.9<br>[32.1–32.3] |
+| ITA-Bench PIQA-ita | acc_norm | 1,713 | 50% | 52.7 ± 2.4 | 59.0 ± 2.4<br>[58.4–60.0] | 58.2 ± 2.4<br>[57.9–58.7] |
+| Evalita FAQ, mean of prompts 1, 2, 5, 6 | acc | 401 | 25% | 25.7 | 26.2<br>[26.0–26.3] | 26.7<br>[26.6–26.7] |
+
+Accuracy in %. ± = 2 standard errors of one run; brackets: range across the three seeds of M1 and M2.
+<!-- /table:italian_benchmarks -->
 
 Evalita FAQ prompt breakdown (the same 401 questions for each prompt):
 
+<!-- table:evalita_faq -->
 | Model | P1 acc | P2 acc | P5 acc | P6 acc | Unweighted mean acc |
 |---|---:|---:|---:|---:|---:|
-| M0 | [TODO #36] | [TODO #36] | [TODO #36] | [TODO #36] | [TODO #36] |
-| M1 | [TODO #48] | [TODO #48] | [TODO #48] | [TODO #48] | [TODO #48] |
-| M2 | [TODO #48] | [TODO #48] | [TODO #48] | [TODO #48] | [TODO #48] |
+| M0 | 25.9 ± 4.4 | 25.4 ± 4.4 | 25.7 ± 4.4 | 25.7 ± 4.4 | 25.7 |
+| M1 | 26.0 ± 4.4<br>[25.7–26.2] | 26.4 ± 4.4<br>[26.2–26.4] | 26.2 ± 4.4<br>[25.9–26.4] | 26.2 ± 4.4<br>[26.2–26.2] | 26.2 |
+| M2 | 26.7 ± 4.4<br>[26.4–26.9] | 26.4 ± 4.4<br>[25.9–26.7] | 26.8 ± 4.4<br>[26.4–26.9] | 26.9 ± 4.4<br>[26.9–26.9] | 26.7 |
+<!-- /table:evalita_faq -->
 
 Evalita FAQ's four prompt formulations are repeated views of the same 401 questions, not 1,604 independent
 samples; report each prompt's own standard error and the unweighted prompt mean without a pooled standard error. The official FAQ task uses full answer-text likelihoods with the selected prompt wording; it does not score A/B/C/D letter tokens. Task 33 separately measures English retention using the four course English benchmarks above.
@@ -175,7 +199,26 @@ for Italian elision (*l'acqua*). This is why Italian and English are compared in
 
 ### T4: representative errors
 
-[TODO #49: generations from `prompts.json` for M0/M1/M2, each error labelled: English words, grammar, repetition, invented facts.]
+<!-- table:T4 -->
+| Model | Prompts | none | invented facts | repetition | off topic | grammar | English words | wrong-language words |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| M0 | Italian (6) | 0 | 0 | 2 | 0 | 1 | 3 | 4 |
+| M0 | English (3) | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
+| M1 | Italian (18) | 6 | 6 | 1 | 5 | 0 | 0 | 1 |
+| M1 | English (9) | 1 | 0 | 6 | 1 | 1 | 0 | 6 |
+| M2 | Italian (18) | 3 | 8 | 2 | 3 | 2 | 0 | 0 |
+| M2 | English (9) | 4 | 3 | 2 | 0 | 0 | 0 | 1 |
+
+One output per prompt and run (6 Italian and 3 English prompts; M1 and M2 counted over three seeds), one label each from the frozen list in `prompts.json`; rule and per-output notes in `results/generations/labels.json`. Illustrations, not a measurement.
+
+Representative outputs (start of the continuation):
+
+- **M0 cannot continue in Italian and falls back to English** (m0, `it_science`, label: english_words): “un caso. Fine, but not much of that here. This is a nice example, and I would like to know how to make it …”
+- **M1 forgets English: an English story switches to Italian** (m1_s1338, `en_story`, label: off_topic): “'s a young man, has been left behind. But it'll be very hard to know how she'll be again, and the next time she takes her place. Nel gioco di ruolo, dovrete scegliere l'equivalente di una …”
+- **M1's English loops** (m1_s1337, `en_course`, label: repetition): “an apparent way in which the U.S. government’s secret Department of Defence, the U.S. Army, the U.S. Army Corps of Aeronautics and Water Patriots, and the U.S. Army Corps of Aeronautics and Water Patriots were being developed as part of …”
+- **fluent Italian, invented facts: a sweet carbonara** (m1_s1339, `it_recipe`, label: invented_facts): “fiocchi di avena, zucchero di canna, acqua, succo e un pizzico di sale. La carbonara con zucchero di canna è una preparazione sfiziosa e leggera per …”
+- **M2's English stays fluent and on topic** (m2_s1339, `en_story`, label: none): “had lived for almost 30 years with her husband was in trouble. In the village she was in danger of falling into a hole, and she …”
+<!-- /table:T4 -->
 
 ## Interpretation
 

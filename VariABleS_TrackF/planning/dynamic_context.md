@@ -24,7 +24,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
    | 49 | Label the generated texts | Vittorio | | ✅ done 12 Dec: `results/generations/labels.json`, `labels_review.md` |
    | 30 | Tokens-per-word plot (F5) | | | Plot Italian vs English from the task 29 stats |
    | 51 | Benchmark bar chart (F4) | | | Run `plot_runs.py` on the final results and make the chart |
-   | 52 | Tables T1–T5 | Vittorio | 49 | Build all five tables; the CE numbers and criteria are in `results/statistics/ce_stats.json` |
+   | 52 | Tables T1–T5 | Vittorio | | T1, benchmarks, T3, T4 in `REPORT.md` (12 Dec, `src/make_tables.py`); still T2 and T5 |
    | 53 | Interpretation and limitations | Vittorio | 51, 52 | Write it |
    | 54 | Report | | 53 | Fill in the draft `submission/REPORT.md` |
    | 55 | `result.json` | Vittorio | 52 | Fill in from the course template |
