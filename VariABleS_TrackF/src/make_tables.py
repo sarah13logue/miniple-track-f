@@ -299,6 +299,7 @@ def t2(stats: dict, res: Path, ledger: dict) -> str:
     start, done = {r: start_event(log[r]) for r in final}, {r: complete_event(log[r]) for r in final}
     meta = json.loads((res / "italian_v1/metadata.json").read_text())
     replay = json.loads((res / "english_replay_noval_metadata.json").read_text())
+    val = json.loads((res / "replay_overlap_noval.json").read_text())["val"]
     order = json.loads((res / "data_order_evidence.json").read_text())
     m0 = json.loads((res / "ce/m0_english_128_course.json").read_text())
     en_all = json.loads((res / "ce/m0_english_all.json").read_text())
@@ -333,6 +334,8 @@ def t2(stats: dict, res: Path, ledger: dict) -> str:
         raise SystemExit("M1 and M2 with the same seed read different Italian training files")
     train_sha = {seed: v.pop() for seed, v in sorted(train_sha.items())}
     seeds = list(train_sha)
+    if val["sha256"] != en_all["data_sha256"]:
+        raise SystemExit("replay_overlap_noval.json describes a different English validation file")
     if train_sha[seeds[0]] != meta["sha256"]["train.bin"] or it_test["data_sha256"] != meta["sha256"]["test.bin"]:
         raise SystemExit("Italian train or test hash differs from results/italian_v1/metadata.json")
     shuffle = {start[r]["args"]["seed"]: start[r]["italian_metadata"].get("train_shuffle") for r in final}
@@ -382,8 +385,8 @@ def t2(stats: dict, res: Path, ledger: dict) -> str:
             f"({sep.join(str(f['dropped_exact_documents'] + f['dropped_near_documents']) for f in files)}) | — | "
             f"{written}; each M2 run reads {read} | M2, every seed (the same slice) | "
             f"{sep.join(short(f['output']['sha256']) for f in files)} |",
-            f"| English validation | course, frozen (`{Path(replay['val']['file']).name}`) | unchanged | — | "
-            f"{replay['val']['bytes'] // 2:,} | English CE: the first {m0['sequences']} × {m0['sequence_length']:,} tokens "
+            f"| English validation | course, frozen (`{Path(val['file']).name}`) | unchanged | {val['documents']:,} | "
+            f"{val['tokens']:,} | English CE: the first {m0['sequences']} × {m0['sequence_length']:,} tokens "
             f"(course protocol, comparable with the 3B reference) and all {en_all['sequences']:,} sequences | "
             f"{short(en_all['data_sha256'])} |",
             f"| Tokenizer | course, frozen; vocabulary {meta['vocab_size']:,} | — | — | — | every file and model above | "
@@ -417,6 +420,7 @@ def t2(stats: dict, res: Path, ledger: dict) -> str:
     v = s0["versions"]
     code = ledger[ledger_of(done[runs["M1"][0]]["checkpoint_sha256"])]["Code commit"]
     unlogged = all(start[r]["git_revision"] == "unknown" for r in final)
+    dubious = any("dubious ownership" in p.read_text(errors="ignore") for p in (res / "box_65121585/logs").glob("*.log"))
 
     def sci(x):
         return f"{x:.1e}".replace("e-0", "e-")
@@ -432,8 +436,9 @@ def t2(stats: dict, res: Path, ledger: dict) -> str:
             f"{a['eval_every_tokens']:,} tokens on the first {a['eval_sequences']} sequences of the Italian dev and English "
             f"validation sets. Hardware: {s0['gpu']}; PyTorch {v['torch']}, FlashAttention {v['flash_attn']}, Liger "
             f"{v['liger_kernel']}; peak GPU memory reserved {peak:.2f} GiB. Code: {code}, as recorded in the ledger"
-            + ("; the copy on the GPU machine was not a git checkout, so `metrics.jsonl` logs the revision as `unknown`"
-               if unlogged else "")
+            + ("; `metrics.jsonl` logs the revision as `unknown` because git refused to read the copy on the GPU "
+               "machine (\"detected dubious ownership\" in `results/box_65121585/logs/`)" if unlogged and dubious
+               else "; `metrics.jsonl` logs the revision as `unknown`" if unlogged else "")
             + ". Data manifests: `results/italian_v1/`, `results/english_replay_noval_metadata.json`, "
             "`results/data_order_evidence.json`; every checkpoint hash: `results/checkpoints_sha256.txt`.")
     return "\n".join(["**Data**", "", *data, "", "**Models**", "", *model, "", note])

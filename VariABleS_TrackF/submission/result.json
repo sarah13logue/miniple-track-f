@@ -1,0 +1,3213 @@
+[
+  {
+    "schema_version": 1,
+    "status": "complete",
+    "generated_by": "VariABleS_TrackF/src/make_result_json.py (task 55), from the files named in each field",
+    "track": "F, build an Italian model: starting condition 1, continued pretraining of the supplied 50B English checkpoint",
+    "arm": "M1: Italian only",
+    "run_name": "m1_s1337",
+    "hypothesis": "Continued pretraining on 500M Italian tokens (M1) lowers Italian test cross-entropy relative to the supplied checkpoint, which was only trained on 50B tokens of English (M0), and raises English cross-entropy. (PROPOSAL.md; success criteria and thresholds fixed there before the runs.)",
+    "code_revision_or_patch": "82cb25c (+ f4ff0e7 replay scripts) (ledger row 21); metrics.jsonl logs the revision as 'unknown' because git refused to read the copy on the GPU machine ('detected dubious ownership' in VariABleS_TrackF/results/box_65121585/logs/)",
+    "command": "OMP_NUM_THREADS=4 TORCHINDUCTOR_COMPILE_THREADS=4 python VariABleS_TrackF/src/continue_pretraining.py --init-checkpoint miniple-challenge_original/baselines/50b/final_l3_mix.pt --italian-dir VariABleS_TrackF/data/italian_v1 --out-dir VariABleS_TrackF/runs/m1_s1337 --seed 1337 --total-tokens 500000000 --warmup-tokens 25000000 --decay-tokens 125000000 --lr 1.8e-4 --muon-lr 2.4e-4 --eval-every-tokens 8192000 --compile --price-per-hour 0.282",
+    "seed": 1337,
+    "starting_condition": "weights of the supplied 50B checkpoint (final_l3_mix.pt) loaded into a new training stage: new optimizer state, learning-rate schedule and data order (no --resume)",
+    "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+    "inherited_training_tokens": 49999872000,
+    "parameters": {
+      "unique_total_during_training": 146496016,
+      "trainable": 146496016,
+      "active_per_token": 108748432,
+      "auxiliary": 0,
+      "deployed": 146496016,
+      "note": "The course architecture, unchanged; every parameter is trained (metrics.jsonl counts parameters with requires_grad, 146,496,016, the course's unique count). Active per token: the PLE table (32,768 × 1,152 = 37,748,736, model.py ple_embedding) is a lookup, so a token uses one row of 1,152; the token embedding counts in full because it is also the tied output head. No auxiliary heads; the 144 attention-sink scalars are part of the total."
+    },
+    "data": {
+      "manifest": [
+        "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+        "VariABleS_TrackF/results/italian_v1/metadata.json"
+      ],
+      "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+      "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+      "sources_and_revisions": [
+        {
+          "name": "FineWeb-2, Italian (ita_Latn)",
+          "dataset": "HuggingFaceFW/fineweb-2",
+          "config": "ita_Latn",
+          "split": "train",
+          "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+          "license": "ODC-By 1.0",
+          "selection": "the first 700 of 238,995 (file, row group) pairs of a seed-1337 permutation, files sorted by path; 700,000 documents",
+          "processing": {
+            "dedup_key": "sha256(NFC text, whitespace runs -> one space, stripped); first copy kept",
+            "exact_duplicates_removed": 0,
+            "empty_removed": 0,
+            "filters": "none beyond FineWeb-2; no rehydration",
+            "split": "documents shuffled with seed; test then dev filled to their token targets; train is the rest, in shuffled order",
+            "seed": 1337
+          },
+          "files": {
+            "train": {
+              "tokens": 831386968,
+              "documents": 691591,
+              "sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d"
+            },
+            "dev": {
+              "tokens": 5002252,
+              "documents": 4259,
+              "sha256": "6349fd931e604e3a8f5f758e0ac3208047ed8fbd436e19b6d697c6d45360b095"
+            },
+            "test": {
+              "tokens": 5000106,
+              "documents": 4150,
+              "sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6"
+            }
+          },
+          "training_order_this_run": {
+            "seed": 1337,
+            "train_sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d",
+            "method": "the build's own order (a seed-1337 shuffle)"
+          },
+          "built_with": [
+            "python VariABleS_TrackF/src/download_italian.py --out-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1",
+            "python VariABleS_TrackF/src/build_italian.py --slice-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1 --out-dir VariABleS_TrackF/data/italian_v1"
+          ],
+          "manifests": [
+            "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+            "VariABleS_TrackF/results/italian_v1/metadata.json"
+          ]
+        },
+        {
+          "name": "course frozen English validation set",
+          "file": "miniple-challenge_original/baselines/validation/val_l2.bin",
+          "tokens": 5000001,
+          "documents": 5809,
+          "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8"
+        }
+      ],
+      "mixture_by_token_count": {
+        "italian": 499875840,
+        "english_replay": 0
+      },
+      "nonpadding_token_exposures": 499875840,
+      "replayed_tokens": {
+        "english_replay_data": 0,
+        "repeated_within_run": 0,
+        "repeated_after_restart": 0
+      },
+      "auxiliary_prediction_events": 0,
+      "sft_unmasked_response_tokens": null,
+      "note": "Packed documents with one <|bos|> each and no padding, so every input position is one next-token target. replayed_tokens: English replay data read once; no token was read twice (checked against the file lengths) and no run was restarted."
+    },
+    "training": {
+      "effective_batch_tokens": 163840,
+      "context_length": 2048,
+      "optimizer_and_schedule": "New optimizer state (weights-only load of M0). Muon for hidden matrices (peak lr 2.4e-4, momentum 0.95, 5 Newton–Schulz steps) and AdamW for embeddings and norms (peak lr 1.8e-4, betas 0.9 and 0.95); weight decay 0.1; gradient clipping 1.0. Learning rates 0.3× the original ones, chosen in the pilots (ledger rows 12–14). Warmup-stable-decay: linear warmup over 153 updates (25,000,000 tokens), constant until update 2,289, linear decay to zero over 762 updates (125,000,000 tokens); 3,051 updates of 20 × 4 × 2,048 tokens.",
+      "precision": "bfloat16; attention backend 'auto' and loss backend 'auto', chosen by the course model code (FlashAttention 2.8.3.post1 and Liger 0.8.4 installed; the course evaluator on this machine reports 'flash' and 'liger')",
+      "eval_grid_tokens": 8192000,
+      "all_attempts_gpu_hours": 22.2,
+      "note": "In-run evaluation every 8,192,000 tokens; the course's 40,960,000-token grid is a multiple, so every course grid point was evaluated. all_attempts_gpu_hours: rented GPU time of the whole project from the ledger's running totals (approximate; about 6.37 USD, storage not included), every attempt in REPORT.md table T5."
+    },
+    "evaluation": {
+      "final_ce": 3.7875084653496742,
+      "final_ce_note": "course scripts/evaluate_loss.py on the final checkpoint: full vocabulary, the first 128 × 2,048 targets of val_l2.bin, batch 20, bfloat16. Track F's primary metric, Italian test CE, is in task_specific_outputs.",
+      "target_ce": 3.0082439556717873,
+      "target_reached": false,
+      "target_note": "Track F reading: whether the final checkpoint's English CE on the course protocol is at or below the course 3B model's, i.e. English retention against that reference. Not a B/C crossing claim: training starts from M0 at 2.7996, already below the target. In-run English CE (same 128 sequences) rose above the target at 24,576,000 tokens, peaked at 3.857 (376,832,000 tokens) and ended at 3.7875, above it.",
+      "preceding_evaluation": null,
+      "qualifying_evaluation": null,
+      "actual_evaluation_token_positions": [
+        0,
+        1146880,
+        2129920,
+        5079040,
+        8192000,
+        10158080,
+        16384000,
+        24576000,
+        32768000,
+        40960000,
+        49152000,
+        57344000,
+        65536000,
+        73728000,
+        81920000,
+        90112000,
+        98304000,
+        106496000,
+        114688000,
+        122880000,
+        131072000,
+        139264000,
+        147456000,
+        155648000,
+        163840000,
+        172032000,
+        180224000,
+        188416000,
+        196608000,
+        204800000,
+        212992000,
+        221184000,
+        229376000,
+        237568000,
+        245760000,
+        253952000,
+        262144000,
+        270336000,
+        278528000,
+        286720000,
+        294912000,
+        303104000,
+        311296000,
+        319488000,
+        327680000,
+        335872000,
+        344064000,
+        352256000,
+        360448000,
+        368640000,
+        376832000,
+        385024000,
+        393216000,
+        401408000,
+        409600000,
+        417792000,
+        425984000,
+        434176000,
+        442368000,
+        450560000,
+        458752000,
+        466944000,
+        475136000,
+        483328000,
+        491520000,
+        499712000,
+        499875840
+      ],
+      "checkpoint_sha256": "0411ab6ae58201541c0dc60440e32a4ce4278ba7b66b7a7249386e11c08e5d75",
+      "benchmark_outputs": [
+        {
+          "suite": "course zero-shot four-task suite, full sets, no --limit",
+          "file": "VariABleS_TrackF/results/english_benchmarks/m1_s1337.json",
+          "evaluator": "miniple-challenge_original/scripts/evaluate.py (unchanged; only log_samples=True is added)",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "dataset_revisions": {
+            "Rowan/hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+            "baber/piqa": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+            "allenai/ai2_arc": "210d026faf9955653af8916fad021475a3f00453"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "hellaswag": {
+              "n": 10042,
+              "reported_metric": "acc_norm",
+              "acc": 0.285700059749054,
+              "acc_stderr": 0.00450823959450406,
+              "acc_norm": 0.31089424417446726,
+              "acc_norm_stderr": 0.004619136497359903,
+              "control_M0": {
+                "acc_norm": 0.3906592312288389
+              }
+            },
+            "piqa": {
+              "n": 1838,
+              "reported_metric": "acc",
+              "acc": 0.5995647442872688,
+              "acc_stderr": 0.01143219488356234,
+              "acc_norm": 0.6082698585418934,
+              "acc_norm_stderr": 0.011389038597720108,
+              "control_M0": {
+                "acc": 0.6751904243743199
+              }
+            },
+            "arc_easy": {
+              "n": 2376,
+              "reported_metric": "acc",
+              "acc": 0.4090909090909091,
+              "acc_stderr": 0.010088775152615642,
+              "acc_norm": 0.39646464646464646,
+              "acc_norm_stderr": 0.010037412763064506,
+              "control_M0": {
+                "acc": 0.5837542087542088
+              }
+            },
+            "arc_challenge": {
+              "n": 1172,
+              "reported_metric": "acc_norm",
+              "acc": 0.19539249146757678,
+              "acc_stderr": 0.011586907189952898,
+              "acc_norm": 0.22781569965870307,
+              "acc_norm_stderr": 0.012256708602326964,
+              "control_M0": {
+                "acc_norm": 0.2790102389078498
+              }
+            }
+          }
+        }
+      ],
+      "task_specific_outputs": [
+        {
+          "name": "Italian test CE (Track F's primary metric)",
+          "file": "VariABleS_TrackF/results/ce/m1_s1337_italian_test.json",
+          "data_sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 2.0368193715676477,
+          "ce_se": 0.006917871215059844,
+          "perplexity": 7.6661870880176695,
+          "bits_per_byte": 1.0693785448818325,
+          "control_M0": {
+            "ce": 4.215187450013948,
+            "bits_per_byte": 2.2130735226809817
+          },
+          "difference_vs_M0": {
+            "mean": -2.1783680784463004,
+            "paired_se": 0.006920870984075052
+          }
+        },
+        {
+          "name": "English CE on all 2,441 validation sequences (retention)",
+          "file": "VariABleS_TrackF/results/ce/m1_s1337_english_all.json",
+          "data_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 3.803947620731746,
+          "ce_se": 0.00794282590750534,
+          "perplexity": 44.87799657985381,
+          "bits_per_byte": 1.1769796148548117,
+          "control_M0": {
+            "ce": 2.820038364845336,
+            "bits_per_byte": 0.872548205038894
+          },
+          "difference_vs_M0": {
+            "mean": 0.98390925588641,
+            "paired_se": 0.0034556237777030557
+          }
+        },
+        {
+          "name": "Italian benchmarks (task 32): MultiBLiMP-ita, ITA-Bench HellaSwag-ita and PIQA-ita, Evalita FAQ prompts 1, 2, 5, 6",
+          "file": "VariABleS_TrackF/results/italian_benchmarks/m1_s1337.json",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "ita_bench_commit": "9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9",
+          "dataset_revisions": {
+            "multiblimp": "de923efa8d2483d6b13364ee68e65308e990a991",
+            "hellaswag": "3677daa0f839db629f3f28fd59042970f6f6687c",
+            "piqa": "6751d4e78b80ffb283af2e36c2f69b3d3c9c6050",
+            "evalita_faq": "c78458ff3e660c06db8175550183cbe3febc39ae"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "multiblimp_ita": {
+              "n": 2999,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.9296432144048016,
+              "acc_stderr": 0.00467084367386882,
+              "acc_norm": 0.9073024341447149,
+              "acc_norm_stderr": 0.005296566005841226,
+              "control_M0": {
+                "acc_norm": 0.555185061687229
+              }
+            },
+            "itabench_hellaswag_it-it": {
+              "n": 9998,
+              "reported_metric": "acc_norm",
+              "chance": 0.25,
+              "acc": 0.29495899179835966,
+              "acc_stderr": 0.004560927440038865,
+              "acc_norm": 0.3219643928785757,
+              "acc_norm_stderr": 0.004672995112846578,
+              "control_M0": {
+                "acc_norm": 0.28945789157831564
+              }
+            },
+            "itabench_piqa_it-it": {
+              "n": 1713,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.5668417980151781,
+              "acc_stderr": 0.011975739056811194,
+              "acc_norm": 0.5872737886748395,
+              "acc_norm_stderr": 0.011898698335762558,
+              "control_M0": {
+                "acc_norm": 0.5271453590192644
+              }
+            },
+            "evalita-mp_faq_prompt-1": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.256857855361596,
+              "acc_stderr": 0.021845016451163258,
+              "control_M0": {
+                "acc": 0.2593516209476309
+              }
+            },
+            "evalita-mp_faq_prompt-2": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26184538653366585,
+              "acc_stderr": 0.02198194600602395,
+              "control_M0": {
+                "acc": 0.2543640897755611
+              }
+            },
+            "evalita-mp_faq_prompt-5": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.2593516209476309,
+              "acc_stderr": 0.0219139429165239,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            },
+            "evalita-mp_faq_prompt-6": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26184538653366585,
+              "acc_stderr": 0.02198194600602395,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            }
+          }
+        },
+        {
+          "name": "Generated samples (task 49)",
+          "file": "VariABleS_TrackF/results/generations/m1_s1337.json",
+          "settings": "VariABleS_TrackF/src/prompts.json (frozen)",
+          "labels_file": "VariABleS_TrackF/results/generations/labels.json",
+          "labels": {
+            "it_fact": "invented_facts",
+            "it_recipe": "repetition",
+            "it_news": "invented_facts",
+            "it_story": "none",
+            "it_science": "invented_facts",
+            "en_fact": "grammar",
+            "en_story": "none",
+            "en_course": "repetition",
+            "it_course": "off_topic"
+          }
+        },
+        {
+          "name": "Success criteria (arm level, task 67)",
+          "file": "VariABleS_TrackF/results/statistics/ce_scorecard.md",
+          "overall_hypothesis_supported": true
+        },
+        {
+          "name": "Training curves",
+          "file": "VariABleS_TrackF/results/runs/m1_s1337/metrics.jsonl",
+          "content": "Italian dev and English validation CE at every evaluation position; training loss split by language (loss_italian, loss_english)",
+          "figures": "VariABleS_TrackF/results/figures/final/"
+        }
+      ],
+      "test_set_status": "Italian test split (4,150 documents, 2,441 sequences scored) evaluated once, for every model together after training (ledger row 31, 2026-12-11: test set used; no rerun). English: the course's public validation set, a development measurement; its first 128 sequences also guided the learning-rate choice, and the robustness check uses the other 2,313. No instructor-held-out test set was used."
+    },
+    "timing": {
+      "definition": "Wall-clock time from the start of the trainer's main() (after Python imports) to the saved final checkpoint: wall_clock_hours in metrics.jsonl (time.time()). It includes data and model setup, torch.compile, every update, the in-run evaluations and snapshot saves. Track F makes no time-to-target claim.",
+      "process_to_target_seconds": null,
+      "training_start_to_target_seconds": null,
+      "compile_cache_policy": "default TorchInductor cache in /tmp, warm across runs on this box; training runs on this machine, in order: seed check, M1 seeds 1337–1339, M2 seeds 1337–1339 (ledger rows 20–27)",
+      "segments_and_interruptions": [
+        {
+          "segment": 1,
+          "updates": [
+            0,
+            3051
+          ],
+          "start_utc": "2026-12-10T16:24:50+00:00",
+          "end_utc": "2026-12-10T18:20:09+00:00",
+          "wall_clock_seconds": 6919.2,
+          "restarts": 0
+        }
+      ],
+      "preprocessing_seconds": {
+        "italian_slice_download_laptop": 567.9,
+        "italian_build_gpu_machine_cpu": 497.9,
+        "note": "CPU only. The slice was first downloaded on a laptop (2026-12-07, slice_manifest.json) and downloaded again on the GPU machine before this build (2026-12-10; that download is not timed on its own, ledger row 18). The seed copies, the cleaned English replay files and the overlap checks are in ledger rows 17, 18 and 24."
+      },
+      "peak_allocated_gib": 19.244557857513428,
+      "peak_reserved_gib": 19.51953125
+    },
+    "environment": {
+      "gpu_model_and_uuid": "NVIDIA GeForce RTX 3090 (GPU-405051a1-cf98-c0ee-eb2e-6b3ef27dfce5), 24576 MiB; Vast.ai instance 65121585",
+      "gpu_power_clock_policy": "power limit 370.00 W (default 370.00 W), persistence mode enabled, compute mode Default, application clocks not active; we changed no GPU setting (no nvidia-smi power or clock command in results/box_65121585/scripts/)",
+      "driver_cuda_pytorch": "driver 610.57.04, CUDA 13.3 (host); PyTorch 2.8.0+cu128; FlashAttention 2.8.3.post1, Liger 0.8.4",
+      "package_versions_file": "VariABleS_TrackF/results/env_65121585/pip_freeze.txt",
+      "cpu_ram_storage": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz, 8 CPUs; 31 GiB RAM (3 GiB swap); 150G disk (overlay); records in VariABleS_TrackF/results/env_65121585/",
+      "compile_and_thread_settings": "torch.compile, mode max-autotune-no-cudagraphs; OMP_NUM_THREADS=4, TORCHINDUCTOR_COMPILE_THREADS=4"
+    },
+    "correctness_checks": [
+      {
+        "check": "Supplied checkpoint reproduced",
+        "result": "course evaluator on M0: 2.799646 vs supplied 2.799718 (difference 0.00007, tolerance 0.001)",
+        "evidence": "VariABleS_TrackF/results/ce/m0_english_128_course.json; miniple-challenge_original/baselines/50b/evaluation_metadata.json; ledger rows 7 and 31"
+      },
+      {
+        "check": "Weights-only load",
+        "result": "this run's step-0 English CE 2.799645945 equals M0's 2.799645945",
+        "evidence": "VariABleS_TrackF/results/runs/m1_s1337/metrics.jsonl (step 0)"
+      },
+      {
+        "check": "Per-sequence scorer",
+        "result": "eval_ce.py on the first 128 English sequences 3.7876 vs the course evaluator 3.7875 (difference 0.0001)",
+        "evidence": "VariABleS_TrackF/results/statistics/ce_stats.json"
+      },
+      {
+        "check": "Seed changes the run",
+        "result": "over updates 10–50 the largest training-loss difference is 0.0025 with the same data (GPU non-determinism) and 0.0221 with the seed's own order",
+        "evidence": "VariABleS_TrackF/results/seed_check.json; ledger row 20"
+      },
+      {
+        "check": "Italian splits",
+        "result": "no shared document id or text between splits: True; special tokens inside documents: 0",
+        "evidence": "VariABleS_TrackF/results/runs/m1_s1337/metrics.jsonl (start event: metadata of the Italian build this run read); VariABleS_TrackF/results/italian_v1/metadata.json"
+      },
+      {
+        "check": "Paired Italian stream",
+        "result": "M1 and M2 with seed 1337 read the same training file (745588a3cc53…); its first 399,933,440 tokens, the part M2 reads, have SHA256 aeac43e0dcc5…",
+        "evidence": "VariABleS_TrackF/results/data_order_evidence.json; metrics.jsonl start events"
+      },
+      {
+        "check": "Checkpoint identity",
+        "result": "the same SHA256 in metrics.jsonl, checkpoints_sha256.txt and every evaluation output",
+        "evidence": "VariABleS_TrackF/results/checkpoints_sha256.txt"
+      }
+    ],
+    "limitations": [
+      "One peak learning rate (0.3× the original, chosen on 40M-token pilots) and one replay share (20%); the conclusions hold at this setting only.",
+      "M2 reads 99,942,400 fewer Italian tokens than M1: the design cannot separate the effect of the English data from lighter Italian training (PROPOSAL.md).",
+      "3 seeds per arm: a rough spread only. The seed sets the Italian document order; the English replay slice is the same for every seed.",
+      "English results are on the course's public validation set (development measurement); see test_set_status.",
+      "The Italian benchmarks are mostly translations of English tasks; Evalita FAQ stays near chance for every model.",
+      "79% of the Italian dev documents and 79% of the test documents come from a website that also appears in train (whole documents are never shared).",
+      "GPU-hours and cost are estimates from hourly rates and rented time (about 22.2 GPU-hours, 6.37 USD), not read from the billing page; storage not included."
+    ],
+    "not_applicable": {
+      "evaluation.preceding_evaluation": "Tracks B/C only (the scheduled evaluation before a first target crossing).",
+      "evaluation.qualifying_evaluation": "Tracks B/C only. Track F starts from M0, whose English CE is already below the target, so there is no first crossing; see evaluation.target_note.",
+      "timing.process_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "timing.training_start_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "data.sft_unmasked_response_tokens": "No SFT stage."
+    }
+  },
+  {
+    "schema_version": 1,
+    "status": "complete",
+    "generated_by": "VariABleS_TrackF/src/make_result_json.py (task 55), from the files named in each field",
+    "track": "F, build an Italian model: starting condition 1, continued pretraining of the supplied 50B English checkpoint",
+    "arm": "M1: Italian only",
+    "run_name": "m1_s1338",
+    "hypothesis": "Continued pretraining on 500M Italian tokens (M1) lowers Italian test cross-entropy relative to the supplied checkpoint, which was only trained on 50B tokens of English (M0), and raises English cross-entropy. (PROPOSAL.md; success criteria and thresholds fixed there before the runs.)",
+    "code_revision_or_patch": "82cb25c (+ f4ff0e7 replay scripts) (ledger row 22); metrics.jsonl logs the revision as 'unknown' because git refused to read the copy on the GPU machine ('detected dubious ownership' in VariABleS_TrackF/results/box_65121585/logs/)",
+    "command": "OMP_NUM_THREADS=4 TORCHINDUCTOR_COMPILE_THREADS=4 python VariABleS_TrackF/src/continue_pretraining.py --init-checkpoint miniple-challenge_original/baselines/50b/final_l3_mix.pt --italian-dir VariABleS_TrackF/data/italian_v1_s1338 --out-dir VariABleS_TrackF/runs/m1_s1338 --seed 1338 --total-tokens 500000000 --warmup-tokens 25000000 --decay-tokens 125000000 --lr 1.8e-4 --muon-lr 2.4e-4 --eval-every-tokens 8192000 --compile --price-per-hour 0.282",
+    "seed": 1338,
+    "starting_condition": "weights of the supplied 50B checkpoint (final_l3_mix.pt) loaded into a new training stage: new optimizer state, learning-rate schedule and data order (no --resume)",
+    "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+    "inherited_training_tokens": 49999872000,
+    "parameters": {
+      "unique_total_during_training": 146496016,
+      "trainable": 146496016,
+      "active_per_token": 108748432,
+      "auxiliary": 0,
+      "deployed": 146496016,
+      "note": "The course architecture, unchanged; every parameter is trained (metrics.jsonl counts parameters with requires_grad, 146,496,016, the course's unique count). Active per token: the PLE table (32,768 × 1,152 = 37,748,736, model.py ple_embedding) is a lookup, so a token uses one row of 1,152; the token embedding counts in full because it is also the tied output head. No auxiliary heads; the 144 attention-sink scalars are part of the total."
+    },
+    "data": {
+      "manifest": [
+        "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+        "VariABleS_TrackF/results/italian_v1/metadata.json"
+      ],
+      "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+      "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+      "sources_and_revisions": [
+        {
+          "name": "FineWeb-2, Italian (ita_Latn)",
+          "dataset": "HuggingFaceFW/fineweb-2",
+          "config": "ita_Latn",
+          "split": "train",
+          "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+          "license": "ODC-By 1.0",
+          "selection": "the first 700 of 238,995 (file, row group) pairs of a seed-1337 permutation, files sorted by path; 700,000 documents",
+          "processing": {
+            "dedup_key": "sha256(NFC text, whitespace runs -> one space, stripped); first copy kept",
+            "exact_duplicates_removed": 0,
+            "empty_removed": 0,
+            "filters": "none beyond FineWeb-2; no rehydration",
+            "split": "documents shuffled with seed; test then dev filled to their token targets; train is the rest, in shuffled order",
+            "seed": 1337
+          },
+          "files": {
+            "train": {
+              "tokens": 831386968,
+              "documents": 691591,
+              "sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d"
+            },
+            "dev": {
+              "tokens": 5002252,
+              "documents": 4259,
+              "sha256": "6349fd931e604e3a8f5f758e0ac3208047ed8fbd436e19b6d697c6d45360b095"
+            },
+            "test": {
+              "tokens": 5000106,
+              "documents": 4150,
+              "sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6"
+            }
+          },
+          "training_order_this_run": {
+            "seed": 1338,
+            "train_sha256": "f7f7a5b4661add5fa480337ee9581e4995aeb5472bec2d2d08852d14f3aa37b8",
+            "method": "numpy default_rng(seed).permutation over whole training documents"
+          },
+          "built_with": [
+            "python VariABleS_TrackF/src/download_italian.py --out-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1",
+            "python VariABleS_TrackF/src/build_italian.py --slice-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1 --out-dir VariABleS_TrackF/data/italian_v1",
+            "python VariABleS_TrackF/src/shuffle_italian_train.py --italian-dir VariABleS_TrackF/data/italian_v1 --seed 1338"
+          ],
+          "manifests": [
+            "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+            "VariABleS_TrackF/results/italian_v1/metadata.json"
+          ]
+        },
+        {
+          "name": "course frozen English validation set",
+          "file": "miniple-challenge_original/baselines/validation/val_l2.bin",
+          "tokens": 5000001,
+          "documents": 5809,
+          "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8"
+        }
+      ],
+      "mixture_by_token_count": {
+        "italian": 499875840,
+        "english_replay": 0
+      },
+      "nonpadding_token_exposures": 499875840,
+      "replayed_tokens": {
+        "english_replay_data": 0,
+        "repeated_within_run": 0,
+        "repeated_after_restart": 0
+      },
+      "auxiliary_prediction_events": 0,
+      "sft_unmasked_response_tokens": null,
+      "note": "Packed documents with one <|bos|> each and no padding, so every input position is one next-token target. replayed_tokens: English replay data read once; no token was read twice (checked against the file lengths) and no run was restarted."
+    },
+    "training": {
+      "effective_batch_tokens": 163840,
+      "context_length": 2048,
+      "optimizer_and_schedule": "New optimizer state (weights-only load of M0). Muon for hidden matrices (peak lr 2.4e-4, momentum 0.95, 5 Newton–Schulz steps) and AdamW for embeddings and norms (peak lr 1.8e-4, betas 0.9 and 0.95); weight decay 0.1; gradient clipping 1.0. Learning rates 0.3× the original ones, chosen in the pilots (ledger rows 12–14). Warmup-stable-decay: linear warmup over 153 updates (25,000,000 tokens), constant until update 2,289, linear decay to zero over 762 updates (125,000,000 tokens); 3,051 updates of 20 × 4 × 2,048 tokens.",
+      "precision": "bfloat16; attention backend 'auto' and loss backend 'auto', chosen by the course model code (FlashAttention 2.8.3.post1 and Liger 0.8.4 installed; the course evaluator on this machine reports 'flash' and 'liger')",
+      "eval_grid_tokens": 8192000,
+      "all_attempts_gpu_hours": 22.2,
+      "note": "In-run evaluation every 8,192,000 tokens; the course's 40,960,000-token grid is a multiple, so every course grid point was evaluated. all_attempts_gpu_hours: rented GPU time of the whole project from the ledger's running totals (approximate; about 6.37 USD, storage not included), every attempt in REPORT.md table T5."
+    },
+    "evaluation": {
+      "final_ce": 3.796105459332466,
+      "final_ce_note": "course scripts/evaluate_loss.py on the final checkpoint: full vocabulary, the first 128 × 2,048 targets of val_l2.bin, batch 20, bfloat16. Track F's primary metric, Italian test CE, is in task_specific_outputs.",
+      "target_ce": 3.0082439556717873,
+      "target_reached": false,
+      "target_note": "Track F reading: whether the final checkpoint's English CE on the course protocol is at or below the course 3B model's, i.e. English retention against that reference. Not a B/C crossing claim: training starts from M0 at 2.7996, already below the target. In-run English CE (same 128 sequences) rose above the target at 24,576,000 tokens, peaked at 3.888 (368,640,000 tokens) and ended at 3.7961, above it.",
+      "preceding_evaluation": null,
+      "qualifying_evaluation": null,
+      "actual_evaluation_token_positions": [
+        0,
+        1146880,
+        2129920,
+        5079040,
+        8192000,
+        10158080,
+        16384000,
+        24576000,
+        32768000,
+        40960000,
+        49152000,
+        57344000,
+        65536000,
+        73728000,
+        81920000,
+        90112000,
+        98304000,
+        106496000,
+        114688000,
+        122880000,
+        131072000,
+        139264000,
+        147456000,
+        155648000,
+        163840000,
+        172032000,
+        180224000,
+        188416000,
+        196608000,
+        204800000,
+        212992000,
+        221184000,
+        229376000,
+        237568000,
+        245760000,
+        253952000,
+        262144000,
+        270336000,
+        278528000,
+        286720000,
+        294912000,
+        303104000,
+        311296000,
+        319488000,
+        327680000,
+        335872000,
+        344064000,
+        352256000,
+        360448000,
+        368640000,
+        376832000,
+        385024000,
+        393216000,
+        401408000,
+        409600000,
+        417792000,
+        425984000,
+        434176000,
+        442368000,
+        450560000,
+        458752000,
+        466944000,
+        475136000,
+        483328000,
+        491520000,
+        499712000,
+        499875840
+      ],
+      "checkpoint_sha256": "a7895241d1c2fb94f2b6929474da9ff4cec943a1c30d6f93ab43d8470da2161e",
+      "benchmark_outputs": [
+        {
+          "suite": "course zero-shot four-task suite, full sets, no --limit",
+          "file": "VariABleS_TrackF/results/english_benchmarks/m1_s1338.json",
+          "evaluator": "miniple-challenge_original/scripts/evaluate.py (unchanged; only log_samples=True is added)",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "dataset_revisions": {
+            "Rowan/hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+            "baber/piqa": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+            "allenai/ai2_arc": "210d026faf9955653af8916fad021475a3f00453"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "hellaswag": {
+              "n": 10042,
+              "reported_metric": "acc_norm",
+              "acc": 0.2853017327225652,
+              "acc_stderr": 0.004506351723821133,
+              "acc_norm": 0.3127862975502888,
+              "acc_norm_stderr": 0.004626805906522437,
+              "control_M0": {
+                "acc_norm": 0.3906592312288389
+              }
+            },
+            "piqa": {
+              "n": 1838,
+              "reported_metric": "acc",
+              "acc": 0.6050054406964092,
+              "acc_stderr": 0.011405665187969115,
+              "acc_norm": 0.5935799782372143,
+              "acc_norm_stderr": 0.01145968265012375,
+              "control_M0": {
+                "acc": 0.6751904243743199
+              }
+            },
+            "arc_easy": {
+              "n": 2376,
+              "reported_metric": "acc",
+              "acc": 0.4145622895622896,
+              "acc_stderr": 0.010108889212447719,
+              "acc_norm": 0.390993265993266,
+              "acc_norm_stderr": 0.010012992232540683,
+              "control_M0": {
+                "acc": 0.5837542087542088
+              }
+            },
+            "arc_challenge": {
+              "n": 1172,
+              "reported_metric": "acc_norm",
+              "acc": 0.1945392491467577,
+              "acc_stderr": 0.011567709174648689,
+              "acc_norm": 0.24061433447098976,
+              "acc_norm_stderr": 0.012491468532390682,
+              "control_M0": {
+                "acc_norm": 0.2790102389078498
+              }
+            }
+          }
+        }
+      ],
+      "task_specific_outputs": [
+        {
+          "name": "Italian test CE (Track F's primary metric)",
+          "file": "VariABleS_TrackF/results/ce/m1_s1338_italian_test.json",
+          "data_sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 2.035968760860987,
+          "ce_se": 0.006925356152408709,
+          "perplexity": 7.659668919806185,
+          "bits_per_byte": 1.0689319540586857,
+          "control_M0": {
+            "ce": 4.215187450013948,
+            "bits_per_byte": 2.2130735226809817
+          },
+          "difference_vs_M0": {
+            "mean": -2.179218689152961,
+            "paired_se": 0.0069120347790068894
+          }
+        },
+        {
+          "name": "English CE on all 2,441 validation sequences (retention)",
+          "file": "VariABleS_TrackF/results/ce/m1_s1338_english_all.json",
+          "data_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 3.8103835989050765,
+          "ce_se": 0.007946902945570525,
+          "perplexity": 45.16776184755746,
+          "bits_per_byte": 1.1789709711685465,
+          "control_M0": {
+            "ce": 2.820038364845336,
+            "bits_per_byte": 0.872548205038894
+          },
+          "difference_vs_M0": {
+            "mean": 0.9903452340597405,
+            "paired_se": 0.00350141734328609
+          }
+        },
+        {
+          "name": "Italian benchmarks (task 32): MultiBLiMP-ita, ITA-Bench HellaSwag-ita and PIQA-ita, Evalita FAQ prompts 1, 2, 5, 6",
+          "file": "VariABleS_TrackF/results/italian_benchmarks/m1_s1338.json",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "ita_bench_commit": "9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9",
+          "dataset_revisions": {
+            "multiblimp": "de923efa8d2483d6b13364ee68e65308e990a991",
+            "hellaswag": "3677daa0f839db629f3f28fd59042970f6f6687c",
+            "piqa": "6751d4e78b80ffb283af2e36c2f69b3d3c9c6050",
+            "evalita_faq": "c78458ff3e660c06db8175550183cbe3febc39ae"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "multiblimp_ita": {
+              "n": 2999,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.9236412137379126,
+              "acc_stderr": 0.004850263640168663,
+              "acc_norm": 0.9099699899966656,
+              "acc_norm_stderr": 0.005227467842790579,
+              "control_M0": {
+                "acc_norm": 0.555185061687229
+              }
+            },
+            "itabench_hellaswag_it-it": {
+              "n": 9998,
+              "reported_metric": "acc_norm",
+              "chance": 0.25,
+              "acc": 0.2945589117823565,
+              "acc_stderr": 0.004559126190036863,
+              "acc_norm": 0.3222644528905781,
+              "acc_norm_stderr": 0.004674137545891309,
+              "control_M0": {
+                "acc_norm": 0.28945789157831564
+              }
+            },
+            "itabench_piqa_it-it": {
+              "n": 1713,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.563922942206655,
+              "acc_stderr": 0.011985043674540095,
+              "acc_norm": 0.5995329830706363,
+              "acc_norm_stderr": 0.011842353927436702,
+              "control_M0": {
+                "acc_norm": 0.5271453590192644
+              }
+            },
+            "evalita-mp_faq_prompt-1": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26184538653366585,
+              "acc_stderr": 0.02198194600602395,
+              "control_M0": {
+                "acc": 0.2593516209476309
+              }
+            },
+            "evalita-mp_faq_prompt-2": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26433915211970077,
+              "acc_stderr": 0.022049034263224458,
+              "control_M0": {
+                "acc": 0.2543640897755611
+              }
+            },
+            "evalita-mp_faq_prompt-5": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26433915211970077,
+              "acc_stderr": 0.022049034263224458,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            },
+            "evalita-mp_faq_prompt-6": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26184538653366585,
+              "acc_stderr": 0.02198194600602395,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            }
+          }
+        },
+        {
+          "name": "Generated samples (task 49)",
+          "file": "VariABleS_TrackF/results/generations/m1_s1338.json",
+          "settings": "VariABleS_TrackF/src/prompts.json (frozen)",
+          "labels_file": "VariABleS_TrackF/results/generations/labels.json",
+          "labels": {
+            "it_fact": "none",
+            "it_recipe": "invented_facts",
+            "it_news": "off_topic",
+            "it_story": "none",
+            "it_science": "off_topic",
+            "en_fact": "repetition",
+            "en_story": "off_topic",
+            "en_course": "repetition",
+            "it_course": "invented_facts"
+          }
+        },
+        {
+          "name": "Success criteria (arm level, task 67)",
+          "file": "VariABleS_TrackF/results/statistics/ce_scorecard.md",
+          "overall_hypothesis_supported": true
+        },
+        {
+          "name": "Training curves",
+          "file": "VariABleS_TrackF/results/runs/m1_s1338/metrics.jsonl",
+          "content": "Italian dev and English validation CE at every evaluation position; training loss split by language (loss_italian, loss_english)",
+          "figures": "VariABleS_TrackF/results/figures/final/"
+        }
+      ],
+      "test_set_status": "Italian test split (4,150 documents, 2,441 sequences scored) evaluated once, for every model together after training (ledger row 31, 2026-12-11: test set used; no rerun). English: the course's public validation set, a development measurement; its first 128 sequences also guided the learning-rate choice, and the robustness check uses the other 2,313. No instructor-held-out test set was used."
+    },
+    "timing": {
+      "definition": "Wall-clock time from the start of the trainer's main() (after Python imports) to the saved final checkpoint: wall_clock_hours in metrics.jsonl (time.time()). It includes data and model setup, torch.compile, every update, the in-run evaluations and snapshot saves. Track F makes no time-to-target claim.",
+      "process_to_target_seconds": null,
+      "training_start_to_target_seconds": null,
+      "compile_cache_policy": "default TorchInductor cache in /tmp, warm across runs on this box; training runs on this machine, in order: seed check, M1 seeds 1337–1339, M2 seeds 1337–1339 (ledger rows 20–27)",
+      "segments_and_interruptions": [
+        {
+          "segment": 1,
+          "updates": [
+            0,
+            3051
+          ],
+          "start_utc": "2026-12-10T18:20:19+00:00",
+          "end_utc": "2026-12-10T20:15:37+00:00",
+          "wall_clock_seconds": 6918.0,
+          "restarts": 0
+        }
+      ],
+      "preprocessing_seconds": {
+        "italian_slice_download_laptop": 567.9,
+        "italian_build_gpu_machine_cpu": 497.9,
+        "note": "CPU only. The slice was first downloaded on a laptop (2026-12-07, slice_manifest.json) and downloaded again on the GPU machine before this build (2026-12-10; that download is not timed on its own, ledger row 18). The seed copies, the cleaned English replay files and the overlap checks are in ledger rows 17, 18 and 24."
+      },
+      "peak_allocated_gib": 19.244557857513428,
+      "peak_reserved_gib": 19.51953125
+    },
+    "environment": {
+      "gpu_model_and_uuid": "NVIDIA GeForce RTX 3090 (GPU-405051a1-cf98-c0ee-eb2e-6b3ef27dfce5), 24576 MiB; Vast.ai instance 65121585",
+      "gpu_power_clock_policy": "power limit 370.00 W (default 370.00 W), persistence mode enabled, compute mode Default, application clocks not active; we changed no GPU setting (no nvidia-smi power or clock command in results/box_65121585/scripts/)",
+      "driver_cuda_pytorch": "driver 610.57.04, CUDA 13.3 (host); PyTorch 2.8.0+cu128; FlashAttention 2.8.3.post1, Liger 0.8.4",
+      "package_versions_file": "VariABleS_TrackF/results/env_65121585/pip_freeze.txt",
+      "cpu_ram_storage": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz, 8 CPUs; 31 GiB RAM (3 GiB swap); 150G disk (overlay); records in VariABleS_TrackF/results/env_65121585/",
+      "compile_and_thread_settings": "torch.compile, mode max-autotune-no-cudagraphs; OMP_NUM_THREADS=4, TORCHINDUCTOR_COMPILE_THREADS=4"
+    },
+    "correctness_checks": [
+      {
+        "check": "Supplied checkpoint reproduced",
+        "result": "course evaluator on M0: 2.799646 vs supplied 2.799718 (difference 0.00007, tolerance 0.001)",
+        "evidence": "VariABleS_TrackF/results/ce/m0_english_128_course.json; miniple-challenge_original/baselines/50b/evaluation_metadata.json; ledger rows 7 and 31"
+      },
+      {
+        "check": "Weights-only load",
+        "result": "this run's step-0 English CE 2.799645945 equals M0's 2.799645945",
+        "evidence": "VariABleS_TrackF/results/runs/m1_s1338/metrics.jsonl (step 0)"
+      },
+      {
+        "check": "Per-sequence scorer",
+        "result": "eval_ce.py on the first 128 English sequences 3.7963 vs the course evaluator 3.7961 (difference 0.0002)",
+        "evidence": "VariABleS_TrackF/results/statistics/ce_stats.json"
+      },
+      {
+        "check": "Seed changes the run",
+        "result": "over updates 10–50 the largest training-loss difference is 0.0025 with the same data (GPU non-determinism) and 0.0221 with the seed's own order",
+        "evidence": "VariABleS_TrackF/results/seed_check.json; ledger row 20"
+      },
+      {
+        "check": "Italian splits",
+        "result": "no shared document id or text between splits: True; special tokens inside documents: 0",
+        "evidence": "VariABleS_TrackF/results/runs/m1_s1338/metrics.jsonl (start event: metadata of the Italian build this run read); VariABleS_TrackF/results/italian_v1/metadata.json"
+      },
+      {
+        "check": "Paired Italian stream",
+        "result": "M1 and M2 with seed 1338 read the same training file (f7f7a5b4661a…); its first 399,933,440 tokens, the part M2 reads, have SHA256 f5bca200b8fc…",
+        "evidence": "VariABleS_TrackF/results/data_order_evidence.json; metrics.jsonl start events"
+      },
+      {
+        "check": "Checkpoint identity",
+        "result": "the same SHA256 in metrics.jsonl, checkpoints_sha256.txt and every evaluation output",
+        "evidence": "VariABleS_TrackF/results/checkpoints_sha256.txt"
+      }
+    ],
+    "limitations": [
+      "One peak learning rate (0.3× the original, chosen on 40M-token pilots) and one replay share (20%); the conclusions hold at this setting only.",
+      "M2 reads 99,942,400 fewer Italian tokens than M1: the design cannot separate the effect of the English data from lighter Italian training (PROPOSAL.md).",
+      "3 seeds per arm: a rough spread only. The seed sets the Italian document order; the English replay slice is the same for every seed.",
+      "English results are on the course's public validation set (development measurement); see test_set_status.",
+      "The Italian benchmarks are mostly translations of English tasks; Evalita FAQ stays near chance for every model.",
+      "79% of the Italian dev documents and 79% of the test documents come from a website that also appears in train (whole documents are never shared).",
+      "GPU-hours and cost are estimates from hourly rates and rented time (about 22.2 GPU-hours, 6.37 USD), not read from the billing page; storage not included."
+    ],
+    "not_applicable": {
+      "evaluation.preceding_evaluation": "Tracks B/C only (the scheduled evaluation before a first target crossing).",
+      "evaluation.qualifying_evaluation": "Tracks B/C only. Track F starts from M0, whose English CE is already below the target, so there is no first crossing; see evaluation.target_note.",
+      "timing.process_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "timing.training_start_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "data.sft_unmasked_response_tokens": "No SFT stage."
+    }
+  },
+  {
+    "schema_version": 1,
+    "status": "complete",
+    "generated_by": "VariABleS_TrackF/src/make_result_json.py (task 55), from the files named in each field",
+    "track": "F, build an Italian model: starting condition 1, continued pretraining of the supplied 50B English checkpoint",
+    "arm": "M1: Italian only",
+    "run_name": "m1_s1339",
+    "hypothesis": "Continued pretraining on 500M Italian tokens (M1) lowers Italian test cross-entropy relative to the supplied checkpoint, which was only trained on 50B tokens of English (M0), and raises English cross-entropy. (PROPOSAL.md; success criteria and thresholds fixed there before the runs.)",
+    "code_revision_or_patch": "82cb25c (+ f4ff0e7 replay scripts) (ledger row 23); metrics.jsonl logs the revision as 'unknown' because git refused to read the copy on the GPU machine ('detected dubious ownership' in VariABleS_TrackF/results/box_65121585/logs/)",
+    "command": "OMP_NUM_THREADS=4 TORCHINDUCTOR_COMPILE_THREADS=4 python VariABleS_TrackF/src/continue_pretraining.py --init-checkpoint miniple-challenge_original/baselines/50b/final_l3_mix.pt --italian-dir VariABleS_TrackF/data/italian_v1_s1339 --out-dir VariABleS_TrackF/runs/m1_s1339 --seed 1339 --total-tokens 500000000 --warmup-tokens 25000000 --decay-tokens 125000000 --lr 1.8e-4 --muon-lr 2.4e-4 --eval-every-tokens 8192000 --compile --price-per-hour 0.282",
+    "seed": 1339,
+    "starting_condition": "weights of the supplied 50B checkpoint (final_l3_mix.pt) loaded into a new training stage: new optimizer state, learning-rate schedule and data order (no --resume)",
+    "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+    "inherited_training_tokens": 49999872000,
+    "parameters": {
+      "unique_total_during_training": 146496016,
+      "trainable": 146496016,
+      "active_per_token": 108748432,
+      "auxiliary": 0,
+      "deployed": 146496016,
+      "note": "The course architecture, unchanged; every parameter is trained (metrics.jsonl counts parameters with requires_grad, 146,496,016, the course's unique count). Active per token: the PLE table (32,768 × 1,152 = 37,748,736, model.py ple_embedding) is a lookup, so a token uses one row of 1,152; the token embedding counts in full because it is also the tied output head. No auxiliary heads; the 144 attention-sink scalars are part of the total."
+    },
+    "data": {
+      "manifest": [
+        "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+        "VariABleS_TrackF/results/italian_v1/metadata.json"
+      ],
+      "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+      "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+      "sources_and_revisions": [
+        {
+          "name": "FineWeb-2, Italian (ita_Latn)",
+          "dataset": "HuggingFaceFW/fineweb-2",
+          "config": "ita_Latn",
+          "split": "train",
+          "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+          "license": "ODC-By 1.0",
+          "selection": "the first 700 of 238,995 (file, row group) pairs of a seed-1337 permutation, files sorted by path; 700,000 documents",
+          "processing": {
+            "dedup_key": "sha256(NFC text, whitespace runs -> one space, stripped); first copy kept",
+            "exact_duplicates_removed": 0,
+            "empty_removed": 0,
+            "filters": "none beyond FineWeb-2; no rehydration",
+            "split": "documents shuffled with seed; test then dev filled to their token targets; train is the rest, in shuffled order",
+            "seed": 1337
+          },
+          "files": {
+            "train": {
+              "tokens": 831386968,
+              "documents": 691591,
+              "sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d"
+            },
+            "dev": {
+              "tokens": 5002252,
+              "documents": 4259,
+              "sha256": "6349fd931e604e3a8f5f758e0ac3208047ed8fbd436e19b6d697c6d45360b095"
+            },
+            "test": {
+              "tokens": 5000106,
+              "documents": 4150,
+              "sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6"
+            }
+          },
+          "training_order_this_run": {
+            "seed": 1339,
+            "train_sha256": "1d4e399403155e7d82695829c2adba54cceba3c0a10237ce099a9e17a678f198",
+            "method": "numpy default_rng(seed).permutation over whole training documents"
+          },
+          "built_with": [
+            "python VariABleS_TrackF/src/download_italian.py --out-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1",
+            "python VariABleS_TrackF/src/build_italian.py --slice-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1 --out-dir VariABleS_TrackF/data/italian_v1",
+            "python VariABleS_TrackF/src/shuffle_italian_train.py --italian-dir VariABleS_TrackF/data/italian_v1 --seed 1339"
+          ],
+          "manifests": [
+            "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+            "VariABleS_TrackF/results/italian_v1/metadata.json"
+          ]
+        },
+        {
+          "name": "course frozen English validation set",
+          "file": "miniple-challenge_original/baselines/validation/val_l2.bin",
+          "tokens": 5000001,
+          "documents": 5809,
+          "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8"
+        }
+      ],
+      "mixture_by_token_count": {
+        "italian": 499875840,
+        "english_replay": 0
+      },
+      "nonpadding_token_exposures": 499875840,
+      "replayed_tokens": {
+        "english_replay_data": 0,
+        "repeated_within_run": 0,
+        "repeated_after_restart": 0
+      },
+      "auxiliary_prediction_events": 0,
+      "sft_unmasked_response_tokens": null,
+      "note": "Packed documents with one <|bos|> each and no padding, so every input position is one next-token target. replayed_tokens: English replay data read once; no token was read twice (checked against the file lengths) and no run was restarted."
+    },
+    "training": {
+      "effective_batch_tokens": 163840,
+      "context_length": 2048,
+      "optimizer_and_schedule": "New optimizer state (weights-only load of M0). Muon for hidden matrices (peak lr 2.4e-4, momentum 0.95, 5 Newton–Schulz steps) and AdamW for embeddings and norms (peak lr 1.8e-4, betas 0.9 and 0.95); weight decay 0.1; gradient clipping 1.0. Learning rates 0.3× the original ones, chosen in the pilots (ledger rows 12–14). Warmup-stable-decay: linear warmup over 153 updates (25,000,000 tokens), constant until update 2,289, linear decay to zero over 762 updates (125,000,000 tokens); 3,051 updates of 20 × 4 × 2,048 tokens.",
+      "precision": "bfloat16; attention backend 'auto' and loss backend 'auto', chosen by the course model code (FlashAttention 2.8.3.post1 and Liger 0.8.4 installed; the course evaluator on this machine reports 'flash' and 'liger')",
+      "eval_grid_tokens": 8192000,
+      "all_attempts_gpu_hours": 22.2,
+      "note": "In-run evaluation every 8,192,000 tokens; the course's 40,960,000-token grid is a multiple, so every course grid point was evaluated. all_attempts_gpu_hours: rented GPU time of the whole project from the ledger's running totals (approximate; about 6.37 USD, storage not included), every attempt in REPORT.md table T5."
+    },
+    "evaluation": {
+      "final_ce": 3.808911330997944,
+      "final_ce_note": "course scripts/evaluate_loss.py on the final checkpoint: full vocabulary, the first 128 × 2,048 targets of val_l2.bin, batch 20, bfloat16. Track F's primary metric, Italian test CE, is in task_specific_outputs.",
+      "target_ce": 3.0082439556717873,
+      "target_reached": false,
+      "target_note": "Track F reading: whether the final checkpoint's English CE on the course protocol is at or below the course 3B model's, i.e. English retention against that reference. Not a B/C crossing claim: training starts from M0 at 2.7996, already below the target. In-run English CE (same 128 sequences) rose above the target at 24,576,000 tokens, peaked at 3.860 (401,408,000 tokens) and ended at 3.8089, above it.",
+      "preceding_evaluation": null,
+      "qualifying_evaluation": null,
+      "actual_evaluation_token_positions": [
+        0,
+        1146880,
+        2129920,
+        5079040,
+        8192000,
+        10158080,
+        16384000,
+        24576000,
+        32768000,
+        40960000,
+        49152000,
+        57344000,
+        65536000,
+        73728000,
+        81920000,
+        90112000,
+        98304000,
+        106496000,
+        114688000,
+        122880000,
+        131072000,
+        139264000,
+        147456000,
+        155648000,
+        163840000,
+        172032000,
+        180224000,
+        188416000,
+        196608000,
+        204800000,
+        212992000,
+        221184000,
+        229376000,
+        237568000,
+        245760000,
+        253952000,
+        262144000,
+        270336000,
+        278528000,
+        286720000,
+        294912000,
+        303104000,
+        311296000,
+        319488000,
+        327680000,
+        335872000,
+        344064000,
+        352256000,
+        360448000,
+        368640000,
+        376832000,
+        385024000,
+        393216000,
+        401408000,
+        409600000,
+        417792000,
+        425984000,
+        434176000,
+        442368000,
+        450560000,
+        458752000,
+        466944000,
+        475136000,
+        483328000,
+        491520000,
+        499712000,
+        499875840
+      ],
+      "checkpoint_sha256": "f914ea9754a2f21ed7ad6b7a0c33c0b21f54ad8c7fce9d1e9435a689285e9e16",
+      "benchmark_outputs": [
+        {
+          "suite": "course zero-shot four-task suite, full sets, no --limit",
+          "file": "VariABleS_TrackF/results/english_benchmarks/m1_s1339.json",
+          "evaluator": "miniple-challenge_original/scripts/evaluate.py (unchanged; only log_samples=True is added)",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "dataset_revisions": {
+            "Rowan/hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+            "baber/piqa": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+            "allenai/ai2_arc": "210d026faf9955653af8916fad021475a3f00453"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "hellaswag": {
+              "n": 10042,
+              "reported_metric": "acc_norm",
+              "acc": 0.28649671380203146,
+              "acc_stderr": 0.00451200245975772,
+              "acc_norm": 0.3095996813383788,
+              "acc_norm_stderr": 0.004613837138810504,
+              "control_M0": {
+                "acc_norm": 0.3906592312288389
+              }
+            },
+            "piqa": {
+              "n": 1838,
+              "reported_metric": "acc",
+              "acc": 0.5957562568008705,
+              "acc_stderr": 0.011449891763007486,
+              "acc_norm": 0.5914036996735582,
+              "acc_norm_stderr": 0.011469240387245224,
+              "control_M0": {
+                "acc": 0.6751904243743199
+              }
+            },
+            "arc_easy": {
+              "n": 2376,
+              "reported_metric": "acc",
+              "acc": 0.4031986531986532,
+              "acc_stderr": 0.010065668576794674,
+              "acc_norm": 0.39225589225589225,
+              "acc_norm_stderr": 0.010018744689649993,
+              "control_M0": {
+                "acc": 0.5837542087542088
+              }
+            },
+            "arc_challenge": {
+              "n": 1172,
+              "reported_metric": "acc_norm",
+              "acc": 0.197098976109215,
+              "acc_stderr": 0.011625047669880649,
+              "acc_norm": 0.23976109215017063,
+              "acc_norm_stderr": 0.012476304127453939,
+              "control_M0": {
+                "acc_norm": 0.2790102389078498
+              }
+            }
+          }
+        }
+      ],
+      "task_specific_outputs": [
+        {
+          "name": "Italian test CE (Track F's primary metric)",
+          "file": "VariABleS_TrackF/results/ce/m1_s1339_italian_test.json",
+          "data_sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 2.0373914349230526,
+          "ce_se": 0.0069312514557458,
+          "perplexity": 7.670573887370347,
+          "bits_per_byte": 1.0696788917300228,
+          "control_M0": {
+            "ce": 4.215187450013948,
+            "bits_per_byte": 2.2130735226809817
+          },
+          "difference_vs_M0": {
+            "mean": -2.1777960150908955,
+            "paired_se": 0.006954794143784154
+          }
+        },
+        {
+          "name": "English CE on all 2,441 validation sequences (retention)",
+          "file": "VariABleS_TrackF/results/ce/m1_s1339_english_all.json",
+          "data_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 3.8243876070040557,
+          "ce_se": 0.00786934466089508,
+          "perplexity": 45.80474127287766,
+          "bits_per_byte": 1.1833039519827222,
+          "control_M0": {
+            "ce": 2.820038364845336,
+            "bits_per_byte": 0.872548205038894
+          },
+          "difference_vs_M0": {
+            "mean": 1.0043492421587195,
+            "paired_se": 0.003526563269538881
+          }
+        },
+        {
+          "name": "Italian benchmarks (task 32): MultiBLiMP-ita, ITA-Bench HellaSwag-ita and PIQA-ita, Evalita FAQ prompts 1, 2, 5, 6",
+          "file": "VariABleS_TrackF/results/italian_benchmarks/m1_s1339.json",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "ita_bench_commit": "9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9",
+          "dataset_revisions": {
+            "multiblimp": "de923efa8d2483d6b13364ee68e65308e990a991",
+            "hellaswag": "3677daa0f839db629f3f28fd59042970f6f6687c",
+            "piqa": "6751d4e78b80ffb283af2e36c2f69b3d3c9c6050",
+            "evalita_faq": "c78458ff3e660c06db8175550183cbe3febc39ae"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "multiblimp_ita": {
+              "n": 2999,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.9259753251083694,
+              "acc_stderr": 0.004781587935863836,
+              "acc_norm": 0.9086362120706902,
+              "acc_norm_stderr": 0.005262186725522209,
+              "control_M0": {
+                "acc_norm": 0.555185061687229
+              }
+            },
+            "itabench_hellaswag_it-it": {
+              "n": 9998,
+              "reported_metric": "acc_norm",
+              "chance": 0.25,
+              "acc": 0.29495899179835966,
+              "acc_stderr": 0.004560927440038865,
+              "acc_norm": 0.31976395279055814,
+              "acc_norm_stderr": 0.004664549724879385,
+              "control_M0": {
+                "acc_norm": 0.28945789157831564
+              }
+            },
+            "itabench_piqa_it-it": {
+              "n": 1713,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.5709281961471103,
+              "acc_stderr": 0.011962001534827994,
+              "acc_norm": 0.5837711617046117,
+              "acc_norm_stderr": 0.011913394460115105,
+              "control_M0": {
+                "acc_norm": 0.5271453590192644
+              }
+            },
+            "evalita-mp_faq_prompt-1": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26184538653366585,
+              "acc_stderr": 0.02198194600602395,
+              "control_M0": {
+                "acc": 0.2593516209476309
+              }
+            },
+            "evalita-mp_faq_prompt-2": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26433915211970077,
+              "acc_stderr": 0.022049034263224458,
+              "control_M0": {
+                "acc": 0.2543640897755611
+              }
+            },
+            "evalita-mp_faq_prompt-5": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26184538653366585,
+              "acc_stderr": 0.02198194600602395,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            },
+            "evalita-mp_faq_prompt-6": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26184538653366585,
+              "acc_stderr": 0.02198194600602395,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            }
+          }
+        },
+        {
+          "name": "Generated samples (task 49)",
+          "file": "VariABleS_TrackF/results/generations/m1_s1339.json",
+          "settings": "VariABleS_TrackF/src/prompts.json (frozen)",
+          "labels_file": "VariABleS_TrackF/results/generations/labels.json",
+          "labels": {
+            "it_fact": "none",
+            "it_recipe": "invented_facts",
+            "it_news": "none",
+            "it_story": "none",
+            "it_science": "off_topic",
+            "en_fact": "repetition",
+            "en_story": "repetition",
+            "en_course": "repetition",
+            "it_course": "off_topic"
+          }
+        },
+        {
+          "name": "Success criteria (arm level, task 67)",
+          "file": "VariABleS_TrackF/results/statistics/ce_scorecard.md",
+          "overall_hypothesis_supported": true
+        },
+        {
+          "name": "Training curves",
+          "file": "VariABleS_TrackF/results/runs/m1_s1339/metrics.jsonl",
+          "content": "Italian dev and English validation CE at every evaluation position; training loss split by language (loss_italian, loss_english)",
+          "figures": "VariABleS_TrackF/results/figures/final/"
+        }
+      ],
+      "test_set_status": "Italian test split (4,150 documents, 2,441 sequences scored) evaluated once, for every model together after training (ledger row 31, 2026-12-11: test set used; no rerun). English: the course's public validation set, a development measurement; its first 128 sequences also guided the learning-rate choice, and the robustness check uses the other 2,313. No instructor-held-out test set was used."
+    },
+    "timing": {
+      "definition": "Wall-clock time from the start of the trainer's main() (after Python imports) to the saved final checkpoint: wall_clock_hours in metrics.jsonl (time.time()). It includes data and model setup, torch.compile, every update, the in-run evaluations and snapshot saves. Track F makes no time-to-target claim.",
+      "process_to_target_seconds": null,
+      "training_start_to_target_seconds": null,
+      "compile_cache_policy": "default TorchInductor cache in /tmp, warm across runs on this box; training runs on this machine, in order: seed check, M1 seeds 1337–1339, M2 seeds 1337–1339 (ledger rows 20–27)",
+      "segments_and_interruptions": [
+        {
+          "segment": 1,
+          "updates": [
+            0,
+            3051
+          ],
+          "start_utc": "2026-12-10T20:15:46+00:00",
+          "end_utc": "2026-12-10T22:11:00+00:00",
+          "wall_clock_seconds": 6914.2,
+          "restarts": 0
+        }
+      ],
+      "preprocessing_seconds": {
+        "italian_slice_download_laptop": 567.9,
+        "italian_build_gpu_machine_cpu": 497.9,
+        "note": "CPU only. The slice was first downloaded on a laptop (2026-12-07, slice_manifest.json) and downloaded again on the GPU machine before this build (2026-12-10; that download is not timed on its own, ledger row 18). The seed copies, the cleaned English replay files and the overlap checks are in ledger rows 17, 18 and 24."
+      },
+      "peak_allocated_gib": 19.244557857513428,
+      "peak_reserved_gib": 19.51953125
+    },
+    "environment": {
+      "gpu_model_and_uuid": "NVIDIA GeForce RTX 3090 (GPU-405051a1-cf98-c0ee-eb2e-6b3ef27dfce5), 24576 MiB; Vast.ai instance 65121585",
+      "gpu_power_clock_policy": "power limit 370.00 W (default 370.00 W), persistence mode enabled, compute mode Default, application clocks not active; we changed no GPU setting (no nvidia-smi power or clock command in results/box_65121585/scripts/)",
+      "driver_cuda_pytorch": "driver 610.57.04, CUDA 13.3 (host); PyTorch 2.8.0+cu128; FlashAttention 2.8.3.post1, Liger 0.8.4",
+      "package_versions_file": "VariABleS_TrackF/results/env_65121585/pip_freeze.txt",
+      "cpu_ram_storage": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz, 8 CPUs; 31 GiB RAM (3 GiB swap); 150G disk (overlay); records in VariABleS_TrackF/results/env_65121585/",
+      "compile_and_thread_settings": "torch.compile, mode max-autotune-no-cudagraphs; OMP_NUM_THREADS=4, TORCHINDUCTOR_COMPILE_THREADS=4"
+    },
+    "correctness_checks": [
+      {
+        "check": "Supplied checkpoint reproduced",
+        "result": "course evaluator on M0: 2.799646 vs supplied 2.799718 (difference 0.00007, tolerance 0.001)",
+        "evidence": "VariABleS_TrackF/results/ce/m0_english_128_course.json; miniple-challenge_original/baselines/50b/evaluation_metadata.json; ledger rows 7 and 31"
+      },
+      {
+        "check": "Weights-only load",
+        "result": "this run's step-0 English CE 2.799645945 equals M0's 2.799645945",
+        "evidence": "VariABleS_TrackF/results/runs/m1_s1339/metrics.jsonl (step 0)"
+      },
+      {
+        "check": "Per-sequence scorer",
+        "result": "eval_ce.py on the first 128 English sequences 3.8088 vs the course evaluator 3.8089 (difference 0.0002)",
+        "evidence": "VariABleS_TrackF/results/statistics/ce_stats.json"
+      },
+      {
+        "check": "Seed changes the run",
+        "result": "over updates 10–50 the largest training-loss difference is 0.0025 with the same data (GPU non-determinism) and 0.0221 with the seed's own order",
+        "evidence": "VariABleS_TrackF/results/seed_check.json; ledger row 20"
+      },
+      {
+        "check": "Italian splits",
+        "result": "no shared document id or text between splits: True; special tokens inside documents: 0",
+        "evidence": "VariABleS_TrackF/results/runs/m1_s1339/metrics.jsonl (start event: metadata of the Italian build this run read); VariABleS_TrackF/results/italian_v1/metadata.json"
+      },
+      {
+        "check": "Paired Italian stream",
+        "result": "M1 and M2 with seed 1339 read the same training file (1d4e39940315…); its first 399,933,440 tokens, the part M2 reads, have SHA256 57d64b2f0bcd…",
+        "evidence": "VariABleS_TrackF/results/data_order_evidence.json; metrics.jsonl start events"
+      },
+      {
+        "check": "Checkpoint identity",
+        "result": "the same SHA256 in metrics.jsonl, checkpoints_sha256.txt and every evaluation output",
+        "evidence": "VariABleS_TrackF/results/checkpoints_sha256.txt"
+      }
+    ],
+    "limitations": [
+      "One peak learning rate (0.3× the original, chosen on 40M-token pilots) and one replay share (20%); the conclusions hold at this setting only.",
+      "M2 reads 99,942,400 fewer Italian tokens than M1: the design cannot separate the effect of the English data from lighter Italian training (PROPOSAL.md).",
+      "3 seeds per arm: a rough spread only. The seed sets the Italian document order; the English replay slice is the same for every seed.",
+      "English results are on the course's public validation set (development measurement); see test_set_status.",
+      "The Italian benchmarks are mostly translations of English tasks; Evalita FAQ stays near chance for every model.",
+      "79% of the Italian dev documents and 79% of the test documents come from a website that also appears in train (whole documents are never shared).",
+      "GPU-hours and cost are estimates from hourly rates and rented time (about 22.2 GPU-hours, 6.37 USD), not read from the billing page; storage not included."
+    ],
+    "not_applicable": {
+      "evaluation.preceding_evaluation": "Tracks B/C only (the scheduled evaluation before a first target crossing).",
+      "evaluation.qualifying_evaluation": "Tracks B/C only. Track F starts from M0, whose English CE is already below the target, so there is no first crossing; see evaluation.target_note.",
+      "timing.process_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "timing.training_start_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "data.sft_unmasked_response_tokens": "No SFT stage."
+    }
+  },
+  {
+    "schema_version": 1,
+    "status": "complete",
+    "generated_by": "VariABleS_TrackF/src/make_result_json.py (task 55), from the files named in each field",
+    "track": "F, build an Italian model: starting condition 1, continued pretraining of the supplied 50B English checkpoint",
+    "arm": "M2: 20% English replay",
+    "run_name": "m2_s1337",
+    "hypothesis": "At the same 500M-token budget, replacing 20% of the Italian tokens with English text from the pretraining distribution (M2) gives a smaller English increase than Italian-only training (M1), while keeping most of M1's Italian gain. (PROPOSAL.md; success criteria and thresholds fixed there before the runs.)",
+    "code_revision_or_patch": "82cb25c (+ f4ff0e7 replay scripts) (ledger row 25); metrics.jsonl logs the revision as 'unknown' because git refused to read the copy on the GPU machine ('detected dubious ownership' in VariABleS_TrackF/results/box_65121585/logs/)",
+    "command": "OMP_NUM_THREADS=4 TORCHINDUCTOR_COMPILE_THREADS=4 python VariABleS_TrackF/src/continue_pretraining.py --init-checkpoint miniple-challenge_original/baselines/50b/final_l3_mix.pt --italian-dir VariABleS_TrackF/data/italian_v1 --out-dir VariABleS_TrackF/runs/m2_s1337 --seed 1337 --total-tokens 500000000 --warmup-tokens 25000000 --decay-tokens 125000000 --lr 1.8e-4 --muon-lr 2.4e-4 --eval-every-tokens 8192000 --compile --price-per-hour 0.282 --english-share 0.2 --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l2_noval.bin --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l3_qa_noval.bin --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l2_noval.bin --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l3_style_noval.bin",
+    "seed": 1337,
+    "starting_condition": "weights of the supplied 50B checkpoint (final_l3_mix.pt) loaded into a new training stage: new optimizer state, learning-rate schedule and data order (no --resume)",
+    "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+    "inherited_training_tokens": 49999872000,
+    "parameters": {
+      "unique_total_during_training": 146496016,
+      "trainable": 146496016,
+      "active_per_token": 108748432,
+      "auxiliary": 0,
+      "deployed": 146496016,
+      "note": "The course architecture, unchanged; every parameter is trained (metrics.jsonl counts parameters with requires_grad, 146,496,016, the course's unique count). Active per token: the PLE table (32,768 × 1,152 = 37,748,736, model.py ple_embedding) is a lookup, so a token uses one row of 1,152; the token embedding counts in full because it is also the tied output head. No auxiliary heads; the 144 attention-sink scalars are part of the total."
+    },
+    "data": {
+      "manifest": [
+        "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+        "VariABleS_TrackF/results/italian_v1/metadata.json",
+        "VariABleS_TrackF/results/english_replay_noval_metadata.json",
+        "VariABleS_TrackF/results/replay_overlap_noval.json"
+      ],
+      "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+      "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+      "sources_and_revisions": [
+        {
+          "name": "FineWeb-2, Italian (ita_Latn)",
+          "dataset": "HuggingFaceFW/fineweb-2",
+          "config": "ita_Latn",
+          "split": "train",
+          "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+          "license": "ODC-By 1.0",
+          "selection": "the first 700 of 238,995 (file, row group) pairs of a seed-1337 permutation, files sorted by path; 700,000 documents",
+          "processing": {
+            "dedup_key": "sha256(NFC text, whitespace runs -> one space, stripped); first copy kept",
+            "exact_duplicates_removed": 0,
+            "empty_removed": 0,
+            "filters": "none beyond FineWeb-2; no rehydration",
+            "split": "documents shuffled with seed; test then dev filled to their token targets; train is the rest, in shuffled order",
+            "seed": 1337
+          },
+          "files": {
+            "train": {
+              "tokens": 831386968,
+              "documents": 691591,
+              "sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d"
+            },
+            "dev": {
+              "tokens": 5002252,
+              "documents": 4259,
+              "sha256": "6349fd931e604e3a8f5f758e0ac3208047ed8fbd436e19b6d697c6d45360b095"
+            },
+            "test": {
+              "tokens": 5000106,
+              "documents": 4150,
+              "sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6"
+            }
+          },
+          "training_order_this_run": {
+            "seed": 1337,
+            "train_sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d",
+            "method": "the build's own order (a seed-1337 shuffle)"
+          },
+          "built_with": [
+            "python VariABleS_TrackF/src/download_italian.py --out-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1",
+            "python VariABleS_TrackF/src/build_italian.py --slice-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1 --out-dir VariABleS_TrackF/data/italian_v1"
+          ],
+          "manifests": [
+            "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+            "VariABleS_TrackF/results/italian_v1/metadata.json"
+          ]
+        },
+        {
+          "name": "MiniPLE 3B English corpus (course release data-3b-v1), cooldown files",
+          "upstream": [
+            {
+              "dataset": "openbmb/Ultra-FineWeb",
+              "revision": "02c85641e3d19a854be2e09139c25adaa9518063"
+            },
+            {
+              "dataset": "openbmb/Ultra-FineWeb-L3",
+              "revision": "bc3b1ba986fcaef6871b9790a413b16267c2de0f"
+            }
+          ],
+          "files": [
+            {
+              "source": "decay_l2.bin",
+              "source_sha256": "138786abc20a07f3e162b815ac71029fe65dbfd07cec06ea013499b0323fe007",
+              "cleaned_file": "decay_l2_noval.bin",
+              "cleaned_sha256": "5c065796274ec82caf4a0ade36c1600609572eac3c7ab2dd61342ca88e63e9f6",
+              "cleaned_tokens": 60000017,
+              "dropped_documents": 684,
+              "tokens_read_this_run": 49971200
+            },
+            {
+              "source": "decay_l3_qa.bin",
+              "source_sha256": "1c50faaeecd7f1b4dfbe3633c2482328336eab3125944c5cfde99382252f5b4c",
+              "cleaned_file": "decay_l3_qa_noval.bin",
+              "cleaned_sha256": "a15e1877d31f9a4676795d93ac111dd5be69c415fd48cd647ace2b535f2e4c36",
+              "cleaned_tokens": 30000402,
+              "dropped_documents": 92,
+              "tokens_read_this_run": 24985600
+            },
+            {
+              "source": "decay_l3_style.bin",
+              "source_sha256": "4781f76e372668310009b5f67578fb6393856212ac2853c3bf6554df4cd510de",
+              "cleaned_file": "decay_l3_style_noval.bin",
+              "cleaned_sha256": "0e0e1b0e7bbf26a6cc6d6abf2e4a0000c24f7462384bdf7e2e9319674b44f28a",
+              "cleaned_tokens": 30000045,
+              "dropped_documents": 3,
+              "tokens_read_this_run": 24985600
+            }
+          ],
+          "selection": "each file read in order from its start, the same slice for every seed; English micro-batches cycle decay_l2_noval.bin, decay_l3_qa_noval.bin, decay_l2_noval.bin, decay_l3_style_noval.bin",
+          "processing": "drop documents that are an exact copy of a validation document or share a 50-token run with one; keep order and <|bos|> packing",
+          "overlap_with_validation": {
+            "exact_shared_val_documents": 0,
+            "near_shared_val_documents": 0,
+            "scored_targets_in_shared_runs": 0
+          },
+          "built_with": "src/build_clean_replay.py, exact command in ledger row 17; rebuilt on the GPU machine with matching SHA256s (row 24)",
+          "manifests": [
+            "VariABleS_TrackF/results/english_replay_noval_metadata.json",
+            "VariABleS_TrackF/results/replay_overlap_noval.json"
+          ]
+        },
+        {
+          "name": "course frozen English validation set",
+          "file": "miniple-challenge_original/baselines/validation/val_l2.bin",
+          "tokens": 5000001,
+          "documents": 5809,
+          "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8"
+        }
+      ],
+      "mixture_by_token_count": {
+        "italian": 399933440,
+        "english_replay": 99942400,
+        "english_replay_by_file": {
+          "decay_l2_noval.bin": 49971200,
+          "decay_l3_qa_noval.bin": 24985600,
+          "decay_l3_style_noval.bin": 24985600
+        }
+      },
+      "nonpadding_token_exposures": 499875840,
+      "replayed_tokens": {
+        "english_replay_data": 99942400,
+        "repeated_within_run": 0,
+        "repeated_after_restart": 0
+      },
+      "auxiliary_prediction_events": 0,
+      "sft_unmasked_response_tokens": null,
+      "note": "Packed documents with one <|bos|> each and no padding, so every input position is one next-token target. replayed_tokens: English replay data read once; no token was read twice (checked against the file lengths) and no run was restarted."
+    },
+    "training": {
+      "effective_batch_tokens": 163840,
+      "context_length": 2048,
+      "optimizer_and_schedule": "New optimizer state (weights-only load of M0). Muon for hidden matrices (peak lr 2.4e-4, momentum 0.95, 5 Newton–Schulz steps) and AdamW for embeddings and norms (peak lr 1.8e-4, betas 0.9 and 0.95); weight decay 0.1; gradient clipping 1.0. Learning rates 0.3× the original ones, chosen in the pilots (ledger rows 12–14). Warmup-stable-decay: linear warmup over 153 updates (25,000,000 tokens), constant until update 2,289, linear decay to zero over 762 updates (125,000,000 tokens); 3,051 updates of 20 × 4 × 2,048 tokens.",
+      "precision": "bfloat16; attention backend 'auto' and loss backend 'auto', chosen by the course model code (FlashAttention 2.8.3.post1 and Liger 0.8.4 installed; the course evaluator on this machine reports 'flash' and 'liger')",
+      "eval_grid_tokens": 8192000,
+      "all_attempts_gpu_hours": 22.2,
+      "note": "In-run evaluation every 8,192,000 tokens; the course's 40,960,000-token grid is a multiple, so every course grid point was evaluated. all_attempts_gpu_hours: rented GPU time of the whole project from the ledger's running totals (approximate; about 6.37 USD, storage not included), every attempt in REPORT.md table T5."
+    },
+    "evaluation": {
+      "final_ce": 3.0065624117851257,
+      "final_ce_note": "course scripts/evaluate_loss.py on the final checkpoint: full vocabulary, the first 128 × 2,048 targets of val_l2.bin, batch 20, bfloat16. Track F's primary metric, Italian test CE, is in task_specific_outputs.",
+      "target_ce": 3.0082439556717873,
+      "target_reached": true,
+      "target_note": "Track F reading: whether the final checkpoint's English CE on the course protocol is at or below the course 3B model's, i.e. English retention against that reference. Not a B/C crossing claim: training starts from M0 at 2.7996, already below the target. In-run English CE (same 128 sequences) rose above the target at 139,264,000 tokens, peaked at 3.063 (352,256,000 tokens) and ended at 3.0066. The margin, 0.0017, is far smaller than the 0.031 standard error of a 128-sequence mean, and we did not evaluate the 3B model ourselves, so no paired comparison is possible: read it as level with the 3B model, not better.",
+      "preceding_evaluation": null,
+      "qualifying_evaluation": null,
+      "actual_evaluation_token_positions": [
+        0,
+        1146880,
+        2129920,
+        5079040,
+        8192000,
+        10158080,
+        16384000,
+        24576000,
+        32768000,
+        40960000,
+        49152000,
+        57344000,
+        65536000,
+        73728000,
+        81920000,
+        90112000,
+        98304000,
+        106496000,
+        114688000,
+        122880000,
+        131072000,
+        139264000,
+        147456000,
+        155648000,
+        163840000,
+        172032000,
+        180224000,
+        188416000,
+        196608000,
+        204800000,
+        212992000,
+        221184000,
+        229376000,
+        237568000,
+        245760000,
+        253952000,
+        262144000,
+        270336000,
+        278528000,
+        286720000,
+        294912000,
+        303104000,
+        311296000,
+        319488000,
+        327680000,
+        335872000,
+        344064000,
+        352256000,
+        360448000,
+        368640000,
+        376832000,
+        385024000,
+        393216000,
+        401408000,
+        409600000,
+        417792000,
+        425984000,
+        434176000,
+        442368000,
+        450560000,
+        458752000,
+        466944000,
+        475136000,
+        483328000,
+        491520000,
+        499712000,
+        499875840
+      ],
+      "checkpoint_sha256": "95cd53ef9409bcdd3e9aef4f9bec09b96fd1e8124597a71bea38cb32c35d667b",
+      "benchmark_outputs": [
+        {
+          "suite": "course zero-shot four-task suite, full sets, no --limit",
+          "file": "VariABleS_TrackF/results/english_benchmarks/m2_s1337.json",
+          "evaluator": "miniple-challenge_original/scripts/evaluate.py (unchanged; only log_samples=True is added)",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "dataset_revisions": {
+            "Rowan/hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+            "baber/piqa": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+            "allenai/ai2_arc": "210d026faf9955653af8916fad021475a3f00453"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "hellaswag": {
+              "n": 10042,
+              "reported_metric": "acc_norm",
+              "acc": 0.3101971718781119,
+              "acc_stderr": 0.004616288245259787,
+              "acc_norm": 0.35660227046405096,
+              "acc_norm_stderr": 0.004780169873332956,
+              "control_M0": {
+                "acc_norm": 0.3906592312288389
+              }
+            },
+            "piqa": {
+              "n": 1838,
+              "reported_metric": "acc",
+              "acc": 0.6534276387377584,
+              "acc_stderr": 0.011103020320872277,
+              "acc_norm": 0.6376496191512514,
+              "acc_norm_stderr": 0.011215040215104454,
+              "control_M0": {
+                "acc": 0.6751904243743199
+              }
+            },
+            "arc_easy": {
+              "n": 2376,
+              "reported_metric": "acc",
+              "acc": 0.5332491582491582,
+              "acc_stderr": 0.010237073872130749,
+              "acc_norm": 0.4810606060606061,
+              "acc_norm_stderr": 0.010252420496894399,
+              "control_M0": {
+                "acc": 0.5837542087542088
+              }
+            },
+            "arc_challenge": {
+              "n": 1172,
+              "reported_metric": "acc_norm",
+              "acc": 0.2431740614334471,
+              "acc_stderr": 0.012536554144587002,
+              "acc_norm": 0.26706484641638223,
+              "acc_norm_stderr": 0.01292893319649643,
+              "control_M0": {
+                "acc_norm": 0.2790102389078498
+              }
+            }
+          }
+        }
+      ],
+      "task_specific_outputs": [
+        {
+          "name": "Italian test CE (Track F's primary metric)",
+          "file": "VariABleS_TrackF/results/ce/m2_s1337_italian_test.json",
+          "data_sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 2.084708824210458,
+          "ce_se": 0.006759303813034436,
+          "perplexity": 8.042249432412037,
+          "bits_per_byte": 1.0945216449020079,
+          "control_M0": {
+            "ce": 4.215187450013948,
+            "bits_per_byte": 2.2130735226809817
+          },
+          "difference_vs_M0": {
+            "mean": -2.13047862580349,
+            "paired_se": 0.00661668717864617
+          },
+          "difference_vs_M1_same_seed": {
+            "mean": 0.04788945264281039,
+            "paired_se": 0.0006116116873493999
+          }
+        },
+        {
+          "name": "English CE on all 2,441 validation sequences (retention)",
+          "file": "VariABleS_TrackF/results/ce/m2_s1337_english_all.json",
+          "data_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 3.0243965249626132,
+          "ce_se": 0.007865476504032343,
+          "perplexity": 20.581580492662926,
+          "bits_per_byte": 0.9357786731127425,
+          "control_M0": {
+            "ce": 2.820038364845336,
+            "bits_per_byte": 0.872548205038894
+          },
+          "difference_vs_M0": {
+            "mean": 0.20435816011727712,
+            "paired_se": 0.0016494918650742621
+          },
+          "difference_vs_M1_same_seed": {
+            "mean": -0.7795510957691328,
+            "paired_se": 0.0023775292702808925
+          }
+        },
+        {
+          "name": "Italian benchmarks (task 32): MultiBLiMP-ita, ITA-Bench HellaSwag-ita and PIQA-ita, Evalita FAQ prompts 1, 2, 5, 6",
+          "file": "VariABleS_TrackF/results/italian_benchmarks/m2_s1337.json",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "ita_bench_commit": "9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9",
+          "dataset_revisions": {
+            "multiblimp": "de923efa8d2483d6b13364ee68e65308e990a991",
+            "hellaswag": "3677daa0f839db629f3f28fd59042970f6f6687c",
+            "piqa": "6751d4e78b80ffb283af2e36c2f69b3d3c9c6050",
+            "evalita_faq": "c78458ff3e660c06db8175550183cbe3febc39ae"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "multiblimp_ita": {
+              "n": 2999,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.9139713237745916,
+              "acc_stderr": 0.005121204173391366,
+              "acc_norm": 0.8956318772924308,
+              "acc_norm_stderr": 0.005583839067270395,
+              "control_M0": {
+                "acc_norm": 0.555185061687229
+              }
+            },
+            "itabench_hellaswag_it-it": {
+              "n": 9998,
+              "reported_metric": "acc_norm",
+              "chance": 0.25,
+              "acc": 0.2966593318663733,
+              "acc_stderr": 0.004568535730834794,
+              "acc_norm": 0.3217643528705741,
+              "acc_norm_stderr": 0.004672232264724876,
+              "control_M0": {
+                "acc_norm": 0.28945789157831564
+              }
+            },
+            "itabench_piqa_it-it": {
+              "n": 1713,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.5627553998832457,
+              "acc_stderr": 0.011988647272570258,
+              "acc_norm": 0.5796847635726795,
+              "acc_norm_stderr": 0.011929757873861154,
+              "control_M0": {
+                "acc_norm": 0.5271453590192644
+              }
+            },
+            "evalita-mp_faq_prompt-1": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26683291770573564,
+              "acc_stderr": 0.022115216013775436,
+              "control_M0": {
+                "acc": 0.2593516209476309
+              }
+            },
+            "evalita-mp_faq_prompt-2": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26433915211970077,
+              "acc_stderr": 0.022049034263224458,
+              "control_M0": {
+                "acc": 0.2543640897755611
+              }
+            },
+            "evalita-mp_faq_prompt-5": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26932668329177056,
+              "acc_stderr": 0.022180499372130062,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            },
+            "evalita-mp_faq_prompt-6": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26932668329177056,
+              "acc_stderr": 0.022180499372130062,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            }
+          }
+        },
+        {
+          "name": "Generated samples (task 49)",
+          "file": "VariABleS_TrackF/results/generations/m2_s1337.json",
+          "settings": "VariABleS_TrackF/src/prompts.json (frozen)",
+          "labels_file": "VariABleS_TrackF/results/generations/labels.json",
+          "labels": {
+            "it_fact": "invented_facts",
+            "it_recipe": "invented_facts",
+            "it_news": "none",
+            "it_story": "grammar",
+            "it_science": "off_topic",
+            "en_fact": "repetition",
+            "en_story": "none",
+            "en_course": "none",
+            "it_course": "none"
+          }
+        },
+        {
+          "name": "Success criteria (arm level, task 67)",
+          "file": "VariABleS_TrackF/results/statistics/ce_scorecard.md",
+          "overall_hypothesis_supported": true,
+          "replay_hypothesis_supported": true
+        },
+        {
+          "name": "Training curves",
+          "file": "VariABleS_TrackF/results/runs/m2_s1337/metrics.jsonl",
+          "content": "Italian dev and English validation CE at every evaluation position; training loss split by language (loss_italian, loss_english)",
+          "figures": "VariABleS_TrackF/results/figures/final/"
+        }
+      ],
+      "test_set_status": "Italian test split (4,150 documents, 2,441 sequences scored) evaluated once, for every model together after training (ledger row 31, 2026-12-11: test set used; no rerun). English: the course's public validation set, a development measurement; its first 128 sequences also guided the learning-rate choice, and the robustness check uses the other 2,313. No instructor-held-out test set was used."
+    },
+    "timing": {
+      "definition": "Wall-clock time from the start of the trainer's main() (after Python imports) to the saved final checkpoint: wall_clock_hours in metrics.jsonl (time.time()). It includes data and model setup, torch.compile, every update, the in-run evaluations and snapshot saves. Track F makes no time-to-target claim.",
+      "process_to_target_seconds": null,
+      "training_start_to_target_seconds": null,
+      "compile_cache_policy": "default TorchInductor cache in /tmp, warm across runs on this box; training runs on this machine, in order: seed check, M1 seeds 1337–1339, M2 seeds 1337–1339 (ledger rows 20–27)",
+      "segments_and_interruptions": [
+        {
+          "segment": 1,
+          "updates": [
+            0,
+            3051
+          ],
+          "start_utc": "2026-12-10T22:49:15+00:00",
+          "end_utc": "2026-12-11T00:44:22+00:00",
+          "wall_clock_seconds": 6906.8,
+          "restarts": 0
+        }
+      ],
+      "preprocessing_seconds": {
+        "italian_slice_download_laptop": 567.9,
+        "italian_build_gpu_machine_cpu": 497.9,
+        "note": "CPU only. The slice was first downloaded on a laptop (2026-12-07, slice_manifest.json) and downloaded again on the GPU machine before this build (2026-12-10; that download is not timed on its own, ledger row 18). The seed copies, the cleaned English replay files and the overlap checks are in ledger rows 17, 18 and 24."
+      },
+      "peak_allocated_gib": 19.244557857513428,
+      "peak_reserved_gib": 19.51953125
+    },
+    "environment": {
+      "gpu_model_and_uuid": "NVIDIA GeForce RTX 3090 (GPU-405051a1-cf98-c0ee-eb2e-6b3ef27dfce5), 24576 MiB; Vast.ai instance 65121585",
+      "gpu_power_clock_policy": "power limit 370.00 W (default 370.00 W), persistence mode enabled, compute mode Default, application clocks not active; we changed no GPU setting (no nvidia-smi power or clock command in results/box_65121585/scripts/)",
+      "driver_cuda_pytorch": "driver 610.57.04, CUDA 13.3 (host); PyTorch 2.8.0+cu128; FlashAttention 2.8.3.post1, Liger 0.8.4",
+      "package_versions_file": "VariABleS_TrackF/results/env_65121585/pip_freeze.txt",
+      "cpu_ram_storage": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz, 8 CPUs; 31 GiB RAM (3 GiB swap); 150G disk (overlay); records in VariABleS_TrackF/results/env_65121585/",
+      "compile_and_thread_settings": "torch.compile, mode max-autotune-no-cudagraphs; OMP_NUM_THREADS=4, TORCHINDUCTOR_COMPILE_THREADS=4"
+    },
+    "correctness_checks": [
+      {
+        "check": "Supplied checkpoint reproduced",
+        "result": "course evaluator on M0: 2.799646 vs supplied 2.799718 (difference 0.00007, tolerance 0.001)",
+        "evidence": "VariABleS_TrackF/results/ce/m0_english_128_course.json; miniple-challenge_original/baselines/50b/evaluation_metadata.json; ledger rows 7 and 31"
+      },
+      {
+        "check": "Weights-only load",
+        "result": "this run's step-0 English CE 2.799645945 equals M0's 2.799645945",
+        "evidence": "VariABleS_TrackF/results/runs/m2_s1337/metrics.jsonl (step 0)"
+      },
+      {
+        "check": "Per-sequence scorer",
+        "result": "eval_ce.py on the first 128 English sequences 3.0063 vs the course evaluator 3.0066 (difference 0.0003)",
+        "evidence": "VariABleS_TrackF/results/statistics/ce_stats.json"
+      },
+      {
+        "check": "Seed changes the run",
+        "result": "over updates 10–50 the largest training-loss difference is 0.0025 with the same data (GPU non-determinism) and 0.0221 with the seed's own order",
+        "evidence": "VariABleS_TrackF/results/seed_check.json; ledger row 20"
+      },
+      {
+        "check": "Italian splits",
+        "result": "no shared document id or text between splits: True; special tokens inside documents: 0",
+        "evidence": "VariABleS_TrackF/results/runs/m2_s1337/metrics.jsonl (start event: metadata of the Italian build this run read); VariABleS_TrackF/results/italian_v1/metadata.json"
+      },
+      {
+        "check": "Paired Italian stream",
+        "result": "M1 and M2 with seed 1337 read the same training file (745588a3cc53…); its first 399,933,440 tokens, the part M2 reads, have SHA256 aeac43e0dcc5…",
+        "evidence": "VariABleS_TrackF/results/data_order_evidence.json; metrics.jsonl start events"
+      },
+      {
+        "check": "Checkpoint identity",
+        "result": "the same SHA256 in metrics.jsonl, checkpoints_sha256.txt and every evaluation output",
+        "evidence": "VariABleS_TrackF/results/checkpoints_sha256.txt"
+      },
+      {
+        "check": "Replay data kept away from the validation set",
+        "result": "exact shared val documents: 0, near shared val documents: 0, scored targets in shared runs: 0",
+        "evidence": "VariABleS_TrackF/results/replay_overlap_noval.json; ledger rows 16, 17, 24"
+      }
+    ],
+    "limitations": [
+      "One peak learning rate (0.3× the original, chosen on 40M-token pilots) and one replay share (20%); the conclusions hold at this setting only.",
+      "M2 reads 99,942,400 fewer Italian tokens than M1: the design cannot separate the effect of the English data from lighter Italian training (PROPOSAL.md).",
+      "3 seeds per arm: a rough spread only. The seed sets the Italian document order; the English replay slice is the same for every seed.",
+      "English results are on the course's public validation set (development measurement); see test_set_status.",
+      "The Italian benchmarks are mostly translations of English tasks; Evalita FAQ stays near chance for every model.",
+      "79% of the Italian dev documents and 79% of the test documents come from a website that also appears in train (whole documents are never shared).",
+      "GPU-hours and cost are estimates from hourly rates and rented time (about 22.2 GPU-hours, 6.37 USD), not read from the billing page; storage not included."
+    ],
+    "not_applicable": {
+      "evaluation.preceding_evaluation": "Tracks B/C only (the scheduled evaluation before a first target crossing).",
+      "evaluation.qualifying_evaluation": "Tracks B/C only. Track F starts from M0, whose English CE is already below the target, so there is no first crossing; see evaluation.target_note.",
+      "timing.process_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "timing.training_start_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "data.sft_unmasked_response_tokens": "No SFT stage."
+    }
+  },
+  {
+    "schema_version": 1,
+    "status": "complete",
+    "generated_by": "VariABleS_TrackF/src/make_result_json.py (task 55), from the files named in each field",
+    "track": "F, build an Italian model: starting condition 1, continued pretraining of the supplied 50B English checkpoint",
+    "arm": "M2: 20% English replay",
+    "run_name": "m2_s1338",
+    "hypothesis": "At the same 500M-token budget, replacing 20% of the Italian tokens with English text from the pretraining distribution (M2) gives a smaller English increase than Italian-only training (M1), while keeping most of M1's Italian gain. (PROPOSAL.md; success criteria and thresholds fixed there before the runs.)",
+    "code_revision_or_patch": "82cb25c (+ f4ff0e7 replay scripts) (ledger row 26); metrics.jsonl logs the revision as 'unknown' because git refused to read the copy on the GPU machine ('detected dubious ownership' in VariABleS_TrackF/results/box_65121585/logs/)",
+    "command": "OMP_NUM_THREADS=4 TORCHINDUCTOR_COMPILE_THREADS=4 python VariABleS_TrackF/src/continue_pretraining.py --init-checkpoint miniple-challenge_original/baselines/50b/final_l3_mix.pt --italian-dir VariABleS_TrackF/data/italian_v1_s1338 --out-dir VariABleS_TrackF/runs/m2_s1338 --seed 1338 --total-tokens 500000000 --warmup-tokens 25000000 --decay-tokens 125000000 --lr 1.8e-4 --muon-lr 2.4e-4 --eval-every-tokens 8192000 --compile --price-per-hour 0.282 --english-share 0.2 --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l2_noval.bin --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l3_qa_noval.bin --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l2_noval.bin --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l3_style_noval.bin",
+    "seed": 1338,
+    "starting_condition": "weights of the supplied 50B checkpoint (final_l3_mix.pt) loaded into a new training stage: new optimizer state, learning-rate schedule and data order (no --resume)",
+    "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+    "inherited_training_tokens": 49999872000,
+    "parameters": {
+      "unique_total_during_training": 146496016,
+      "trainable": 146496016,
+      "active_per_token": 108748432,
+      "auxiliary": 0,
+      "deployed": 146496016,
+      "note": "The course architecture, unchanged; every parameter is trained (metrics.jsonl counts parameters with requires_grad, 146,496,016, the course's unique count). Active per token: the PLE table (32,768 × 1,152 = 37,748,736, model.py ple_embedding) is a lookup, so a token uses one row of 1,152; the token embedding counts in full because it is also the tied output head. No auxiliary heads; the 144 attention-sink scalars are part of the total."
+    },
+    "data": {
+      "manifest": [
+        "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+        "VariABleS_TrackF/results/italian_v1/metadata.json",
+        "VariABleS_TrackF/results/english_replay_noval_metadata.json",
+        "VariABleS_TrackF/results/replay_overlap_noval.json"
+      ],
+      "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+      "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+      "sources_and_revisions": [
+        {
+          "name": "FineWeb-2, Italian (ita_Latn)",
+          "dataset": "HuggingFaceFW/fineweb-2",
+          "config": "ita_Latn",
+          "split": "train",
+          "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+          "license": "ODC-By 1.0",
+          "selection": "the first 700 of 238,995 (file, row group) pairs of a seed-1337 permutation, files sorted by path; 700,000 documents",
+          "processing": {
+            "dedup_key": "sha256(NFC text, whitespace runs -> one space, stripped); first copy kept",
+            "exact_duplicates_removed": 0,
+            "empty_removed": 0,
+            "filters": "none beyond FineWeb-2; no rehydration",
+            "split": "documents shuffled with seed; test then dev filled to their token targets; train is the rest, in shuffled order",
+            "seed": 1337
+          },
+          "files": {
+            "train": {
+              "tokens": 831386968,
+              "documents": 691591,
+              "sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d"
+            },
+            "dev": {
+              "tokens": 5002252,
+              "documents": 4259,
+              "sha256": "6349fd931e604e3a8f5f758e0ac3208047ed8fbd436e19b6d697c6d45360b095"
+            },
+            "test": {
+              "tokens": 5000106,
+              "documents": 4150,
+              "sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6"
+            }
+          },
+          "training_order_this_run": {
+            "seed": 1338,
+            "train_sha256": "f7f7a5b4661add5fa480337ee9581e4995aeb5472bec2d2d08852d14f3aa37b8",
+            "method": "numpy default_rng(seed).permutation over whole training documents"
+          },
+          "built_with": [
+            "python VariABleS_TrackF/src/download_italian.py --out-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1",
+            "python VariABleS_TrackF/src/build_italian.py --slice-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1 --out-dir VariABleS_TrackF/data/italian_v1",
+            "python VariABleS_TrackF/src/shuffle_italian_train.py --italian-dir VariABleS_TrackF/data/italian_v1 --seed 1338"
+          ],
+          "manifests": [
+            "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+            "VariABleS_TrackF/results/italian_v1/metadata.json"
+          ]
+        },
+        {
+          "name": "MiniPLE 3B English corpus (course release data-3b-v1), cooldown files",
+          "upstream": [
+            {
+              "dataset": "openbmb/Ultra-FineWeb",
+              "revision": "02c85641e3d19a854be2e09139c25adaa9518063"
+            },
+            {
+              "dataset": "openbmb/Ultra-FineWeb-L3",
+              "revision": "bc3b1ba986fcaef6871b9790a413b16267c2de0f"
+            }
+          ],
+          "files": [
+            {
+              "source": "decay_l2.bin",
+              "source_sha256": "138786abc20a07f3e162b815ac71029fe65dbfd07cec06ea013499b0323fe007",
+              "cleaned_file": "decay_l2_noval.bin",
+              "cleaned_sha256": "5c065796274ec82caf4a0ade36c1600609572eac3c7ab2dd61342ca88e63e9f6",
+              "cleaned_tokens": 60000017,
+              "dropped_documents": 684,
+              "tokens_read_this_run": 49971200
+            },
+            {
+              "source": "decay_l3_qa.bin",
+              "source_sha256": "1c50faaeecd7f1b4dfbe3633c2482328336eab3125944c5cfde99382252f5b4c",
+              "cleaned_file": "decay_l3_qa_noval.bin",
+              "cleaned_sha256": "a15e1877d31f9a4676795d93ac111dd5be69c415fd48cd647ace2b535f2e4c36",
+              "cleaned_tokens": 30000402,
+              "dropped_documents": 92,
+              "tokens_read_this_run": 24985600
+            },
+            {
+              "source": "decay_l3_style.bin",
+              "source_sha256": "4781f76e372668310009b5f67578fb6393856212ac2853c3bf6554df4cd510de",
+              "cleaned_file": "decay_l3_style_noval.bin",
+              "cleaned_sha256": "0e0e1b0e7bbf26a6cc6d6abf2e4a0000c24f7462384bdf7e2e9319674b44f28a",
+              "cleaned_tokens": 30000045,
+              "dropped_documents": 3,
+              "tokens_read_this_run": 24985600
+            }
+          ],
+          "selection": "each file read in order from its start, the same slice for every seed; English micro-batches cycle decay_l2_noval.bin, decay_l3_qa_noval.bin, decay_l2_noval.bin, decay_l3_style_noval.bin",
+          "processing": "drop documents that are an exact copy of a validation document or share a 50-token run with one; keep order and <|bos|> packing",
+          "overlap_with_validation": {
+            "exact_shared_val_documents": 0,
+            "near_shared_val_documents": 0,
+            "scored_targets_in_shared_runs": 0
+          },
+          "built_with": "src/build_clean_replay.py, exact command in ledger row 17; rebuilt on the GPU machine with matching SHA256s (row 24)",
+          "manifests": [
+            "VariABleS_TrackF/results/english_replay_noval_metadata.json",
+            "VariABleS_TrackF/results/replay_overlap_noval.json"
+          ]
+        },
+        {
+          "name": "course frozen English validation set",
+          "file": "miniple-challenge_original/baselines/validation/val_l2.bin",
+          "tokens": 5000001,
+          "documents": 5809,
+          "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8"
+        }
+      ],
+      "mixture_by_token_count": {
+        "italian": 399933440,
+        "english_replay": 99942400,
+        "english_replay_by_file": {
+          "decay_l2_noval.bin": 49971200,
+          "decay_l3_qa_noval.bin": 24985600,
+          "decay_l3_style_noval.bin": 24985600
+        }
+      },
+      "nonpadding_token_exposures": 499875840,
+      "replayed_tokens": {
+        "english_replay_data": 99942400,
+        "repeated_within_run": 0,
+        "repeated_after_restart": 0
+      },
+      "auxiliary_prediction_events": 0,
+      "sft_unmasked_response_tokens": null,
+      "note": "Packed documents with one <|bos|> each and no padding, so every input position is one next-token target. replayed_tokens: English replay data read once; no token was read twice (checked against the file lengths) and no run was restarted."
+    },
+    "training": {
+      "effective_batch_tokens": 163840,
+      "context_length": 2048,
+      "optimizer_and_schedule": "New optimizer state (weights-only load of M0). Muon for hidden matrices (peak lr 2.4e-4, momentum 0.95, 5 Newton–Schulz steps) and AdamW for embeddings and norms (peak lr 1.8e-4, betas 0.9 and 0.95); weight decay 0.1; gradient clipping 1.0. Learning rates 0.3× the original ones, chosen in the pilots (ledger rows 12–14). Warmup-stable-decay: linear warmup over 153 updates (25,000,000 tokens), constant until update 2,289, linear decay to zero over 762 updates (125,000,000 tokens); 3,051 updates of 20 × 4 × 2,048 tokens.",
+      "precision": "bfloat16; attention backend 'auto' and loss backend 'auto', chosen by the course model code (FlashAttention 2.8.3.post1 and Liger 0.8.4 installed; the course evaluator on this machine reports 'flash' and 'liger')",
+      "eval_grid_tokens": 8192000,
+      "all_attempts_gpu_hours": 22.2,
+      "note": "In-run evaluation every 8,192,000 tokens; the course's 40,960,000-token grid is a multiple, so every course grid point was evaluated. all_attempts_gpu_hours: rented GPU time of the whole project from the ledger's running totals (approximate; about 6.37 USD, storage not included), every attempt in REPORT.md table T5."
+    },
+    "evaluation": {
+      "final_ce": 3.0056648552417755,
+      "final_ce_note": "course scripts/evaluate_loss.py on the final checkpoint: full vocabulary, the first 128 × 2,048 targets of val_l2.bin, batch 20, bfloat16. Track F's primary metric, Italian test CE, is in task_specific_outputs.",
+      "target_ce": 3.0082439556717873,
+      "target_reached": true,
+      "target_note": "Track F reading: whether the final checkpoint's English CE on the course protocol is at or below the course 3B model's, i.e. English retention against that reference. Not a B/C crossing claim: training starts from M0 at 2.7996, already below the target. In-run English CE (same 128 sequences) rose above the target at 131,072,000 tokens, peaked at 3.062 (368,640,000 tokens) and ended at 3.0057. The margin, 0.0026, is far smaller than the 0.031 standard error of a 128-sequence mean, and we did not evaluate the 3B model ourselves, so no paired comparison is possible: read it as level with the 3B model, not better.",
+      "preceding_evaluation": null,
+      "qualifying_evaluation": null,
+      "actual_evaluation_token_positions": [
+        0,
+        1146880,
+        2129920,
+        5079040,
+        8192000,
+        10158080,
+        16384000,
+        24576000,
+        32768000,
+        40960000,
+        49152000,
+        57344000,
+        65536000,
+        73728000,
+        81920000,
+        90112000,
+        98304000,
+        106496000,
+        114688000,
+        122880000,
+        131072000,
+        139264000,
+        147456000,
+        155648000,
+        163840000,
+        172032000,
+        180224000,
+        188416000,
+        196608000,
+        204800000,
+        212992000,
+        221184000,
+        229376000,
+        237568000,
+        245760000,
+        253952000,
+        262144000,
+        270336000,
+        278528000,
+        286720000,
+        294912000,
+        303104000,
+        311296000,
+        319488000,
+        327680000,
+        335872000,
+        344064000,
+        352256000,
+        360448000,
+        368640000,
+        376832000,
+        385024000,
+        393216000,
+        401408000,
+        409600000,
+        417792000,
+        425984000,
+        434176000,
+        442368000,
+        450560000,
+        458752000,
+        466944000,
+        475136000,
+        483328000,
+        491520000,
+        499712000,
+        499875840
+      ],
+      "checkpoint_sha256": "34e640cec7608335d143f9f37d503e0c53897f49f119c70c1c95626277f14a77",
+      "benchmark_outputs": [
+        {
+          "suite": "course zero-shot four-task suite, full sets, no --limit",
+          "file": "VariABleS_TrackF/results/english_benchmarks/m2_s1338.json",
+          "evaluator": "miniple-challenge_original/scripts/evaluate.py (unchanged; only log_samples=True is added)",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "dataset_revisions": {
+            "Rowan/hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+            "baber/piqa": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+            "allenai/ai2_arc": "210d026faf9955653af8916fad021475a3f00453"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "hellaswag": {
+              "n": 10042,
+              "reported_metric": "acc_norm",
+              "acc": 0.31318462457677754,
+              "acc_stderr": 0.004628409084218836,
+              "acc_norm": 0.3569010157339175,
+              "acc_norm_stderr": 0.004781061390873996,
+              "control_M0": {
+                "acc_norm": 0.3906592312288389
+              }
+            },
+            "piqa": {
+              "n": 1838,
+              "reported_metric": "acc",
+              "acc": 0.6577801958650707,
+              "acc_stderr": 0.011069764658685503,
+              "acc_norm": 0.6430903155603918,
+              "acc_norm_stderr": 0.011177909079261129,
+              "control_M0": {
+                "acc": 0.6751904243743199
+              }
+            },
+            "arc_easy": {
+              "n": 2376,
+              "reported_metric": "acc",
+              "acc": 0.5286195286195287,
+              "acc_stderr": 0.010242962617927048,
+              "acc_norm": 0.48863636363636365,
+              "acc_norm_stderr": 0.01025713344111707,
+              "control_M0": {
+                "acc": 0.5837542087542088
+              }
+            },
+            "arc_challenge": {
+              "n": 1172,
+              "reported_metric": "acc_norm",
+              "acc": 0.2354948805460751,
+              "acc_stderr": 0.01239945185500478,
+              "acc_norm": 0.25,
+              "acc_norm_stderr": 0.012653835621466646,
+              "control_M0": {
+                "acc_norm": 0.2790102389078498
+              }
+            }
+          }
+        }
+      ],
+      "task_specific_outputs": [
+        {
+          "name": "Italian test CE (Track F's primary metric)",
+          "file": "VariABleS_TrackF/results/ce/m2_s1338_italian_test.json",
+          "data_sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 2.0842980659432904,
+          "ce_se": 0.006766095144853547,
+          "perplexity": 8.038946690331793,
+          "bits_per_byte": 1.0943059870561658,
+          "control_M0": {
+            "ce": 4.215187450013948,
+            "bits_per_byte": 2.2130735226809817
+          },
+          "difference_vs_M0": {
+            "mean": -2.1308893840706578,
+            "paired_se": 0.006611060110507543
+          },
+          "difference_vs_M1_same_seed": {
+            "mean": 0.048329305082303195,
+            "paired_se": 0.0006306669169841497
+          }
+        },
+        {
+          "name": "English CE on all 2,441 validation sequences (retention)",
+          "file": "VariABleS_TrackF/results/ce/m2_s1338_english_all.json",
+          "data_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 3.024755400255634,
+          "ce_se": 0.007851766708003883,
+          "perplexity": 20.58896803891768,
+          "bits_per_byte": 0.9358897127342816,
+          "control_M0": {
+            "ce": 2.820038364845336,
+            "bits_per_byte": 0.872548205038894
+          },
+          "difference_vs_M0": {
+            "mean": 0.20471703541029773,
+            "paired_se": 0.0016763019988015329
+          },
+          "difference_vs_M1_same_seed": {
+            "mean": -0.7856281986494428,
+            "paired_se": 0.0024485913974186795
+          }
+        },
+        {
+          "name": "Italian benchmarks (task 32): MultiBLiMP-ita, ITA-Bench HellaSwag-ita and PIQA-ita, Evalita FAQ prompts 1, 2, 5, 6",
+          "file": "VariABleS_TrackF/results/italian_benchmarks/m2_s1338.json",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "ita_bench_commit": "9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9",
+          "dataset_revisions": {
+            "multiblimp": "de923efa8d2483d6b13364ee68e65308e990a991",
+            "hellaswag": "3677daa0f839db629f3f28fd59042970f6f6687c",
+            "piqa": "6751d4e78b80ffb283af2e36c2f69b3d3c9c6050",
+            "evalita_faq": "c78458ff3e660c06db8175550183cbe3febc39ae"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "multiblimp_ita": {
+              "n": 2999,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.9113037679226409,
+              "acc_stderr": 0.005192402545419147,
+              "acc_norm": 0.8986328776258753,
+              "acc_norm_stderr": 0.005512186416595401,
+              "control_M0": {
+                "acc_norm": 0.555185061687229
+              }
+            },
+            "itabench_hellaswag_it-it": {
+              "n": 9998,
+              "reported_metric": "acc_norm",
+              "chance": 0.25,
+              "acc": 0.2935587117423485,
+              "acc_stderr": 0.004554604568684888,
+              "acc_norm": 0.32076415283056614,
+              "acc_norm_stderr": 0.004668403292961873,
+              "control_M0": {
+                "acc_norm": 0.28945789157831564
+              }
+            },
+            "itabench_piqa_it-it": {
+              "n": 1713,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.563922942206655,
+              "acc_stderr": 0.011985043674540095,
+              "acc_norm": 0.5872737886748395,
+              "acc_norm_stderr": 0.011898698335762558,
+              "control_M0": {
+                "acc_norm": 0.5271453590192644
+              }
+            },
+            "evalita-mp_faq_prompt-1": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26932668329177056,
+              "acc_stderr": 0.022180499372130062,
+              "control_M0": {
+                "acc": 0.2593516209476309
+              }
+            },
+            "evalita-mp_faq_prompt-2": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.2593516209476309,
+              "acc_stderr": 0.0219139429165239,
+              "control_M0": {
+                "acc": 0.2543640897755611
+              }
+            },
+            "evalita-mp_faq_prompt-5": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26433915211970077,
+              "acc_stderr": 0.022049034263224458,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            },
+            "evalita-mp_faq_prompt-6": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26932668329177056,
+              "acc_stderr": 0.022180499372130062,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            }
+          }
+        },
+        {
+          "name": "Generated samples (task 49)",
+          "file": "VariABleS_TrackF/results/generations/m2_s1338.json",
+          "settings": "VariABleS_TrackF/src/prompts.json (frozen)",
+          "labels_file": "VariABleS_TrackF/results/generations/labels.json",
+          "labels": {
+            "it_fact": "invented_facts",
+            "it_recipe": "invented_facts",
+            "it_news": "invented_facts",
+            "it_story": "grammar",
+            "it_science": "off_topic",
+            "en_fact": "invented_facts",
+            "en_story": "repetition",
+            "en_course": "invented_facts",
+            "it_course": "none"
+          }
+        },
+        {
+          "name": "Success criteria (arm level, task 67)",
+          "file": "VariABleS_TrackF/results/statistics/ce_scorecard.md",
+          "overall_hypothesis_supported": true,
+          "replay_hypothesis_supported": true
+        },
+        {
+          "name": "Training curves",
+          "file": "VariABleS_TrackF/results/runs/m2_s1338/metrics.jsonl",
+          "content": "Italian dev and English validation CE at every evaluation position; training loss split by language (loss_italian, loss_english)",
+          "figures": "VariABleS_TrackF/results/figures/final/"
+        }
+      ],
+      "test_set_status": "Italian test split (4,150 documents, 2,441 sequences scored) evaluated once, for every model together after training (ledger row 31, 2026-12-11: test set used; no rerun). English: the course's public validation set, a development measurement; its first 128 sequences also guided the learning-rate choice, and the robustness check uses the other 2,313. No instructor-held-out test set was used."
+    },
+    "timing": {
+      "definition": "Wall-clock time from the start of the trainer's main() (after Python imports) to the saved final checkpoint: wall_clock_hours in metrics.jsonl (time.time()). It includes data and model setup, torch.compile, every update, the in-run evaluations and snapshot saves. Track F makes no time-to-target claim.",
+      "process_to_target_seconds": null,
+      "training_start_to_target_seconds": null,
+      "compile_cache_policy": "default TorchInductor cache in /tmp, warm across runs on this box; training runs on this machine, in order: seed check, M1 seeds 1337–1339, M2 seeds 1337–1339 (ledger rows 20–27)",
+      "segments_and_interruptions": [
+        {
+          "segment": 1,
+          "updates": [
+            0,
+            3051
+          ],
+          "start_utc": "2026-12-11T00:44:31+00:00",
+          "end_utc": "2026-12-11T02:39:38+00:00",
+          "wall_clock_seconds": 6907.8,
+          "restarts": 0
+        }
+      ],
+      "preprocessing_seconds": {
+        "italian_slice_download_laptop": 567.9,
+        "italian_build_gpu_machine_cpu": 497.9,
+        "note": "CPU only. The slice was first downloaded on a laptop (2026-12-07, slice_manifest.json) and downloaded again on the GPU machine before this build (2026-12-10; that download is not timed on its own, ledger row 18). The seed copies, the cleaned English replay files and the overlap checks are in ledger rows 17, 18 and 24."
+      },
+      "peak_allocated_gib": 19.244557857513428,
+      "peak_reserved_gib": 19.51953125
+    },
+    "environment": {
+      "gpu_model_and_uuid": "NVIDIA GeForce RTX 3090 (GPU-405051a1-cf98-c0ee-eb2e-6b3ef27dfce5), 24576 MiB; Vast.ai instance 65121585",
+      "gpu_power_clock_policy": "power limit 370.00 W (default 370.00 W), persistence mode enabled, compute mode Default, application clocks not active; we changed no GPU setting (no nvidia-smi power or clock command in results/box_65121585/scripts/)",
+      "driver_cuda_pytorch": "driver 610.57.04, CUDA 13.3 (host); PyTorch 2.8.0+cu128; FlashAttention 2.8.3.post1, Liger 0.8.4",
+      "package_versions_file": "VariABleS_TrackF/results/env_65121585/pip_freeze.txt",
+      "cpu_ram_storage": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz, 8 CPUs; 31 GiB RAM (3 GiB swap); 150G disk (overlay); records in VariABleS_TrackF/results/env_65121585/",
+      "compile_and_thread_settings": "torch.compile, mode max-autotune-no-cudagraphs; OMP_NUM_THREADS=4, TORCHINDUCTOR_COMPILE_THREADS=4"
+    },
+    "correctness_checks": [
+      {
+        "check": "Supplied checkpoint reproduced",
+        "result": "course evaluator on M0: 2.799646 vs supplied 2.799718 (difference 0.00007, tolerance 0.001)",
+        "evidence": "VariABleS_TrackF/results/ce/m0_english_128_course.json; miniple-challenge_original/baselines/50b/evaluation_metadata.json; ledger rows 7 and 31"
+      },
+      {
+        "check": "Weights-only load",
+        "result": "this run's step-0 English CE 2.799645945 equals M0's 2.799645945",
+        "evidence": "VariABleS_TrackF/results/runs/m2_s1338/metrics.jsonl (step 0)"
+      },
+      {
+        "check": "Per-sequence scorer",
+        "result": "eval_ce.py on the first 128 English sequences 3.0059 vs the course evaluator 3.0057 (difference 0.0002)",
+        "evidence": "VariABleS_TrackF/results/statistics/ce_stats.json"
+      },
+      {
+        "check": "Seed changes the run",
+        "result": "over updates 10–50 the largest training-loss difference is 0.0025 with the same data (GPU non-determinism) and 0.0221 with the seed's own order",
+        "evidence": "VariABleS_TrackF/results/seed_check.json; ledger row 20"
+      },
+      {
+        "check": "Italian splits",
+        "result": "no shared document id or text between splits: True; special tokens inside documents: 0",
+        "evidence": "VariABleS_TrackF/results/runs/m2_s1338/metrics.jsonl (start event: metadata of the Italian build this run read); VariABleS_TrackF/results/italian_v1/metadata.json"
+      },
+      {
+        "check": "Paired Italian stream",
+        "result": "M1 and M2 with seed 1338 read the same training file (f7f7a5b4661a…); its first 399,933,440 tokens, the part M2 reads, have SHA256 f5bca200b8fc…",
+        "evidence": "VariABleS_TrackF/results/data_order_evidence.json; metrics.jsonl start events"
+      },
+      {
+        "check": "Checkpoint identity",
+        "result": "the same SHA256 in metrics.jsonl, checkpoints_sha256.txt and every evaluation output",
+        "evidence": "VariABleS_TrackF/results/checkpoints_sha256.txt"
+      },
+      {
+        "check": "Replay data kept away from the validation set",
+        "result": "exact shared val documents: 0, near shared val documents: 0, scored targets in shared runs: 0",
+        "evidence": "VariABleS_TrackF/results/replay_overlap_noval.json; ledger rows 16, 17, 24"
+      }
+    ],
+    "limitations": [
+      "One peak learning rate (0.3× the original, chosen on 40M-token pilots) and one replay share (20%); the conclusions hold at this setting only.",
+      "M2 reads 99,942,400 fewer Italian tokens than M1: the design cannot separate the effect of the English data from lighter Italian training (PROPOSAL.md).",
+      "3 seeds per arm: a rough spread only. The seed sets the Italian document order; the English replay slice is the same for every seed.",
+      "English results are on the course's public validation set (development measurement); see test_set_status.",
+      "The Italian benchmarks are mostly translations of English tasks; Evalita FAQ stays near chance for every model.",
+      "79% of the Italian dev documents and 79% of the test documents come from a website that also appears in train (whole documents are never shared).",
+      "GPU-hours and cost are estimates from hourly rates and rented time (about 22.2 GPU-hours, 6.37 USD), not read from the billing page; storage not included."
+    ],
+    "not_applicable": {
+      "evaluation.preceding_evaluation": "Tracks B/C only (the scheduled evaluation before a first target crossing).",
+      "evaluation.qualifying_evaluation": "Tracks B/C only. Track F starts from M0, whose English CE is already below the target, so there is no first crossing; see evaluation.target_note.",
+      "timing.process_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "timing.training_start_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "data.sft_unmasked_response_tokens": "No SFT stage."
+    }
+  },
+  {
+    "schema_version": 1,
+    "status": "complete",
+    "generated_by": "VariABleS_TrackF/src/make_result_json.py (task 55), from the files named in each field",
+    "track": "F, build an Italian model: starting condition 1, continued pretraining of the supplied 50B English checkpoint",
+    "arm": "M2: 20% English replay",
+    "run_name": "m2_s1339",
+    "hypothesis": "At the same 500M-token budget, replacing 20% of the Italian tokens with English text from the pretraining distribution (M2) gives a smaller English increase than Italian-only training (M1), while keeping most of M1's Italian gain. (PROPOSAL.md; success criteria and thresholds fixed there before the runs.)",
+    "code_revision_or_patch": "82cb25c (+ f4ff0e7 replay scripts) (ledger row 27); metrics.jsonl logs the revision as 'unknown' because git refused to read the copy on the GPU machine ('detected dubious ownership' in VariABleS_TrackF/results/box_65121585/logs/)",
+    "command": "OMP_NUM_THREADS=4 TORCHINDUCTOR_COMPILE_THREADS=4 python VariABleS_TrackF/src/continue_pretraining.py --init-checkpoint miniple-challenge_original/baselines/50b/final_l3_mix.pt --italian-dir VariABleS_TrackF/data/italian_v1_s1339 --out-dir VariABleS_TrackF/runs/m2_s1339 --seed 1339 --total-tokens 500000000 --warmup-tokens 25000000 --decay-tokens 125000000 --lr 1.8e-4 --muon-lr 2.4e-4 --eval-every-tokens 8192000 --compile --price-per-hour 0.282 --english-share 0.2 --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l2_noval.bin --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l3_qa_noval.bin --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l2_noval.bin --english-replay VariABleS_TrackF/data/english_replay_noval/decay_l3_style_noval.bin",
+    "seed": 1339,
+    "starting_condition": "weights of the supplied 50B checkpoint (final_l3_mix.pt) loaded into a new training stage: new optimizer state, learning-rate schedule and data order (no --resume)",
+    "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+    "inherited_training_tokens": 49999872000,
+    "parameters": {
+      "unique_total_during_training": 146496016,
+      "trainable": 146496016,
+      "active_per_token": 108748432,
+      "auxiliary": 0,
+      "deployed": 146496016,
+      "note": "The course architecture, unchanged; every parameter is trained (metrics.jsonl counts parameters with requires_grad, 146,496,016, the course's unique count). Active per token: the PLE table (32,768 × 1,152 = 37,748,736, model.py ple_embedding) is a lookup, so a token uses one row of 1,152; the token embedding counts in full because it is also the tied output head. No auxiliary heads; the 144 attention-sink scalars are part of the total."
+    },
+    "data": {
+      "manifest": [
+        "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+        "VariABleS_TrackF/results/italian_v1/metadata.json",
+        "VariABleS_TrackF/results/english_replay_noval_metadata.json",
+        "VariABleS_TrackF/results/replay_overlap_noval.json"
+      ],
+      "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+      "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+      "sources_and_revisions": [
+        {
+          "name": "FineWeb-2, Italian (ita_Latn)",
+          "dataset": "HuggingFaceFW/fineweb-2",
+          "config": "ita_Latn",
+          "split": "train",
+          "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+          "license": "ODC-By 1.0",
+          "selection": "the first 700 of 238,995 (file, row group) pairs of a seed-1337 permutation, files sorted by path; 700,000 documents",
+          "processing": {
+            "dedup_key": "sha256(NFC text, whitespace runs -> one space, stripped); first copy kept",
+            "exact_duplicates_removed": 0,
+            "empty_removed": 0,
+            "filters": "none beyond FineWeb-2; no rehydration",
+            "split": "documents shuffled with seed; test then dev filled to their token targets; train is the rest, in shuffled order",
+            "seed": 1337
+          },
+          "files": {
+            "train": {
+              "tokens": 831386968,
+              "documents": 691591,
+              "sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d"
+            },
+            "dev": {
+              "tokens": 5002252,
+              "documents": 4259,
+              "sha256": "6349fd931e604e3a8f5f758e0ac3208047ed8fbd436e19b6d697c6d45360b095"
+            },
+            "test": {
+              "tokens": 5000106,
+              "documents": 4150,
+              "sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6"
+            }
+          },
+          "training_order_this_run": {
+            "seed": 1339,
+            "train_sha256": "1d4e399403155e7d82695829c2adba54cceba3c0a10237ce099a9e17a678f198",
+            "method": "numpy default_rng(seed).permutation over whole training documents"
+          },
+          "built_with": [
+            "python VariABleS_TrackF/src/download_italian.py --out-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1",
+            "python VariABleS_TrackF/src/build_italian.py --slice-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1 --out-dir VariABleS_TrackF/data/italian_v1",
+            "python VariABleS_TrackF/src/shuffle_italian_train.py --italian-dir VariABleS_TrackF/data/italian_v1 --seed 1339"
+          ],
+          "manifests": [
+            "VariABleS_TrackF/results/italian_v1/slice_manifest.json",
+            "VariABleS_TrackF/results/italian_v1/metadata.json"
+          ]
+        },
+        {
+          "name": "MiniPLE 3B English corpus (course release data-3b-v1), cooldown files",
+          "upstream": [
+            {
+              "dataset": "openbmb/Ultra-FineWeb",
+              "revision": "02c85641e3d19a854be2e09139c25adaa9518063"
+            },
+            {
+              "dataset": "openbmb/Ultra-FineWeb-L3",
+              "revision": "bc3b1ba986fcaef6871b9790a413b16267c2de0f"
+            }
+          ],
+          "files": [
+            {
+              "source": "decay_l2.bin",
+              "source_sha256": "138786abc20a07f3e162b815ac71029fe65dbfd07cec06ea013499b0323fe007",
+              "cleaned_file": "decay_l2_noval.bin",
+              "cleaned_sha256": "5c065796274ec82caf4a0ade36c1600609572eac3c7ab2dd61342ca88e63e9f6",
+              "cleaned_tokens": 60000017,
+              "dropped_documents": 684,
+              "tokens_read_this_run": 49971200
+            },
+            {
+              "source": "decay_l3_qa.bin",
+              "source_sha256": "1c50faaeecd7f1b4dfbe3633c2482328336eab3125944c5cfde99382252f5b4c",
+              "cleaned_file": "decay_l3_qa_noval.bin",
+              "cleaned_sha256": "a15e1877d31f9a4676795d93ac111dd5be69c415fd48cd647ace2b535f2e4c36",
+              "cleaned_tokens": 30000402,
+              "dropped_documents": 92,
+              "tokens_read_this_run": 24985600
+            },
+            {
+              "source": "decay_l3_style.bin",
+              "source_sha256": "4781f76e372668310009b5f67578fb6393856212ac2853c3bf6554df4cd510de",
+              "cleaned_file": "decay_l3_style_noval.bin",
+              "cleaned_sha256": "0e0e1b0e7bbf26a6cc6d6abf2e4a0000c24f7462384bdf7e2e9319674b44f28a",
+              "cleaned_tokens": 30000045,
+              "dropped_documents": 3,
+              "tokens_read_this_run": 24985600
+            }
+          ],
+          "selection": "each file read in order from its start, the same slice for every seed; English micro-batches cycle decay_l2_noval.bin, decay_l3_qa_noval.bin, decay_l2_noval.bin, decay_l3_style_noval.bin",
+          "processing": "drop documents that are an exact copy of a validation document or share a 50-token run with one; keep order and <|bos|> packing",
+          "overlap_with_validation": {
+            "exact_shared_val_documents": 0,
+            "near_shared_val_documents": 0,
+            "scored_targets_in_shared_runs": 0
+          },
+          "built_with": "src/build_clean_replay.py, exact command in ledger row 17; rebuilt on the GPU machine with matching SHA256s (row 24)",
+          "manifests": [
+            "VariABleS_TrackF/results/english_replay_noval_metadata.json",
+            "VariABleS_TrackF/results/replay_overlap_noval.json"
+          ]
+        },
+        {
+          "name": "course frozen English validation set",
+          "file": "miniple-challenge_original/baselines/validation/val_l2.bin",
+          "tokens": 5000001,
+          "documents": 5809,
+          "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8"
+        }
+      ],
+      "mixture_by_token_count": {
+        "italian": 399933440,
+        "english_replay": 99942400,
+        "english_replay_by_file": {
+          "decay_l2_noval.bin": 49971200,
+          "decay_l3_qa_noval.bin": 24985600,
+          "decay_l3_style_noval.bin": 24985600
+        }
+      },
+      "nonpadding_token_exposures": 499875840,
+      "replayed_tokens": {
+        "english_replay_data": 99942400,
+        "repeated_within_run": 0,
+        "repeated_after_restart": 0
+      },
+      "auxiliary_prediction_events": 0,
+      "sft_unmasked_response_tokens": null,
+      "note": "Packed documents with one <|bos|> each and no padding, so every input position is one next-token target. replayed_tokens: English replay data read once; no token was read twice (checked against the file lengths) and no run was restarted."
+    },
+    "training": {
+      "effective_batch_tokens": 163840,
+      "context_length": 2048,
+      "optimizer_and_schedule": "New optimizer state (weights-only load of M0). Muon for hidden matrices (peak lr 2.4e-4, momentum 0.95, 5 Newton–Schulz steps) and AdamW for embeddings and norms (peak lr 1.8e-4, betas 0.9 and 0.95); weight decay 0.1; gradient clipping 1.0. Learning rates 0.3× the original ones, chosen in the pilots (ledger rows 12–14). Warmup-stable-decay: linear warmup over 153 updates (25,000,000 tokens), constant until update 2,289, linear decay to zero over 762 updates (125,000,000 tokens); 3,051 updates of 20 × 4 × 2,048 tokens.",
+      "precision": "bfloat16; attention backend 'auto' and loss backend 'auto', chosen by the course model code (FlashAttention 2.8.3.post1 and Liger 0.8.4 installed; the course evaluator on this machine reports 'flash' and 'liger')",
+      "eval_grid_tokens": 8192000,
+      "all_attempts_gpu_hours": 22.2,
+      "note": "In-run evaluation every 8,192,000 tokens; the course's 40,960,000-token grid is a multiple, so every course grid point was evaluated. all_attempts_gpu_hours: rented GPU time of the whole project from the ledger's running totals (approximate; about 6.37 USD, storage not included), every attempt in REPORT.md table T5."
+    },
+    "evaluation": {
+      "final_ce": 3.005956716835499,
+      "final_ce_note": "course scripts/evaluate_loss.py on the final checkpoint: full vocabulary, the first 128 × 2,048 targets of val_l2.bin, batch 20, bfloat16. Track F's primary metric, Italian test CE, is in task_specific_outputs.",
+      "target_ce": 3.0082439556717873,
+      "target_reached": true,
+      "target_note": "Track F reading: whether the final checkpoint's English CE on the course protocol is at or below the course 3B model's, i.e. English retention against that reference. Not a B/C crossing claim: training starts from M0 at 2.7996, already below the target. In-run English CE (same 128 sequences) rose above the target at 131,072,000 tokens, peaked at 3.064 (376,832,000 tokens) and ended at 3.0060. The margin, 0.0023, is far smaller than the 0.031 standard error of a 128-sequence mean, and we did not evaluate the 3B model ourselves, so no paired comparison is possible: read it as level with the 3B model, not better.",
+      "preceding_evaluation": null,
+      "qualifying_evaluation": null,
+      "actual_evaluation_token_positions": [
+        0,
+        1146880,
+        2129920,
+        5079040,
+        8192000,
+        10158080,
+        16384000,
+        24576000,
+        32768000,
+        40960000,
+        49152000,
+        57344000,
+        65536000,
+        73728000,
+        81920000,
+        90112000,
+        98304000,
+        106496000,
+        114688000,
+        122880000,
+        131072000,
+        139264000,
+        147456000,
+        155648000,
+        163840000,
+        172032000,
+        180224000,
+        188416000,
+        196608000,
+        204800000,
+        212992000,
+        221184000,
+        229376000,
+        237568000,
+        245760000,
+        253952000,
+        262144000,
+        270336000,
+        278528000,
+        286720000,
+        294912000,
+        303104000,
+        311296000,
+        319488000,
+        327680000,
+        335872000,
+        344064000,
+        352256000,
+        360448000,
+        368640000,
+        376832000,
+        385024000,
+        393216000,
+        401408000,
+        409600000,
+        417792000,
+        425984000,
+        434176000,
+        442368000,
+        450560000,
+        458752000,
+        466944000,
+        475136000,
+        483328000,
+        491520000,
+        499712000,
+        499875840
+      ],
+      "checkpoint_sha256": "a8682568eabfb4124faa763083ff8f159ed61e9ac2580b29c8d8217cb9d5fa7f",
+      "benchmark_outputs": [
+        {
+          "suite": "course zero-shot four-task suite, full sets, no --limit",
+          "file": "VariABleS_TrackF/results/english_benchmarks/m2_s1339.json",
+          "evaluator": "miniple-challenge_original/scripts/evaluate.py (unchanged; only log_samples=True is added)",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "dataset_revisions": {
+            "Rowan/hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+            "baber/piqa": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+            "allenai/ai2_arc": "210d026faf9955653af8916fad021475a3f00453"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "hellaswag": {
+              "n": 10042,
+              "reported_metric": "acc_norm",
+              "acc": 0.3140808603863772,
+              "acc_stderr": 0.004632001732332886,
+              "acc_norm": 0.35660227046405096,
+              "acc_norm_stderr": 0.004780169873332956,
+              "control_M0": {
+                "acc_norm": 0.3906592312288389
+              }
+            },
+            "piqa": {
+              "n": 1838,
+              "reported_metric": "acc",
+              "acc": 0.6534276387377584,
+              "acc_stderr": 0.011103020320872277,
+              "acc_norm": 0.6354733405875952,
+              "acc_norm_stderr": 0.011229456510295745,
+              "control_M0": {
+                "acc": 0.6751904243743199
+              }
+            },
+            "arc_easy": {
+              "n": 2376,
+              "reported_metric": "acc",
+              "acc": 0.5404040404040404,
+              "acc_stderr": 0.010226230740889176,
+              "acc_norm": 0.4823232323232323,
+              "acc_norm_stderr": 0.010253369805699087,
+              "control_M0": {
+                "acc": 0.5837542087542088
+              }
+            },
+            "arc_challenge": {
+              "n": 1172,
+              "reported_metric": "acc_norm",
+              "acc": 0.23122866894197952,
+              "acc_stderr": 0.01232085883477234,
+              "acc_norm": 0.2721843003412969,
+              "acc_norm_stderr": 0.01300660040642361,
+              "control_M0": {
+                "acc_norm": 0.2790102389078498
+              }
+            }
+          }
+        }
+      ],
+      "task_specific_outputs": [
+        {
+          "name": "Italian test CE (Track F's primary metric)",
+          "file": "VariABleS_TrackF/results/ce/m2_s1339_italian_test.json",
+          "data_sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 2.084568597751775,
+          "ce_se": 0.006768982690807849,
+          "perplexity": 8.041121775319814,
+          "bits_per_byte": 1.0944480226807969,
+          "control_M0": {
+            "ce": 4.215187450013948,
+            "bits_per_byte": 2.2130735226809817
+          },
+          "difference_vs_M0": {
+            "mean": -2.1306188522621725,
+            "paired_se": 0.006644687363460756
+          },
+          "difference_vs_M1_same_seed": {
+            "mean": 0.04717716282872282,
+            "paired_se": 0.000608148876352013
+          }
+        },
+        {
+          "name": "English CE on all 2,441 validation sequences (retention)",
+          "file": "VariABleS_TrackF/results/ce/m2_s1339_english_all.json",
+          "data_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+          "sequences": 2441,
+          "tokens_scored": 4999168,
+          "ce": 3.0249509377735455,
+          "ce_se": 0.007852114512237838,
+          "perplexity": 20.592994348258813,
+          "bits_per_byte": 0.9359502140070297,
+          "control_M0": {
+            "ce": 2.820038364845336,
+            "bits_per_byte": 0.872548205038894
+          },
+          "difference_vs_M0": {
+            "mean": 0.20491257292820947,
+            "paired_se": 0.001662185180831426
+          },
+          "difference_vs_M1_same_seed": {
+            "mean": -0.7994366692305099,
+            "paired_se": 0.002476550091078017
+          }
+        },
+        {
+          "name": "Italian benchmarks (task 32): MultiBLiMP-ita, ITA-Bench HellaSwag-ita and PIQA-ita, Evalita FAQ prompts 1, 2, 5, 6",
+          "file": "VariABleS_TrackF/results/italian_benchmarks/m2_s1339.json",
+          "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+          "ita_bench_commit": "9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9",
+          "dataset_revisions": {
+            "multiblimp": "de923efa8d2483d6b13364ee68e65308e990a991",
+            "hellaswag": "3677daa0f839db629f3f28fd59042970f6f6687c",
+            "piqa": "6751d4e78b80ffb283af2e36c2f69b3d3c9c6050",
+            "evalita_faq": "c78458ff3e660c06db8175550183cbe3febc39ae"
+          },
+          "batch_size": 16,
+          "truncated_requests": 0,
+          "tasks": {
+            "multiblimp_ita": {
+              "n": 2999,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.9156385461820606,
+              "acc_stderr": 0.005075960653931547,
+              "acc_norm": 0.8999666555518506,
+              "acc_norm_stderr": 0.005479864118393795,
+              "control_M0": {
+                "acc_norm": 0.555185061687229
+              }
+            },
+            "itabench_hellaswag_it-it": {
+              "n": 9998,
+              "reported_metric": "acc_norm",
+              "chance": 0.25,
+              "acc": 0.29645929185837167,
+              "acc_stderr": 0.004567644581841746,
+              "acc_norm": 0.32256451290258054,
+              "acc_norm_stderr": 0.004675277773408519,
+              "control_M0": {
+                "acc_norm": 0.28945789157831564
+              }
+            },
+            "itabench_piqa_it-it": {
+              "n": 1713,
+              "reported_metric": "acc_norm",
+              "chance": 0.5,
+              "acc": 0.5575014594279043,
+              "acc_stderr": 0.012004029263274077,
+              "acc_norm": 0.5791009924109749,
+              "acc_norm_stderr": 0.011932026941765513,
+              "control_M0": {
+                "acc_norm": 0.5271453590192644
+              }
+            },
+            "evalita-mp_faq_prompt-1": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26433915211970077,
+              "acc_stderr": 0.022049034263224458,
+              "control_M0": {
+                "acc": 0.2593516209476309
+              }
+            },
+            "evalita-mp_faq_prompt-2": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26683291770573564,
+              "acc_stderr": 0.022115216013775436,
+              "control_M0": {
+                "acc": 0.2543640897755611
+              }
+            },
+            "evalita-mp_faq_prompt-5": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26932668329177056,
+              "acc_stderr": 0.022180499372130062,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            },
+            "evalita-mp_faq_prompt-6": {
+              "n": 401,
+              "reported_metric": "acc",
+              "chance": 0.25,
+              "acc": 0.26932668329177056,
+              "acc_stderr": 0.022180499372130062,
+              "control_M0": {
+                "acc": 0.256857855361596
+              }
+            }
+          }
+        },
+        {
+          "name": "Generated samples (task 49)",
+          "file": "VariABleS_TrackF/results/generations/m2_s1339.json",
+          "settings": "VariABleS_TrackF/src/prompts.json (frozen)",
+          "labels_file": "VariABleS_TrackF/results/generations/labels.json",
+          "labels": {
+            "it_fact": "invented_facts",
+            "it_recipe": "invented_facts",
+            "it_news": "repetition",
+            "it_story": "repetition",
+            "it_science": "off_topic",
+            "en_fact": "none",
+            "en_story": "none",
+            "en_course": "invented_facts",
+            "it_course": "invented_facts"
+          }
+        },
+        {
+          "name": "Success criteria (arm level, task 67)",
+          "file": "VariABleS_TrackF/results/statistics/ce_scorecard.md",
+          "overall_hypothesis_supported": true,
+          "replay_hypothesis_supported": true
+        },
+        {
+          "name": "Training curves",
+          "file": "VariABleS_TrackF/results/runs/m2_s1339/metrics.jsonl",
+          "content": "Italian dev and English validation CE at every evaluation position; training loss split by language (loss_italian, loss_english)",
+          "figures": "VariABleS_TrackF/results/figures/final/"
+        }
+      ],
+      "test_set_status": "Italian test split (4,150 documents, 2,441 sequences scored) evaluated once, for every model together after training (ledger row 31, 2026-12-11: test set used; no rerun). English: the course's public validation set, a development measurement; its first 128 sequences also guided the learning-rate choice, and the robustness check uses the other 2,313. No instructor-held-out test set was used."
+    },
+    "timing": {
+      "definition": "Wall-clock time from the start of the trainer's main() (after Python imports) to the saved final checkpoint: wall_clock_hours in metrics.jsonl (time.time()). It includes data and model setup, torch.compile, every update, the in-run evaluations and snapshot saves. Track F makes no time-to-target claim.",
+      "process_to_target_seconds": null,
+      "training_start_to_target_seconds": null,
+      "compile_cache_policy": "default TorchInductor cache in /tmp, warm across runs on this box; training runs on this machine, in order: seed check, M1 seeds 1337–1339, M2 seeds 1337–1339 (ledger rows 20–27)",
+      "segments_and_interruptions": [
+        {
+          "segment": 1,
+          "updates": [
+            0,
+            3051
+          ],
+          "start_utc": "2026-12-11T02:39:48+00:00",
+          "end_utc": "2026-12-11T04:35:18+00:00",
+          "wall_clock_seconds": 6930.4,
+          "restarts": 0
+        }
+      ],
+      "preprocessing_seconds": {
+        "italian_slice_download_laptop": 567.9,
+        "italian_build_gpu_machine_cpu": 497.9,
+        "note": "CPU only. The slice was first downloaded on a laptop (2026-12-07, slice_manifest.json) and downloaded again on the GPU machine before this build (2026-12-10; that download is not timed on its own, ledger row 18). The seed copies, the cleaned English replay files and the overlap checks are in ledger rows 17, 18 and 24."
+      },
+      "peak_allocated_gib": 19.244557857513428,
+      "peak_reserved_gib": 19.51953125
+    },
+    "environment": {
+      "gpu_model_and_uuid": "NVIDIA GeForce RTX 3090 (GPU-405051a1-cf98-c0ee-eb2e-6b3ef27dfce5), 24576 MiB; Vast.ai instance 65121585",
+      "gpu_power_clock_policy": "power limit 370.00 W (default 370.00 W), persistence mode enabled, compute mode Default, application clocks not active; we changed no GPU setting (no nvidia-smi power or clock command in results/box_65121585/scripts/)",
+      "driver_cuda_pytorch": "driver 610.57.04, CUDA 13.3 (host); PyTorch 2.8.0+cu128; FlashAttention 2.8.3.post1, Liger 0.8.4",
+      "package_versions_file": "VariABleS_TrackF/results/env_65121585/pip_freeze.txt",
+      "cpu_ram_storage": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz, 8 CPUs; 31 GiB RAM (3 GiB swap); 150G disk (overlay); records in VariABleS_TrackF/results/env_65121585/",
+      "compile_and_thread_settings": "torch.compile, mode max-autotune-no-cudagraphs; OMP_NUM_THREADS=4, TORCHINDUCTOR_COMPILE_THREADS=4"
+    },
+    "correctness_checks": [
+      {
+        "check": "Supplied checkpoint reproduced",
+        "result": "course evaluator on M0: 2.799646 vs supplied 2.799718 (difference 0.00007, tolerance 0.001)",
+        "evidence": "VariABleS_TrackF/results/ce/m0_english_128_course.json; miniple-challenge_original/baselines/50b/evaluation_metadata.json; ledger rows 7 and 31"
+      },
+      {
+        "check": "Weights-only load",
+        "result": "this run's step-0 English CE 2.799645945 equals M0's 2.799645945",
+        "evidence": "VariABleS_TrackF/results/runs/m2_s1339/metrics.jsonl (step 0)"
+      },
+      {
+        "check": "Per-sequence scorer",
+        "result": "eval_ce.py on the first 128 English sequences 3.0061 vs the course evaluator 3.0060 (difference 0.0001)",
+        "evidence": "VariABleS_TrackF/results/statistics/ce_stats.json"
+      },
+      {
+        "check": "Seed changes the run",
+        "result": "over updates 10–50 the largest training-loss difference is 0.0025 with the same data (GPU non-determinism) and 0.0221 with the seed's own order",
+        "evidence": "VariABleS_TrackF/results/seed_check.json; ledger row 20"
+      },
+      {
+        "check": "Italian splits",
+        "result": "no shared document id or text between splits: True; special tokens inside documents: 0",
+        "evidence": "VariABleS_TrackF/results/runs/m2_s1339/metrics.jsonl (start event: metadata of the Italian build this run read); VariABleS_TrackF/results/italian_v1/metadata.json"
+      },
+      {
+        "check": "Paired Italian stream",
+        "result": "M1 and M2 with seed 1339 read the same training file (1d4e39940315…); its first 399,933,440 tokens, the part M2 reads, have SHA256 57d64b2f0bcd…",
+        "evidence": "VariABleS_TrackF/results/data_order_evidence.json; metrics.jsonl start events"
+      },
+      {
+        "check": "Checkpoint identity",
+        "result": "the same SHA256 in metrics.jsonl, checkpoints_sha256.txt and every evaluation output",
+        "evidence": "VariABleS_TrackF/results/checkpoints_sha256.txt"
+      },
+      {
+        "check": "Replay data kept away from the validation set",
+        "result": "exact shared val documents: 0, near shared val documents: 0, scored targets in shared runs: 0",
+        "evidence": "VariABleS_TrackF/results/replay_overlap_noval.json; ledger rows 16, 17, 24"
+      }
+    ],
+    "limitations": [
+      "One peak learning rate (0.3× the original, chosen on 40M-token pilots) and one replay share (20%); the conclusions hold at this setting only.",
+      "M2 reads 99,942,400 fewer Italian tokens than M1: the design cannot separate the effect of the English data from lighter Italian training (PROPOSAL.md).",
+      "3 seeds per arm: a rough spread only. The seed sets the Italian document order; the English replay slice is the same for every seed.",
+      "English results are on the course's public validation set (development measurement); see test_set_status.",
+      "The Italian benchmarks are mostly translations of English tasks; Evalita FAQ stays near chance for every model.",
+      "79% of the Italian dev documents and 79% of the test documents come from a website that also appears in train (whole documents are never shared).",
+      "GPU-hours and cost are estimates from hourly rates and rented time (about 22.2 GPU-hours, 6.37 USD), not read from the billing page; storage not included."
+    ],
+    "not_applicable": {
+      "evaluation.preceding_evaluation": "Tracks B/C only (the scheduled evaluation before a first target crossing).",
+      "evaluation.qualifying_evaluation": "Tracks B/C only. Track F starts from M0, whose English CE is already below the target, so there is no first crossing; see evaluation.target_note.",
+      "timing.process_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "timing.training_start_to_target_seconds": "Track C only: no time-to-target claim is made.",
+      "data.sft_unmasked_response_tokens": "No SFT stage."
+    }
+  }
+]
