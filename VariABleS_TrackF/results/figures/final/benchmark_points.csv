@@ -1,0 +1,78 @@
+language,label,file,task,name,metric,n,chance,value,se
+english,M0,VariABleS_TrackF\results\english_benchmarks\m0.json,hellaswag,HellaSwag,acc_norm,10042,0.25,0.3906592312288389,0.004869010152280933
+english,M0,VariABleS_TrackF\results\english_benchmarks\m0.json,piqa,PIQA,acc,1838,0.5,0.6751904243743199,0.010926296238294114
+english,M0,VariABleS_TrackF\results\english_benchmarks\m0.json,arc_easy,ARC-Easy,acc,2376,0.25,0.5837542087542088,0.010114819404500796
+english,M0,VariABleS_TrackF\results\english_benchmarks\m0.json,arc_challenge,ARC-Challenge,acc_norm,1172,0.25,0.2790102389078498,0.013106784883601296
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1337.json,hellaswag,HellaSwag,acc_norm,10042,0.25,0.31089424417446726,0.004619136497359903
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1337.json,piqa,PIQA,acc,1838,0.5,0.5995647442872688,0.01143219488356234
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1337.json,arc_easy,ARC-Easy,acc,2376,0.25,0.4090909090909091,0.010088775152615642
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1337.json,arc_challenge,ARC-Challenge,acc_norm,1172,0.25,0.22781569965870307,0.012256708602326964
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1338.json,hellaswag,HellaSwag,acc_norm,10042,0.25,0.3127862975502888,0.004626805906522437
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1338.json,piqa,PIQA,acc,1838,0.5,0.6050054406964092,0.011405665187969115
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1338.json,arc_easy,ARC-Easy,acc,2376,0.25,0.4145622895622896,0.010108889212447719
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1338.json,arc_challenge,ARC-Challenge,acc_norm,1172,0.25,0.24061433447098976,0.012491468532390682
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1339.json,hellaswag,HellaSwag,acc_norm,10042,0.25,0.3095996813383788,0.004613837138810504
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1339.json,piqa,PIQA,acc,1838,0.5,0.5957562568008705,0.011449891763007486
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1339.json,arc_easy,ARC-Easy,acc,2376,0.25,0.4031986531986532,0.010065668576794674
+english,M1,VariABleS_TrackF\results\english_benchmarks\m1_s1339.json,arc_challenge,ARC-Challenge,acc_norm,1172,0.25,0.23976109215017063,0.012476304127453939
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1337.json,hellaswag,HellaSwag,acc_norm,10042,0.25,0.35660227046405096,0.004780169873332956
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1337.json,piqa,PIQA,acc,1838,0.5,0.6534276387377584,0.011103020320872277
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1337.json,arc_easy,ARC-Easy,acc,2376,0.25,0.5332491582491582,0.010237073872130749
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1337.json,arc_challenge,ARC-Challenge,acc_norm,1172,0.25,0.26706484641638223,0.01292893319649643
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1338.json,hellaswag,HellaSwag,acc_norm,10042,0.25,0.3569010157339175,0.004781061390873996
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1338.json,piqa,PIQA,acc,1838,0.5,0.6577801958650707,0.011069764658685503
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1338.json,arc_easy,ARC-Easy,acc,2376,0.25,0.5286195286195287,0.010242962617927048
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1338.json,arc_challenge,ARC-Challenge,acc_norm,1172,0.25,0.25,0.012653835621466646
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1339.json,hellaswag,HellaSwag,acc_norm,10042,0.25,0.35660227046405096,0.004780169873332956
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1339.json,piqa,PIQA,acc,1838,0.5,0.6534276387377584,0.011103020320872277
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1339.json,arc_easy,ARC-Easy,acc,2376,0.25,0.5404040404040404,0.010226230740889176
+english,M2,VariABleS_TrackF\results\english_benchmarks\m2_s1339.json,arc_challenge,ARC-Challenge,acc_norm,1172,0.25,0.2721843003412969,0.01300660040642361
+italian,M0,VariABleS_TrackF\results\italian_benchmarks\m0.json,multiblimp_ita,MultiBLiMP-ita,acc_norm,2999,0.5,0.555185061687229,0.00907596377257679
+italian,M0,VariABleS_TrackF\results\italian_benchmarks\m0.json,itabench_hellaswag_it-it,HellaSwag-ita,acc_norm,9998,0.25,0.28945789157831564,0.004535788142137624
+italian,M0,VariABleS_TrackF\results\italian_benchmarks\m0.json,itabench_piqa_it-it,PIQA-ita,acc_norm,1713,0.5,0.5271453590192644,0.012066383980380502
+italian,M0,VariABleS_TrackF\results\italian_benchmarks\m0.json,evalita-mp_faq_prompt-1,FAQ P1,acc,401,0.25,0.2593516209476309,0.0219139429165239
+italian,M0,VariABleS_TrackF\results\italian_benchmarks\m0.json,evalita-mp_faq_prompt-2,FAQ P2,acc,401,0.25,0.2543640897755611,0.021775157841460724
+italian,M0,VariABleS_TrackF\results\italian_benchmarks\m0.json,evalita-mp_faq_prompt-5,FAQ P5,acc,401,0.25,0.256857855361596,0.021845016451163258
+italian,M0,VariABleS_TrackF\results\italian_benchmarks\m0.json,evalita-mp_faq_prompt-6,FAQ P6,acc,401,0.25,0.256857855361596,0.021845016451163258
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1337.json,multiblimp_ita,MultiBLiMP-ita,acc_norm,2999,0.5,0.9073024341447149,0.005296566005841226
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1337.json,itabench_hellaswag_it-it,HellaSwag-ita,acc_norm,9998,0.25,0.3219643928785757,0.004672995112846578
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1337.json,itabench_piqa_it-it,PIQA-ita,acc_norm,1713,0.5,0.5872737886748395,0.011898698335762558
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1337.json,evalita-mp_faq_prompt-1,FAQ P1,acc,401,0.25,0.256857855361596,0.021845016451163258
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1337.json,evalita-mp_faq_prompt-2,FAQ P2,acc,401,0.25,0.26184538653366585,0.02198194600602395
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1337.json,evalita-mp_faq_prompt-5,FAQ P5,acc,401,0.25,0.2593516209476309,0.0219139429165239
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1337.json,evalita-mp_faq_prompt-6,FAQ P6,acc,401,0.25,0.26184538653366585,0.02198194600602395
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1338.json,multiblimp_ita,MultiBLiMP-ita,acc_norm,2999,0.5,0.9099699899966656,0.005227467842790579
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1338.json,itabench_hellaswag_it-it,HellaSwag-ita,acc_norm,9998,0.25,0.3222644528905781,0.004674137545891309
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1338.json,itabench_piqa_it-it,PIQA-ita,acc_norm,1713,0.5,0.5995329830706363,0.011842353927436702
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1338.json,evalita-mp_faq_prompt-1,FAQ P1,acc,401,0.25,0.26184538653366585,0.02198194600602395
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1338.json,evalita-mp_faq_prompt-2,FAQ P2,acc,401,0.25,0.26433915211970077,0.022049034263224458
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1338.json,evalita-mp_faq_prompt-5,FAQ P5,acc,401,0.25,0.26433915211970077,0.022049034263224458
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1338.json,evalita-mp_faq_prompt-6,FAQ P6,acc,401,0.25,0.26184538653366585,0.02198194600602395
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1339.json,multiblimp_ita,MultiBLiMP-ita,acc_norm,2999,0.5,0.9086362120706902,0.005262186725522209
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1339.json,itabench_hellaswag_it-it,HellaSwag-ita,acc_norm,9998,0.25,0.31976395279055814,0.004664549724879385
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1339.json,itabench_piqa_it-it,PIQA-ita,acc_norm,1713,0.5,0.5837711617046117,0.011913394460115105
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1339.json,evalita-mp_faq_prompt-1,FAQ P1,acc,401,0.25,0.26184538653366585,0.02198194600602395
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1339.json,evalita-mp_faq_prompt-2,FAQ P2,acc,401,0.25,0.26433915211970077,0.022049034263224458
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1339.json,evalita-mp_faq_prompt-5,FAQ P5,acc,401,0.25,0.26184538653366585,0.02198194600602395
+italian,M1,VariABleS_TrackF\results\italian_benchmarks\m1_s1339.json,evalita-mp_faq_prompt-6,FAQ P6,acc,401,0.25,0.26184538653366585,0.02198194600602395
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1337.json,multiblimp_ita,MultiBLiMP-ita,acc_norm,2999,0.5,0.8956318772924308,0.005583839067270395
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1337.json,itabench_hellaswag_it-it,HellaSwag-ita,acc_norm,9998,0.25,0.3217643528705741,0.004672232264724876
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1337.json,itabench_piqa_it-it,PIQA-ita,acc_norm,1713,0.5,0.5796847635726795,0.011929757873861154
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1337.json,evalita-mp_faq_prompt-1,FAQ P1,acc,401,0.25,0.26683291770573564,0.022115216013775436
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1337.json,evalita-mp_faq_prompt-2,FAQ P2,acc,401,0.25,0.26433915211970077,0.022049034263224458
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1337.json,evalita-mp_faq_prompt-5,FAQ P5,acc,401,0.25,0.26932668329177056,0.022180499372130062
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1337.json,evalita-mp_faq_prompt-6,FAQ P6,acc,401,0.25,0.26932668329177056,0.022180499372130062
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1338.json,multiblimp_ita,MultiBLiMP-ita,acc_norm,2999,0.5,0.8986328776258753,0.005512186416595401
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1338.json,itabench_hellaswag_it-it,HellaSwag-ita,acc_norm,9998,0.25,0.32076415283056614,0.004668403292961873
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1338.json,itabench_piqa_it-it,PIQA-ita,acc_norm,1713,0.5,0.5872737886748395,0.011898698335762558
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1338.json,evalita-mp_faq_prompt-1,FAQ P1,acc,401,0.25,0.26932668329177056,0.022180499372130062
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1338.json,evalita-mp_faq_prompt-2,FAQ P2,acc,401,0.25,0.2593516209476309,0.0219139429165239
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1338.json,evalita-mp_faq_prompt-5,FAQ P5,acc,401,0.25,0.26433915211970077,0.022049034263224458
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1338.json,evalita-mp_faq_prompt-6,FAQ P6,acc,401,0.25,0.26932668329177056,0.022180499372130062
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1339.json,multiblimp_ita,MultiBLiMP-ita,acc_norm,2999,0.5,0.8999666555518506,0.005479864118393795
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1339.json,itabench_hellaswag_it-it,HellaSwag-ita,acc_norm,9998,0.25,0.32256451290258054,0.004675277773408519
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1339.json,itabench_piqa_it-it,PIQA-ita,acc_norm,1713,0.5,0.5791009924109749,0.011932026941765513
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1339.json,evalita-mp_faq_prompt-1,FAQ P1,acc,401,0.25,0.26433915211970077,0.022049034263224458
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1339.json,evalita-mp_faq_prompt-2,FAQ P2,acc,401,0.25,0.26683291770573564,0.022115216013775436
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1339.json,evalita-mp_faq_prompt-5,FAQ P5,acc,401,0.25,0.26932668329177056,0.022180499372130062
+italian,M2,VariABleS_TrackF\results\italian_benchmarks\m2_s1339.json,evalita-mp_faq_prompt-6,FAQ P6,acc,401,0.25,0.26932668329177056,0.022180499372130062

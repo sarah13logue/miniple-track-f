@@ -1,0 +1,102 @@
+{
+ "script": "VariABleS_TrackF/src/plot_benchmarks.py",
+ "error_bars": "\u00b12 standard errors over questions (lm-eval stderr; for an arm, the mean of its seeds' SEs)",
+ "inputs": [
+  {
+   "language": "english",
+   "label": "M0",
+   "file": "VariABleS_TrackF\\results\\english_benchmarks\\m0.json",
+   "sha256": "f3eabfce02e55557fd58263c153a3b76d4de8f62453806b6f89d13ab2b22b59f"
+  },
+  {
+   "language": "english",
+   "label": "M1",
+   "file": "VariABleS_TrackF\\results\\english_benchmarks\\m1_s1337.json",
+   "sha256": "6227bb9d88a1c2bc36d1017e8c508b8e4d06807ab41e023d9bccb7b9442381bc"
+  },
+  {
+   "language": "english",
+   "label": "M1",
+   "file": "VariABleS_TrackF\\results\\english_benchmarks\\m1_s1338.json",
+   "sha256": "04de7e712d2740fc20964087ef49d7ea21dcd70dd0243725a1a1a37ae0615f4c"
+  },
+  {
+   "language": "english",
+   "label": "M1",
+   "file": "VariABleS_TrackF\\results\\english_benchmarks\\m1_s1339.json",
+   "sha256": "90fa034f8df0af13917bd2848633efffede4505fecc6e54b22c4420cf8465f39"
+  },
+  {
+   "language": "english",
+   "label": "M2",
+   "file": "VariABleS_TrackF\\results\\english_benchmarks\\m2_s1337.json",
+   "sha256": "85024a62073126aca55dbca395fd966b4a851f85d72d6e4ffc08eb8c9a6765c0"
+  },
+  {
+   "language": "english",
+   "label": "M2",
+   "file": "VariABleS_TrackF\\results\\english_benchmarks\\m2_s1338.json",
+   "sha256": "5560051d5c362c7cf57896b0971d5f115bf5c25f84632ec6540c63649bd12042"
+  },
+  {
+   "language": "english",
+   "label": "M2",
+   "file": "VariABleS_TrackF\\results\\english_benchmarks\\m2_s1339.json",
+   "sha256": "c1dbcfe2d710dc51a374523d82ccf8bfeae12540d540cf8ccb14b22727830516"
+  },
+  {
+   "language": "italian",
+   "label": "M0",
+   "file": "VariABleS_TrackF\\results\\italian_benchmarks\\m0.json",
+   "sha256": "10f2f6cb62e142c26871c9702e135ae0e23ef48ac948921508f368d3f7fdc57d"
+  },
+  {
+   "language": "italian",
+   "label": "M1",
+   "file": "VariABleS_TrackF\\results\\italian_benchmarks\\m1_s1337.json",
+   "sha256": "638ba3f46555ec9f178f4c70e14d763c1c7c9f2a212b31d7a516ec37189bd594"
+  },
+  {
+   "language": "italian",
+   "label": "M1",
+   "file": "VariABleS_TrackF\\results\\italian_benchmarks\\m1_s1338.json",
+   "sha256": "93f68ec2c76be4424c3bfa3c9a03b7c33b5203b8616eaee0b87c9cb3e38751ea"
+  },
+  {
+   "language": "italian",
+   "label": "M1",
+   "file": "VariABleS_TrackF\\results\\italian_benchmarks\\m1_s1339.json",
+   "sha256": "9c79fa090ad557c85b771e0f2c8f807c57c0b488419a886a437ef8e1a80beb21"
+  },
+  {
+   "language": "italian",
+   "label": "M2",
+   "file": "VariABleS_TrackF\\results\\italian_benchmarks\\m2_s1337.json",
+   "sha256": "a137d5bbe834d530750e717e2c0a34c55ab59e8b865f2299bcb65b16bb76c720"
+  },
+  {
+   "language": "italian",
+   "label": "M2",
+   "file": "VariABleS_TrackF\\results\\italian_benchmarks\\m2_s1338.json",
+   "sha256": "d699a22e0d1805f805249b2027b945d07a2f32d69555d085d27bc01caf2059bb"
+  },
+  {
+   "language": "italian",
+   "label": "M2",
+   "file": "VariABleS_TrackF\\results\\italian_benchmarks\\m2_s1339.json",
+   "sha256": "9fd71b739bfe8552a08305577225a34369bb9852f1004a34ed3e0c1f82e283d2"
+  }
+ ],
+ "figures": {
+  "F4_benchmarks": {
+   "files": [
+    "F4_benchmarks.png",
+    "F4_benchmarks.svg"
+   ],
+   "data": [
+    "benchmark_points.csv",
+    "benchmark_means.csv"
+   ]
+  }
+ }
+}
