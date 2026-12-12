@@ -16,16 +16,22 @@ Team VariABleS: [TODO #61: names]. Fundamentals of Data Science, Sapienza Univer
 
 ## Question and claim
 
-Owners:
+Owners: Vittorio
 
 - **Track and starting condition:** Track F (build an Italian model), continued pretraining of the supplied 50B-token English
   MiniPLE checkpoint (146,496,016 parameters).
 - **Question:** how much Italian ability does a short continued-pretraining stage on Italian web text buy, and how much English
   ability does it cost? Does mixing English "replay" data into the stage reduce the English loss at a given total token budget?
-- **Hypothesis:** [TODO #37: final wording from the proposal]. Expected direction: Italian held-out CE falls quickly; English CE rises;
-  replay (M2) limits the English rise at a small Italian cost.
-- **Strongest supported conclusion:** [TODO #53]
-- **Primary target met?** [TODO #53: define in the proposal (#37), then answer yes/no here]
+- **Hypotheses (from the proposal):** continued pretraining on 500M Italian tokens (M1) lowers Italian test CE relative
+  to M0 and raises English CE; at the same budget, replacing 20% of the Italian tokens with English replay (M2) gives a
+  smaller English increase than M1 while keeping most of M1's Italian gain. The success criteria were fixed before the runs.
+- **Strongest supported conclusion:** at a 500M-token budget and 0.3× the original peak learning rate, Italian continued
+  pretraining cuts Italian test CE from 4.215 to 2.037 nats (bits per byte 2.213 → 1.069) but raises English CE from
+  2.820 to 3.813. With 20% English replay, M2 keeps 97.8% of M1's Italian gain and only 20.6% of its English rise, which
+  leaves M2's English CE on the course protocol level with the course's 3B model (3.006 vs 3.008). The design does not
+  show whether the English data or the 99.9M fewer Italian tokens cause the retention.
+- **Primary target met?** Yes: both hypotheses meet every success criterion fixed in the proposal, in every seed and on
+  the 2,313 English sequences not used to choose the learning rate (success-criteria table in Results).
 
 ## Method
 
@@ -265,18 +271,78 @@ Representative outputs (start of the continuation):
 
 Owners: Vittorio
 
-[TODO #53: what the evidence supports and what it does not. Size of the effects relative to evaluation noise. Could the learning
-rate, the data slice, or the single seed explain the result? One representative failure case.]
+**What the ablation shows.** Mixing 20% English replay into the stage changes the trade-off sharply at a small Italian
+price: M2's English CE is 0.788 ± 0.005 nats below M1's, while its Italian test CE is only 0.048 ± 0.001 above (T1). The
+English benchmarks agree, with M2 4.6 to 12.5 points above M1 on HellaSwag, PIQA and ARC-Easy, whereas the Italian
+benchmarks barely separate the two arms (MultiBLiMP-ita 90.9 vs 89.8, ITA-Bench HellaSwag-ita 32.1 vs 32.2). M1's English
+rise was expected: the 0.3× pilot was already at 3.315 after 40M tokens, above the 3B model's 3.008.
+
+**What it does not show.** Why replay helps. M2 also trains on 99.9M fewer Italian tokens than M1, so the English data
+and lighter Italian training are confounded, as the proposal states. The run logs give only a descriptive hint: when M1
+had read as many Italian tokens as M2 reads in total (update 2,450), its English CE on the first 128 sequences was 3.849,
+far above M2's final 3.006, and its Italian dev CE was 2.087 against M2's 2.081. But M1 was then partway through its
+learning-rate decay (at 79% of the peak rate), so this is not a controlled comparison; the next experiment below
+would be.
+
+**Effects against noise.** Every effect is far larger than both its ± 2 SE interval and the spread across seeds. The
+largest seed spread is M1's English CE on all 2,441 sequences (3.804 to 3.824); the smallest effect, the Italian cost
+of replay, is +0.048 ± 0.001 nats, with every seed pair between +0.047 and +0.048. The 2,313 English sequences not used to choose the
+learning rate give the same results, so that choice did not bias them. The seeds only change the order of the Italian
+documents (same starting weights, same replay slice), so their spread understates the variation that another data slice
+or learning rate would bring.
+
+**Other explanations.**
+
+- *Learning rate:* the strongest lever. After 40M tokens, the pilots had English CE 4.034, 3.315 and 3.033 at 1×, 0.3×
+  and 0.1× the original peak rate, against Italian dev CE 2.382, 2.546 and 2.857. How much English is lost depends on
+  the rate, so every number here holds at 0.3× only.
+- *Schedule:* the cooldown undoes part of the forgetting. From the first evaluation after the decay starts (update 2,300)
+  to the end, English CE fell by 0.056 in both arms (M1 3.853 → 3.798, M2 3.062 → 3.006), while Italian dev CE kept
+  improving (M1 2.102 → 2.035, M2 2.151 → 2.081). M2's English CE was above the 3B model's from 131–139M tokens on,
+  peaked at 3.063 and came back to or below it only at update 3,000, 51 updates before the end.
+- *Data and measurement:* no Italian test document is in training, but 79% of them come from websites that also are,
+  which can make the Italian gain look larger than on unseen sources; it affects both arms, since M2 reads the first 80%
+  of M1's Italian stream. The replay files were cleaned of every passage shared with the English validation set, so
+  English retention is not a leak. Our evaluation reproduced M0's supplied English CE within 0.00007, and the
+  per-sequence scorer matches the course evaluator within 0.0003.
+- *Batch, precision and code:* identical in M1 and M2 (T2), so they cannot explain the difference between the arms.
+
+**Representative failures.**
+
+- *Language confusion:* M1 put Italian words into 6 of its 9 English generations, M2 into 1 (T4). In the clearest case
+  an English story switches to Italian after two sentences (M1, seed 1338): the forgetting shows in behaviour, not only
+  in CE.
+- *Fluent but wrong:* both adapted models write fluent Italian that invents facts, such as a carbonara made with cane
+  sugar (M1, seed 1339); invented facts are the most frequent label among M2's Italian outputs (8 of 18).
+- *No gain where knowledge is needed:* Evalita FAQ stays at chance for every model (25.7% for M0, 26.2% and 26.7% for M1
+  and M2; chance 25%), while grammatical acceptability (MultiBLiMP-ita) improves most, from 55.5% to 90.9% (M1).
+- *Negative experiments:* at the original learning rate English CE passed the 3B model's after about 2.1M tokens (smoke
+  run and 1× pilot); the first smoke run, without `--compile`, ran out of GPU memory; the first Italian benchmark run
+  failed on two configuration errors and was run again after the fixes (ledger rows 10–12 and 29).
 
 ## Cost and limitations
 
 Owners: Vittorio
 
 - Total GPU-hours and cost, including failed pilots: about 22.2 GPU-hours and about 6.37 USD (estimate from hourly rates, storage not included; ledger footer; every run in T5). Inherited pretraining: 50B English tokens (not ours).
-- Three seeds per configuration (1337, 1338, 1339): enough for a rough spread, not a precise one. Only one replay share (20%) was tried.
+- Three seeds per configuration (1337, 1338, 1339): enough for a rough spread, not a precise one. The seeds only change
+  the Italian document order and the replay slice is the same for every seed, so the spread does not include which
+  English text is replayed or which Italian slice is used. Only one replay share (20%) was tried.
 - Italian benchmarks are mostly translations of English tasks; scores near chance are expected for a 146M model.
 - 78–79% of dev/test documents share a website with train data (whole documents never shared).
-- [TODO #53: further limitations; one next experiment that would resolve the largest uncertainty.]
+- One peak learning rate (0.3× the original), chosen on 40M-token pilots with their own short schedule: every
+  conclusion holds at this rate only.
+- M2 trains on 99.9M fewer Italian tokens than M1, so the effect of the English data is confounded with lighter Italian
+  training (see Interpretation).
+- English results are on the course's public validation set, a development measurement; no held-out English test set was
+  used. The Italian test set was used once.
+- Checks not done: the training data was not compared with the benchmark sets, and the 50-token overlap between the
+  Italian test set and the Italian training tokens was not measured (`src/check_replay_overlap.py` can do it on a CPU).
+- The generated samples are one per prompt and model: illustrations, not measurements.
+- **Next experiment:** Italian-only training on the same 399.9M Italian tokens that M2 reads, with the same schedule
+  shape and three seeds. Compared with M2 at equal Italian tokens, it would separate the effect of the English data from
+  that of training on less Italian, the largest open question. At the measured speed it needs about 1.5 GPU-hours per
+  seed, about 4.6 GPU-hours (about $1.30) in total.
 
 ### T5: run ledger summary
 
