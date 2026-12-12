@@ -21,7 +21,7 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
    | 38 | Proposal review | Alessandra, Bozhidar | | Both review `submission/PROPOSAL.md`, then move your name to "Reviewed" in `TASKS.md` row 38 |
    | 67 | Statistics | Vittorio | | ✅ done 11 Dec: `results/statistics/ce_scorecard.md` (both hypotheses supported) |
    | 56 | Final checkpoints | Sarah | | Loading instructions; decide how to hand them in |
-   | 49 | Label the generated texts | Vittorio | | Label every output in `results/generations/` |
+   | 49 | Label the generated texts | Vittorio | | ✅ done 12 Dec: `results/generations/labels.json`, `labels_review.md` |
    | 30 | Tokens-per-word plot (F5) | | | Plot Italian vs English from the task 29 stats |
    | 51 | Benchmark bar chart (F4) | | | Run `plot_runs.py` on the final results and make the chart |
    | 52 | Tables T1–T5 | Vittorio | 49 | Build all five tables; the CE numbers and criteria are in `results/statistics/ce_stats.json` |

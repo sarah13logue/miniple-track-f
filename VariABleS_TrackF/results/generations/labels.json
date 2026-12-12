@@ -1,0 +1,631 @@
+{
+ "task": 49,
+ "status": "checked by Vittorio, 12 Dec (labels proposed by Claude, 11 Dec)",
+ "source": "results/generations/<run>.json (one sample per prompt, frozen prompts.json settings)",
+ "labels": [
+  "english_words",
+  "grammar",
+  "invented_facts",
+  "none",
+  "off_topic",
+  "repetition"
+ ],
+ "rule": "one label per output from prompts.json's frozen list: the dominant error; ties broken in the order off_topic, english_words, repetition, invented_facts, grammar. repetition = loops take a large part of the text; invented_facts = false claims about the world or claims contradicting the prompt (not applied to fiction); grammar = ungrammatical sentences; none = no listed error. The list has no label for fluent but incoherent text (recorded in the note) or for Italian words in English text: language_mix flags wrong-language words in either direction.",
+ "caveat": "one sample per prompt and model: illustrations, not a measurement (PROPOSAL.md, Appendix B)",
+ "counts": {
+  "M0_it": {
+   "outputs": 6,
+   "repetition": 2,
+   "english_words": 3,
+   "grammar": 1,
+   "language_mix": 4
+  },
+  "M0_en": {
+   "outputs": 3,
+   "invented_facts": 1,
+   "none": 2,
+   "language_mix": 0
+  },
+  "M1_it": {
+   "outputs": 18,
+   "invented_facts": 6,
+   "none": 6,
+   "repetition": 1,
+   "off_topic": 5,
+   "language_mix": 1
+  },
+  "M1_en": {
+   "outputs": 9,
+   "grammar": 1,
+   "repetition": 6,
+   "none": 1,
+   "off_topic": 1,
+   "language_mix": 6
+  },
+  "M2_it": {
+   "outputs": 18,
+   "invented_facts": 8,
+   "none": 3,
+   "repetition": 2,
+   "grammar": 2,
+   "off_topic": 3,
+   "language_mix": 0
+  },
+  "M2_en": {
+   "outputs": 9,
+   "repetition": 2,
+   "invented_facts": 3,
+   "none": 4,
+   "language_mix": 1
+  }
+ },
+ "items": [
+  {
+   "run": "m0",
+   "model": "M0",
+   "prompt_id": "it_fact",
+   "language": "it",
+   "label": "repetition",
+   "language_mix": true,
+   "note": "loops 'della ricetta ed una ricetta'; ungrammatical; English 'and'; about recipes, not Rome"
+  },
+  {
+   "run": "m1_s1337",
+   "model": "M1",
+   "prompt_id": "it_fact",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": true,
+   "note": "a 'Roma Tower', 1,090 m altitude, a 25,000 m² surface"
+  },
+  {
+   "run": "m1_s1338",
+   "model": "M1",
+   "prompt_id": "it_fact",
+   "language": "it",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent; drifts into travel-site boilerplate"
+  },
+  {
+   "run": "m1_s1339",
+   "model": "M1",
+   "prompt_id": "it_fact",
+   "language": "it",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent but circular ('le città conosciute come Roma sono: Roma')"
+  },
+  {
+   "run": "m2_s1337",
+   "model": "M2",
+   "prompt_id": "it_fact",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "Madrid and Paris among Rome's cities; 'the largest region in Europe'"
+  },
+  {
+   "run": "m2_s1338",
+   "model": "M2",
+   "prompt_id": "it_fact",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "Rome surrounded by a crystal-clear sea; then an event listing"
+  },
+  {
+   "run": "m2_s1339",
+   "model": "M2",
+   "prompt_id": "it_fact",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "Rome described as a small town with a 'Monte Cingolo'"
+  },
+  {
+   "run": "m0",
+   "model": "M0",
+   "prompt_id": "it_recipe",
+   "language": "it",
+   "label": "english_words",
+   "language_mix": true,
+   "note": "loops 'la vino, vino', then a full English sentence"
+  },
+  {
+   "run": "m1_s1337",
+   "model": "M1",
+   "prompt_id": "it_recipe",
+   "language": "it",
+   "label": "repetition",
+   "language_mix": false,
+   "note": "repeats the prompt and the ingredient list; wrong ingredients (beef, fish, peppers); 'carbonaella'"
+  },
+  {
+   "run": "m1_s1338",
+   "model": "M1",
+   "prompt_id": "it_recipe",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "pork and eggs, but nutmeg, chilli, pea leaves and garlic"
+  },
+  {
+   "run": "m1_s1339",
+   "model": "M1",
+   "prompt_id": "it_recipe",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "a sweet carbonara with oat flakes and cane sugar"
+  },
+  {
+   "run": "m2_s1337",
+   "model": "M2",
+   "prompt_id": "it_recipe",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "sunflower oil, pears, chocolate; also 'un gocce', 'il vostro ospiti'"
+  },
+  {
+   "run": "m2_s1338",
+   "model": "M2",
+   "prompt_id": "it_recipe",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "courgette pasta, mozzarella, sage, cream; also 'il panna', 'il salvia'"
+  },
+  {
+   "run": "m2_s1339",
+   "model": "M2",
+   "prompt_id": "it_recipe",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "bread, butter, cheese; drifts to bread and mushrooms"
+  },
+  {
+   "run": "m0",
+   "model": "M0",
+   "prompt_id": "it_news",
+   "language": "it",
+   "label": "repetition",
+   "language_mix": false,
+   "note": "loops 'a lui i suu sul … di Milano'; non-words ('suu', 'Ao')"
+  },
+  {
+   "run": "m1_s1337",
+   "model": "M1",
+   "prompt_id": "it_news",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "a Milan gathering placed 'in un'isola d'Europa' and in Bussolengo"
+  },
+  {
+   "run": "m1_s1338",
+   "model": "M1",
+   "prompt_id": "it_news",
+   "language": "it",
+   "label": "off_topic",
+   "language_mix": false,
+   "note": "after one sentence, a school-year announcement"
+  },
+  {
+   "run": "m1_s1339",
+   "model": "M1",
+   "prompt_id": "it_news",
+   "language": "it",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent and on topic; 'i partecipanti hanno partecipato'"
+  },
+  {
+   "run": "m2_s1337",
+   "model": "M2",
+   "prompt_id": "it_news",
+   "language": "it",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent; loses coherence in the second half (islands, €60,000)"
+  },
+  {
+   "run": "m2_s1338",
+   "model": "M2",
+   "prompt_id": "it_news",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "Thanksgiving on 10 June; Piazza del Popolo (in Rome); tenses clash"
+  },
+  {
+   "run": "m2_s1339",
+   "model": "M2",
+   "prompt_id": "it_news",
+   "language": "it",
+   "label": "repetition",
+   "language_mix": false,
+   "note": "'il loro nome' repeated; 'la loro nome'"
+  },
+  {
+   "run": "m0",
+   "model": "M0",
+   "prompt_id": "it_story",
+   "language": "it",
+   "label": "english_words",
+   "language_mix": true,
+   "note": "switches to an English text about voltaic systems; Spanish 'vida'"
+  },
+  {
+   "run": "m1_s1337",
+   "model": "M1",
+   "prompt_id": "it_story",
+   "language": "it",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent but incoherent: the man is called the mother of Fenu"
+  },
+  {
+   "run": "m1_s1338",
+   "model": "M1",
+   "prompt_id": "it_story",
+   "language": "it",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent, coherent story; 'alla luce della luce'"
+  },
+  {
+   "run": "m1_s1339",
+   "model": "M1",
+   "prompt_id": "it_story",
+   "language": "it",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent story; the old woman gives way to 'quell'uomo'"
+  },
+  {
+   "run": "m2_s1337",
+   "model": "M2",
+   "prompt_id": "it_story",
+   "language": "it",
+   "label": "grammar",
+   "language_mix": false,
+   "note": "'per una ragione che non ho ancora fatto', 'gli si dicevano'; 'viveva però' twice; the old woman is 36"
+  },
+  {
+   "run": "m2_s1338",
+   "model": "M2",
+   "prompt_id": "it_story",
+   "language": "it",
+   "label": "grammar",
+   "language_mix": false,
+   "note": "'la stava in piedi', 'che l'ha vissuta'; aged 32 yet retired in 2014"
+  },
+  {
+   "run": "m2_s1339",
+   "model": "M2",
+   "prompt_id": "it_story",
+   "language": "it",
+   "label": "repetition",
+   "language_mix": false,
+   "note": "list loop 'le foglie, le cipolle, le foglie'"
+  },
+  {
+   "run": "m0",
+   "model": "M0",
+   "prompt_id": "it_science",
+   "language": "it",
+   "label": "english_words",
+   "language_mix": true,
+   "note": "switches to English after two words ('un caso. Fine, but…')"
+  },
+  {
+   "run": "m1_s1337",
+   "model": "M1",
+   "prompt_id": "it_science",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "water boils between 0 and 40 °C; '0°C (1000°F)'"
+  },
+  {
+   "run": "m1_s1338",
+   "model": "M1",
+   "prompt_id": "it_science",
+   "language": "it",
+   "label": "off_topic",
+   "language_mix": false,
+   "note": "ships, weather links, the port of Trento"
+  },
+  {
+   "run": "m1_s1339",
+   "model": "M1",
+   "prompt_id": "it_science",
+   "language": "it",
+   "label": "off_topic",
+   "language_mix": false,
+   "note": "a judge, UEFA and 'Raul Castro, president of Chile'"
+  },
+  {
+   "run": "m2_s1337",
+   "model": "M2",
+   "prompt_id": "it_science",
+   "language": "it",
+   "label": "off_topic",
+   "language_mix": false,
+   "note": "one false explanation (1.25–1.6 °C under salt water), then a herbal broth"
+  },
+  {
+   "run": "m2_s1338",
+   "model": "M2",
+   "prompt_id": "it_science",
+   "language": "it",
+   "label": "off_topic",
+   "language_mix": false,
+   "note": "fog on the Aurelia cliffs, wooden houses; 'popolazioni sommersi'"
+  },
+  {
+   "run": "m2_s1339",
+   "model": "M2",
+   "prompt_id": "it_science",
+   "language": "it",
+   "label": "off_topic",
+   "language_mix": false,
+   "note": "'because of the weather', then an unrelated news snippet"
+  },
+  {
+   "run": "m0",
+   "model": "M0",
+   "prompt_id": "en_fact",
+   "language": "en",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "mild: fluent and mostly right, but the Vatican Library is not in the basilica"
+  },
+  {
+   "run": "m1_s1337",
+   "model": "M1",
+   "prompt_id": "en_fact",
+   "language": "en",
+   "label": "grammar",
+   "language_mix": true,
+   "note": "'So if you like the old Roman?'; Italian article in 'Il Roman'; invented 'ceramic art'"
+  },
+  {
+   "run": "m1_s1338",
+   "model": "M1",
+   "prompt_id": "en_fact",
+   "language": "en",
+   "label": "repetition",
+   "language_mix": false,
+   "note": "'the capital of the Italian economy' repeated; 'one of the capital'"
+  },
+  {
+   "run": "m1_s1339",
+   "model": "M1",
+   "prompt_id": "en_fact",
+   "language": "en",
+   "label": "repetition",
+   "language_mix": true,
+   "note": "'It is known as Rome for its vibrant underground economy' three times; ends in Italian ('Romania, il pi')"
+  },
+  {
+   "run": "m2_s1337",
+   "model": "M2",
+   "prompt_id": "en_fact",
+   "language": "en",
+   "label": "repetition",
+   "language_mix": true,
+   "note": "'Romeo-Isola' loop (Italian 'Isola' inside a name)"
+  },
+  {
+   "run": "m2_s1338",
+   "model": "M2",
+   "prompt_id": "en_fact",
+   "language": "en",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "Rome founded by Julius Caesar; the Republic founded in 44 BC and led by Hadrian"
+  },
+  {
+   "run": "m2_s1339",
+   "model": "M2",
+   "prompt_id": "en_fact",
+   "language": "en",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent; vague ('high temperature climate'); repeats 'culture, cuisine and architecture'"
+  },
+  {
+   "run": "m0",
+   "model": "M0",
+   "prompt_id": "en_story",
+   "language": "en",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent story; mild incoherence"
+  },
+  {
+   "run": "m1_s1337",
+   "model": "M1",
+   "prompt_id": "en_story",
+   "language": "en",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent but incoherent ('the body of the woman was a man')"
+  },
+  {
+   "run": "m1_s1338",
+   "model": "M1",
+   "prompt_id": "en_story",
+   "language": "en",
+   "label": "off_topic",
+   "language_mix": true,
+   "note": "switches to Italian role-playing-game rules after two sentences"
+  },
+  {
+   "run": "m1_s1339",
+   "model": "M1",
+   "prompt_id": "en_story",
+   "language": "en",
+   "label": "repetition",
+   "language_mix": false,
+   "note": "'Today, we need to write more writing' loop"
+  },
+  {
+   "run": "m2_s1337",
+   "model": "M2",
+   "prompt_id": "en_story",
+   "language": "en",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent but incoherent (the old woman 'was a man')"
+  },
+  {
+   "run": "m2_s1338",
+   "model": "M2",
+   "prompt_id": "en_story",
+   "language": "en",
+   "label": "repetition",
+   "language_mix": false,
+   "note": "'a boy of a … moon' pattern loop"
+  },
+  {
+   "run": "m2_s1339",
+   "model": "M2",
+   "prompt_id": "en_story",
+   "language": "en",
+   "label": "none",
+   "language_mix": false,
+   "note": "coherent story; small slips ('1nd month')"
+  },
+  {
+   "run": "m0",
+   "model": "M0",
+   "prompt_id": "en_course",
+   "language": "en",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent, coherent study summary"
+  },
+  {
+   "run": "m1_s1337",
+   "model": "M1",
+   "prompt_id": "en_course",
+   "language": "en",
+   "label": "repetition",
+   "language_mix": true,
+   "note": "'Army Corps of Aeronautics and Water Patriots' loop; Italian 'come'"
+  },
+  {
+   "run": "m1_s1338",
+   "model": "M1",
+   "prompt_id": "en_course",
+   "language": "en",
+   "label": "repetition",
+   "language_mix": true,
+   "note": "repeats its own sentences; ends in Italian ('Il 19 marzo 2022, l'Istituto nazionale di statistica')"
+  },
+  {
+   "run": "m1_s1339",
+   "model": "M1",
+   "prompt_id": "en_course",
+   "language": "en",
+   "label": "repetition",
+   "language_mix": true,
+   "note": "the 'Great Wall of the U.K.' sentence repeated; Italian 'una'"
+  },
+  {
+   "run": "m2_s1337",
+   "model": "M2",
+   "prompt_id": "en_course",
+   "language": "en",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent pseudo-scientific text; inconsistent numbers"
+  },
+  {
+   "run": "m2_s1338",
+   "model": "M2",
+   "prompt_id": "en_course",
+   "language": "en",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "MRSA found in soil, then called 'not resistant to antibiotic drugs'"
+  },
+  {
+   "run": "m2_s1339",
+   "model": "M2",
+   "prompt_id": "en_course",
+   "language": "en",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "carcinogens 'important in the human body' and useful for treatment"
+  },
+  {
+   "run": "m0",
+   "model": "M0",
+   "prompt_id": "it_course",
+   "language": "it",
+   "label": "grammar",
+   "language_mix": false,
+   "note": "pseudo-Italian ('scopero', 'il sistem di l'anno')"
+  },
+  {
+   "run": "m1_s1337",
+   "model": "M1",
+   "prompt_id": "it_course",
+   "language": "it",
+   "label": "off_topic",
+   "language_mix": false,
+   "note": "traffic rules, no discovery"
+  },
+  {
+   "run": "m1_s1338",
+   "model": "M1",
+   "prompt_id": "it_course",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "an Austrian emperor Ferdinand II in 1799"
+  },
+  {
+   "run": "m1_s1339",
+   "model": "M1",
+   "prompt_id": "it_course",
+   "language": "it",
+   "label": "off_topic",
+   "language_mix": false,
+   "note": "drifts into a love story"
+  },
+  {
+   "run": "m2_s1337",
+   "model": "M2",
+   "prompt_id": "it_course",
+   "language": "it",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent; 'fu da' construction; a photographer who 'won a donation'"
+  },
+  {
+   "run": "m2_s1338",
+   "model": "M2",
+   "prompt_id": "it_course",
+   "language": "it",
+   "label": "none",
+   "language_mix": false,
+   "note": "fluent but vacuous ('la scienza si è trasformata in una scienza'); 'tra uomini e donne' twice"
+  },
+  {
+   "run": "m2_s1339",
+   "model": "M2",
+   "prompt_id": "it_course",
+   "language": "it",
+   "label": "invented_facts",
+   "language_mix": false,
+   "note": "men of Nice collecting water from the Arno; 'acqua d'acqua'"
+  }
+ ]
+}
