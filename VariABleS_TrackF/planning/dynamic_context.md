@@ -5,6 +5,14 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 
 **Last updated:** 11 Dec 2026, afternoon (Sarah: all GPU work done, box destroyed, open tasks listed below); evening: task 67 (Vittorio); 12 Dec: tasks 49, 52, 53 and 55, TA's report template added (Vittorio); 28 Dec: 1B branch runs of M1 and M2 (seed 1337), trained, evaluated and analysed; box destroyed (Sarah)
 
+## Handover (28 Dec evening, Sarah)
+
+Sarah hands over to the rest of the group from here. Everything is in git or on Drive; no GPU is rented and nothing needs re-running.
+- 1B results: `results/tables/T_1b.md`, `results/statistics/1b/`, `results/figures/1b/`; how they were made: ledger rows 33–38.
+- Drive `MiniPLE_TrackF/runs/`: `m1_1b_s1337/`, `m2_1b_s1337/` and `results_1b_with_samples_2026-12-28.tgz` (uploaded 28 Dec).
+- Slide graphics from 16 Dec: `src/slide_diagrams.py` → `results/figures/diagrams/` (experiment, data pipeline, LR pilots).
+- To do before submission (29 Dec): 1B results into the report and slides (caveats in "1B branch runs" below), then task 62.
+
 ## Pick up here
 
 1. Get the latest code: `git pull && git submodule update --init` (first time: clone with `--recurse-submodules`, see the top-level README).
