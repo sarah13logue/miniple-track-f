@@ -1,0 +1,81 @@
+{
+ "format": "track_f_italian_v1",
+ "vocab_size": 32768,
+ "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+ "bos_token_id": 32759,
+ "dtype": "uint16",
+ "files": {
+  "train.bin": 1042694438,
+  "dev.bin": 5002252,
+  "test.bin": 5000106
+ },
+ "documents": {
+  "train": 866591,
+  "dev": 4259,
+  "test": 4150
+ },
+ "sha256": {
+  "train.bin": "0a3f4f5b8a4c402abf48cc5eddce4f3b094eb168fde63266740e80cbf47284ad",
+  "dev.bin": "6349fd931e604e3a8f5f758e0ac3208047ed8fbd436e19b6d697c6d45360b095",
+  "test.bin": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6"
+ },
+ "train_layout": {
+  "base_tokens": 831386968,
+  "base_sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d",
+  "extension_tokens": 211307470,
+  "extension_documents": 175000,
+  "note": "tokens [0, base_tokens) are italian_v1 train.bin unchanged; the rest are new documents"
+ },
+ "source": {
+  "base_dir": "VariABleS_TrackF/data/italian_v1",
+  "base_metadata_sha256": "a19ebfd5038ae63e00146f6ced46b7b6979f164261f01b67c10b8ed7fde0fc4a",
+  "base": {
+   "slice_dir": "VariABleS_TrackF/data/fineweb2_ita_slice_v1",
+   "slice_sha256": "15d7e6afe0b0df8aa1505ca8960a0cbaa79fc0e3f2a903da477ab1d734227554",
+   "manifest_sha256": "31b41e614ce72686dad7bc5cf47a57883e725f5e95c17f9f721754d19fac2ea7",
+   "dataset": "HuggingFaceFW/fineweb-2",
+   "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+   "row_groups": 700,
+   "selection_seed": 1337
+  },
+  "extension": {
+   "slice_dir": "VariABleS_TrackF/data/fineweb2_ita_slice_ext1",
+   "slice_sha256": "7403c720ec7646e92a04a33ef342c46fca91fa2fa44b3de1040a24d6a681adcc",
+   "manifest_sha256": "e68caafb624f991688110383043ffd1d45d7f5d4a2e2c30385330dd2d0469714",
+   "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+   "selection_seed": 1337,
+   "picks": "700-874"
+  }
+ },
+ "processing": {
+  "rows_read": 175000,
+  "empty_removed": 0,
+  "exact_duplicates_removed": 0,
+  "removed_as_in_base_slice": 0,
+  "kept": 175000,
+  "dedup_key": "same as build_italian.py; also checked against every base-slice document",
+  "seed": 1337,
+  "min_ext_tokens": 168528553
+ },
+ "checks": {
+  "train_prefix_equals_base_train": true,
+  "dev_test_copied_unchanged": true,
+  "no_extension_document_in_base_slice": true
+ },
+ "command": [
+  "/Users/sarahlogue/Desktop/DATASCIENCE-FDS/03 Final Project - MiniPLE/miniple-challenge/.venv/bin/python",
+  "VariABleS_TrackF/src/build_italian_extension.py",
+  "--base-dir",
+  "VariABleS_TrackF/data/italian_v1",
+  "--base-slice-dir",
+  "VariABleS_TrackF/data/fineweb2_ita_slice_v1",
+  "--ext-slice-dir",
+  "VariABleS_TrackF/data/fineweb2_ita_slice_ext1",
+  "--out-dir",
+  "VariABleS_TrackF/data/italian_v1x",
+  "--min-ext-tokens",
+  "168528553"
+ ],
+ "started_utc": "2026-12-28T13:51:02.084962+00:00",
+ "finished_utc": "2026-12-28T13:52:37.658120+00:00"
+}

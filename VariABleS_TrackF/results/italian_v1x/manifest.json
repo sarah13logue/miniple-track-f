@@ -1,0 +1,1692 @@
+{
+ "dataset": "HuggingFaceFW/fineweb-2",
+ "config": "ita_Latn",
+ "split": "train",
+ "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+ "selection": "first row_groups of numpy.random.default_rng(seed).permutation(N) over all (file, row group) pairs, files sorted by path",
+ "seed": 1337,
+ "row_groups_requested": 875,
+ "first_rank": 700,
+ "row_groups_total": 238995,
+ "columns": [
+  "text",
+  "id",
+  "url",
+  "dump",
+  "minhash_cluster_size",
+  "language_score"
+ ],
+ "files": [
+  {
+   "path": "data/ita_Latn/train/000_00000.parquet",
+   "size": 4844999392,
+   "hub_sha256": "e7b3a64698dfaf1759f75513e62b8ed4b02286f4eb9083f81e894ed425006736",
+   "row_groups": 3333,
+   "rows": 3333000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00001.parquet",
+   "size": 4845198950,
+   "hub_sha256": "59d52ca7b3cb21e18bb5e83b1c248b64d3e53c4992618f1fab09bb5a71f01f71",
+   "row_groups": 3337,
+   "rows": 3337000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00002.parquet",
+   "size": 4845271527,
+   "hub_sha256": "69976cef9b2697c9d2e5f8cc4cbff2443d854b1222894164e56faefded6b8c9c",
+   "row_groups": 3345,
+   "rows": 3345000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00003.parquet",
+   "size": 4845797058,
+   "hub_sha256": "8a0f1643856a08cfbbfb235ce929b37102cf057f65271acf866ec364724a2cda",
+   "row_groups": 3340,
+   "rows": 3340000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00004.parquet",
+   "size": 4845448743,
+   "hub_sha256": "2042fd6ea6800a277fadc0aa9b03ebc79f94f3dbfb6c3388f662aeaf2d4e7056",
+   "row_groups": 3344,
+   "rows": 3344000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00005.parquet",
+   "size": 4845131758,
+   "hub_sha256": "fd4ccbfb1edbda87ec1133e833e5e2f73457e3cc938705b0a8280f50120d6570",
+   "row_groups": 3346,
+   "rows": 3346000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00006.parquet",
+   "size": 4845480892,
+   "hub_sha256": "22e658dc8f919472b4d39a6b9747ab95eff53b852ca4a0b6f2a5c79c37f12b91",
+   "row_groups": 3355,
+   "rows": 3355000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00007.parquet",
+   "size": 4846136335,
+   "hub_sha256": "721830520c5ff1638b21807d51b82210019f8dae3f303a525819431b14dbc132",
+   "row_groups": 3357,
+   "rows": 3357000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00008.parquet",
+   "size": 4845865611,
+   "hub_sha256": "7583b28815d16d4c025a77c5f5aee8c51e998f2a8886b3864a044a249e498bf1",
+   "row_groups": 3361,
+   "rows": 3361000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00009.parquet",
+   "size": 4845561770,
+   "hub_sha256": "096737ae4f60eaa8733d3eccebff2ba82e06af5edb66c66b8e20a5db6f7bbb02",
+   "row_groups": 3362,
+   "rows": 3362000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00010.parquet",
+   "size": 4846288988,
+   "hub_sha256": "49253af59f0a8500676ad97582d2d008ae071e9dd3a0a44620032cffe13693d8",
+   "row_groups": 3361,
+   "rows": 3361000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00011.parquet",
+   "size": 4846197368,
+   "hub_sha256": "8dbe6b33d33dceae2babd106a6a1392a8ae6fb0d018828ad27439d63a54d36a3",
+   "row_groups": 3366,
+   "rows": 3366000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00012.parquet",
+   "size": 4845760345,
+   "hub_sha256": "5d9558fb52449d41c33173092e2a2cb5997f6ea5360c8419ee383cb51ad029b0",
+   "row_groups": 3365,
+   "rows": 3365000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00013.parquet",
+   "size": 4846685974,
+   "hub_sha256": "2731d9b0c9a7648c60e946e41d2ad9856755263f93638b9058b898fa6366f6d5",
+   "row_groups": 3373,
+   "rows": 3373000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00014.parquet",
+   "size": 4846070782,
+   "hub_sha256": "d535ce5512122bbdee81c2817716a2b70ae62b10ef0d92bca7c6fca230a43bcf",
+   "row_groups": 3361,
+   "rows": 3361000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00015.parquet",
+   "size": 4846123818,
+   "hub_sha256": "bce6ce47968f986ca27cdb9152f163f70fad39d11ea244c487e0fe51db673cb2",
+   "row_groups": 3365,
+   "rows": 3365000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00016.parquet",
+   "size": 4845231989,
+   "hub_sha256": "8c8a1e8861901cc1b6a3e4e334586214029a995fb22568e9e8ff1f16737c8b27",
+   "row_groups": 3360,
+   "rows": 3360000
+  },
+  {
+   "path": "data/ita_Latn/train/000_00017.parquet",
+   "size": 4845902722,
+   "hub_sha256": "927fb720ad5a71bcaa836ddd0576a58cf49d1f7354cfaaec1d7b028cd3c7140c",
+   "row_groups": 3363,
+   "rows": 3363000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00000.parquet",
+   "size": 4845883318,
+   "hub_sha256": "8ae78d5cfc987b06ec6d88f585c5d2742ea6f871eb0170bc779e3314a049f75b",
+   "row_groups": 3354,
+   "rows": 3354000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00001.parquet",
+   "size": 4845524878,
+   "hub_sha256": "358810f61c2e8404b51270ab0ad31c83e9a74eb8922f219706c8294474019f3c",
+   "row_groups": 3355,
+   "rows": 3355000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00002.parquet",
+   "size": 4846126484,
+   "hub_sha256": "87eb5b88046ef790187bce797288214fae875100a1880d8aeef2386b9f9c15c1",
+   "row_groups": 3352,
+   "rows": 3352000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00003.parquet",
+   "size": 4845737841,
+   "hub_sha256": "9f76168ff3c52d18f5c6e46001bf8e60b41e86b61fdd1be63428292b1d357ba1",
+   "row_groups": 3361,
+   "rows": 3361000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00004.parquet",
+   "size": 4845909960,
+   "hub_sha256": "0f9894e98d16a0d7d5efb95e6f382d6098352342ea489fc4194c5e9dc8530a37",
+   "row_groups": 3355,
+   "rows": 3355000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00005.parquet",
+   "size": 4845372479,
+   "hub_sha256": "ce6c4050270e2f04e56a17ebeee51a9d9c0709a25279ff7a260257e488516a39",
+   "row_groups": 3351,
+   "rows": 3351000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00006.parquet",
+   "size": 4845282210,
+   "hub_sha256": "b7f654b73652a95b7a75d1d24e7fcc55c7817b68d51567042e5a199366918404",
+   "row_groups": 3344,
+   "rows": 3344000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00007.parquet",
+   "size": 4845241167,
+   "hub_sha256": "497198c1ef81128bf424e3f3263c3a011cc767347d9be3f3597371f2bdc9e80e",
+   "row_groups": 3348,
+   "rows": 3348000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00008.parquet",
+   "size": 4845638355,
+   "hub_sha256": "2c5c0a9515ee8f7f6ff6764e617bd53619961df08b880439701e5fa5d62c4f1b",
+   "row_groups": 3349,
+   "rows": 3349000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00009.parquet",
+   "size": 4844987398,
+   "hub_sha256": "a008ed4272184aebd5f36f2efe2d9745f048898d177a9674e36456c7828577c5",
+   "row_groups": 3335,
+   "rows": 3335000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00010.parquet",
+   "size": 4846119346,
+   "hub_sha256": "ce9749d5e80258f9b042da896c6a04e8454d0e5674e659861c4e7a76bc1be402",
+   "row_groups": 3330,
+   "rows": 3330000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00011.parquet",
+   "size": 4846168735,
+   "hub_sha256": "9f56280f7d9459785a800d114ce313bfcd3f720a8244d9c66b8873a829c2e3f3",
+   "row_groups": 3330,
+   "rows": 3330000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00012.parquet",
+   "size": 4845001930,
+   "hub_sha256": "fb3319781dcbba1d45e99becb6c45937a4d7bdcde5e7702411f64e3b22da5901",
+   "row_groups": 3329,
+   "rows": 3329000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00013.parquet",
+   "size": 4845409550,
+   "hub_sha256": "a83223375997ca8c34ed1d2d16f05e400a0fb0c571baac812ada52f3ad59b58e",
+   "row_groups": 3327,
+   "rows": 3327000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00014.parquet",
+   "size": 4846171287,
+   "hub_sha256": "2e5ae3b571cbb6ec21bcd0d6cc756075c0c4973397ce547e73b2255fc79fc40a",
+   "row_groups": 3333,
+   "rows": 3333000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00015.parquet",
+   "size": 4845248975,
+   "hub_sha256": "9697738e56827514233409a8fe4f01f31f1e40372b6b60cf91002c4c0b719f8e",
+   "row_groups": 3342,
+   "rows": 3342000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00016.parquet",
+   "size": 4845714050,
+   "hub_sha256": "c01519ff3bba2ace07aa4a5a25f354447444b22237f11a77ab67d345e7c9ad11",
+   "row_groups": 3336,
+   "rows": 3336000
+  },
+  {
+   "path": "data/ita_Latn/train/001_00017.parquet",
+   "size": 4845767141,
+   "hub_sha256": "987d7686cf3e4d44c1c4082f99d247fb3675a631f7c6f348adcbd61e1cdee33d",
+   "row_groups": 3330,
+   "rows": 3330000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00000.parquet",
+   "size": 4845539302,
+   "hub_sha256": "070edd66b83689b27ffe85e1126f02640bb3384f783d544533380fed9879d6c9",
+   "row_groups": 3268,
+   "rows": 3268000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00001.parquet",
+   "size": 4846011374,
+   "hub_sha256": "349a9b1a43342cd4f7a57d601d2386bed409799e46271281396540eaacb8d4a0",
+   "row_groups": 3256,
+   "rows": 3256000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00002.parquet",
+   "size": 4845579486,
+   "hub_sha256": "90e2a51e9588847c665dab9abc960bf1e6eb3a3de4e0481305e793411ab137d9",
+   "row_groups": 3247,
+   "rows": 3247000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00003.parquet",
+   "size": 4844817253,
+   "hub_sha256": "e75f26c913bdad0eb3474e076f835895db1392b006a2dd9af1db89735c5e50df",
+   "row_groups": 3248,
+   "rows": 3248000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00004.parquet",
+   "size": 4845963306,
+   "hub_sha256": "712b75c7ec82815b1b2c9a259351787ee815c25caea48cf5b2efa3d15bc60275",
+   "row_groups": 3243,
+   "rows": 3243000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00005.parquet",
+   "size": 4845113078,
+   "hub_sha256": "44ff520a74439c03a6e8f25187d8078092fe3dd907b292f38035eeea3a0e557c",
+   "row_groups": 3244,
+   "rows": 3244000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00006.parquet",
+   "size": 4844821105,
+   "hub_sha256": "068cd171bbf75aa19b964ca25873fcd4a5a732524019b4631c52fa5d1cc3e329",
+   "row_groups": 3240,
+   "rows": 3240000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00007.parquet",
+   "size": 4845401509,
+   "hub_sha256": "e8500d184c887afc00d2cc11265649a76a0516f7446f1095f956b7ced6491267",
+   "row_groups": 3235,
+   "rows": 3235000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00008.parquet",
+   "size": 4845626520,
+   "hub_sha256": "a6a394bfcbf0bf08d5d82e6ef28130fdbbe4b2249348e010387a28c085df4da8",
+   "row_groups": 3222,
+   "rows": 3222000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00009.parquet",
+   "size": 4844666172,
+   "hub_sha256": "cf2f7b3bf485e1622e2e24ee2ebaeb2596d2261de4fd444ef298d84ede311ef5",
+   "row_groups": 3229,
+   "rows": 3229000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00010.parquet",
+   "size": 4844652641,
+   "hub_sha256": "1ccc5bac9dd33e4d30d8d7a858d93269db74774a93061e8a1d9f9a0e704294aa",
+   "row_groups": 3233,
+   "rows": 3233000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00011.parquet",
+   "size": 4845662127,
+   "hub_sha256": "27fa8242dd7145eb0b75595f94123eb4b5b468f58364f3ad1bf8f0007d9fd6c3",
+   "row_groups": 3224,
+   "rows": 3224000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00012.parquet",
+   "size": 4845822313,
+   "hub_sha256": "c2f39791f17c2145cea79ac11cd53962bc466fbe163e23f660758e11931cee1d",
+   "row_groups": 3222,
+   "rows": 3222000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00013.parquet",
+   "size": 4844997671,
+   "hub_sha256": "f97ffd538f1f65ca23067242850c8d25b950ef97aee8f6d6e37777fb31378c66",
+   "row_groups": 3219,
+   "rows": 3219000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00014.parquet",
+   "size": 4845260214,
+   "hub_sha256": "dcbb1b07207e075564006f95f33d407b4185c6d38a2f3ccd25286a7b6ae14122",
+   "row_groups": 3207,
+   "rows": 3207000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00015.parquet",
+   "size": 4844769701,
+   "hub_sha256": "ee6ebee176e0a47e67228d54002b242289d69540e09762fd7a39fab9b0f9e62d",
+   "row_groups": 3205,
+   "rows": 3205000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00016.parquet",
+   "size": 4844867082,
+   "hub_sha256": "7f1d473e3e900728e88665ab0bd4187af503775960d6b81e61c02093f37fb248",
+   "row_groups": 3215,
+   "rows": 3215000
+  },
+  {
+   "path": "data/ita_Latn/train/002_00017.parquet",
+   "size": 4846027694,
+   "hub_sha256": "25bfcf5c16bbaa310928d46ec0d5ddd3048ba2929c9a12f6841b2ba8322fd213",
+   "row_groups": 3209,
+   "rows": 3209000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00000.parquet",
+   "size": 4844155301,
+   "hub_sha256": "c1f692ce4adfe5d35ba2902880b521b54740436bd44a749b403b143fab2ff423",
+   "row_groups": 3098,
+   "rows": 3098000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00001.parquet",
+   "size": 4844185929,
+   "hub_sha256": "36d1d375612d7760183027f8fcd8bdb067023e891f07733e82e178a7f103859c",
+   "row_groups": 3090,
+   "rows": 3090000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00002.parquet",
+   "size": 4845656455,
+   "hub_sha256": "1e8e6d51ffdc3a106f9b9652fe311ce8e88b382f70d34c65e489aa14b837ead0",
+   "row_groups": 3093,
+   "rows": 3093000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00003.parquet",
+   "size": 4845139970,
+   "hub_sha256": "ee824c9920b2c1c6452449aec1ab8dad39ee252de2577b4977da2cc28e71b0cb",
+   "row_groups": 3083,
+   "rows": 3083000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00004.parquet",
+   "size": 4844398233,
+   "hub_sha256": "c878d6900e3fcb61e92bb83587d583eca51e706bafef9fbe1c8a836d721df54d",
+   "row_groups": 3088,
+   "rows": 3088000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00005.parquet",
+   "size": 4844127468,
+   "hub_sha256": "a1ae209d258dd635779b846ef80c1f5eaf8f23990cea5f8be656638ec3c6e146",
+   "row_groups": 3079,
+   "rows": 3079000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00006.parquet",
+   "size": 4843961714,
+   "hub_sha256": "603b7aa494c81a7c36e243f49b745a669162e5deaabf449a0d23d55605dabf56",
+   "row_groups": 3074,
+   "rows": 3074000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00007.parquet",
+   "size": 4844142102,
+   "hub_sha256": "9c2e58ae75c6ea5b4ef6e0ad458ff23ec8129fa71d6a778a9dc16f4fd8f22829",
+   "row_groups": 3072,
+   "rows": 3072000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00008.parquet",
+   "size": 4844356445,
+   "hub_sha256": "c223f5192ee88bb275064eddb50da3970610a642d2b72f56f1a01f8e4fbce408",
+   "row_groups": 3071,
+   "rows": 3071000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00009.parquet",
+   "size": 4844328272,
+   "hub_sha256": "572aecc6b4f90a81f0604ef25263c92cc982ddee724a26936f52b0304029ad60",
+   "row_groups": 3064,
+   "rows": 3064000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00010.parquet",
+   "size": 4843855064,
+   "hub_sha256": "59ebdae556b4fff4e8e6f5b2a116b83bc880b7d970013e5f7b1fc67fa30372fc",
+   "row_groups": 3062,
+   "rows": 3062000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00011.parquet",
+   "size": 4844959329,
+   "hub_sha256": "0a5397686a4ae8608f61c91b2be2a11663618c8ef69a4e2f3f72bfbbae53fec5",
+   "row_groups": 3065,
+   "rows": 3065000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00012.parquet",
+   "size": 4845082517,
+   "hub_sha256": "1742ab6fa31efa1c5ad138749ab2247d8eca2af9d4752d7258ced8de1297c82a",
+   "row_groups": 3057,
+   "rows": 3057000
+  },
+  {
+   "path": "data/ita_Latn/train/003_00013.parquet",
+   "size": 4815592670,
+   "hub_sha256": "313b876fdc444ad80caa0109eec67f65ca27f1f3a11b8dedae3977e212dddbe9",
+   "row_groups": 3030,
+   "rows": 3029094
+  },
+  {
+   "path": "data/ita_Latn/train/003_00014.parquet",
+   "size": 4749781620,
+   "hub_sha256": "d9e340356f93f9fa3081d34638b261610477c3ccd4db0db96b32143d01981d64",
+   "row_groups": 3003,
+   "rows": 3002046
+  },
+  {
+   "path": "data/ita_Latn/train/003_00015.parquet",
+   "size": 4661571977,
+   "hub_sha256": "59acc901f71a6232583e5af13c630553bd6e06e386ba6e05f5d5c83afffeabe0",
+   "row_groups": 2938,
+   "rows": 2937335
+  },
+  {
+   "path": "data/ita_Latn/train/003_00016.parquet",
+   "size": 4602499712,
+   "hub_sha256": "a6713961ebd1fc992670334a3f8447a11b698cf974c5856756c828bf21e88a13",
+   "row_groups": 2898,
+   "rows": 2897103
+  },
+  {
+   "path": "data/ita_Latn/train/003_00017.parquet",
+   "size": 4532624124,
+   "hub_sha256": "140d2a830c1364ecbe1065e81b44bc8352e06012c33f7ac702addbe8b38ccdd8",
+   "row_groups": 2851,
+   "rows": 2850149
+  },
+  {
+   "path": "data/ita_Latn/train/004_00000.parquet",
+   "size": 1341109473,
+   "hub_sha256": "ff078bd04fb35d4371adb6beac22aacd313269f1d3450a4a21247322ddfb6f54",
+   "row_groups": 830,
+   "rows": 829930
+  },
+  {
+   "path": "data/ita_Latn/train/004_00001.parquet",
+   "size": 1216373315,
+   "hub_sha256": "f498cbbca9a5713b6b4a430cf7cbe069814b67d005daf3ca2b3c6951528a05e5",
+   "row_groups": 757,
+   "rows": 756037
+  },
+  {
+   "path": "data/ita_Latn/train/004_00002.parquet",
+   "size": 1104059650,
+   "hub_sha256": "f51cc97c4330785b0ab4089aab330bab87018f4ecbebeef92fe50c89ab5c77f4",
+   "row_groups": 681,
+   "rows": 680026
+  },
+  {
+   "path": "data/ita_Latn/train/004_00003.parquet",
+   "size": 963263380,
+   "hub_sha256": "0d7e1801a91a7540201d07e0eb6988b4811e69d4d9319f4855b1dc14127c0c89",
+   "row_groups": 592,
+   "rows": 591860
+  },
+  {
+   "path": "data/ita_Latn/train/004_00004.parquet",
+   "size": 863442639,
+   "hub_sha256": "6fac7bd8a3007ffaaeb3a406f88e7fecd10316bfa4d4f4e70f55226a02626656",
+   "row_groups": 534,
+   "rows": 533405
+  },
+  {
+   "path": "data/ita_Latn/train/004_00005.parquet",
+   "size": 813669769,
+   "hub_sha256": "2343a4b5840c2e6eac28de2c25ea8ce5fa1a588f8956399ed3e386c9273b9642",
+   "row_groups": 499,
+   "rows": 498881
+  },
+  {
+   "path": "data/ita_Latn/train/004_00006.parquet",
+   "size": 713241452,
+   "hub_sha256": "6e9eaea6a399c2e1c91f3bc5138ea00dd843163b5b968d74f545dbce2a2b00e5",
+   "row_groups": 441,
+   "rows": 440785
+  },
+  {
+   "path": "data/ita_Latn/train/004_00007.parquet",
+   "size": 583748217,
+   "hub_sha256": "8f5610b9873a227b95265bf77520df22f5d7dfd9fa2b9cf290af610a2ab0a0c9",
+   "row_groups": 362,
+   "rows": 361912
+  },
+  {
+   "path": "data/ita_Latn/train/004_00008.parquet",
+   "size": 535885897,
+   "hub_sha256": "80c3a5053b0ae3def764a7219cf5511dbdda5eba57d473c66c3b942e8ab0ef12",
+   "row_groups": 330,
+   "rows": 329125
+  },
+  {
+   "path": "data/ita_Latn/train/004_00009.parquet",
+   "size": 429052678,
+   "hub_sha256": "4e66f48848e53e283fbef08aed53a9c1e623d263e86d14aac091ccc0ed409274",
+   "row_groups": 266,
+   "rows": 265728
+  },
+  {
+   "path": "data/ita_Latn/train/004_00010.parquet",
+   "size": 208703418,
+   "hub_sha256": "d685f3906bd04a736b3391d83ead8667a06f6802f31377802614380273bd3992",
+   "row_groups": 131,
+   "rows": 130633
+  },
+  {
+   "path": "data/ita_Latn/train/004_00011.parquet",
+   "size": 137078081,
+   "hub_sha256": "f0ad25e9fa8281923e36114bd2539d916cc46fa4cffec761eba0228ef90b6a2a",
+   "row_groups": 86,
+   "rows": 85007
+  },
+  {
+   "path": "data/ita_Latn/train/004_00012.parquet",
+   "size": 76926901,
+   "hub_sha256": "204c84e8c767a54cc47ac8c2fe13c9ce35ee0ff58f19af423a8a8e0034126626",
+   "row_groups": 49,
+   "rows": 48381
+  }
+ ],
+ "picks": [
+  {
+   "rank": 700,
+   "path": "data/ita_Latn/train/000_00010.parquet",
+   "row_group": 3074,
+   "rows": 1000
+  },
+  {
+   "rank": 701,
+   "path": "data/ita_Latn/train/000_00004.parquet",
+   "row_group": 1306,
+   "rows": 1000
+  },
+  {
+   "rank": 702,
+   "path": "data/ita_Latn/train/003_00004.parquet",
+   "row_group": 2922,
+   "rows": 1000
+  },
+  {
+   "rank": 703,
+   "path": "data/ita_Latn/train/002_00007.parquet",
+   "row_group": 953,
+   "rows": 1000
+  },
+  {
+   "rank": 704,
+   "path": "data/ita_Latn/train/002_00008.parquet",
+   "row_group": 2499,
+   "rows": 1000
+  },
+  {
+   "rank": 705,
+   "path": "data/ita_Latn/train/001_00004.parquet",
+   "row_group": 303,
+   "rows": 1000
+  },
+  {
+   "rank": 706,
+   "path": "data/ita_Latn/train/003_00013.parquet",
+   "row_group": 2092,
+   "rows": 1000
+  },
+  {
+   "rank": 707,
+   "path": "data/ita_Latn/train/001_00005.parquet",
+   "row_group": 2095,
+   "rows": 1000
+  },
+  {
+   "rank": 708,
+   "path": "data/ita_Latn/train/002_00008.parquet",
+   "row_group": 222,
+   "rows": 1000
+  },
+  {
+   "rank": 709,
+   "path": "data/ita_Latn/train/003_00015.parquet",
+   "row_group": 1742,
+   "rows": 1000
+  },
+  {
+   "rank": 710,
+   "path": "data/ita_Latn/train/002_00006.parquet",
+   "row_group": 770,
+   "rows": 1000
+  },
+  {
+   "rank": 711,
+   "path": "data/ita_Latn/train/001_00002.parquet",
+   "row_group": 1823,
+   "rows": 1000
+  },
+  {
+   "rank": 712,
+   "path": "data/ita_Latn/train/003_00008.parquet",
+   "row_group": 1631,
+   "rows": 1000
+  },
+  {
+   "rank": 713,
+   "path": "data/ita_Latn/train/000_00011.parquet",
+   "row_group": 1766,
+   "rows": 1000
+  },
+  {
+   "rank": 714,
+   "path": "data/ita_Latn/train/000_00002.parquet",
+   "row_group": 1360,
+   "rows": 1000
+  },
+  {
+   "rank": 715,
+   "path": "data/ita_Latn/train/002_00008.parquet",
+   "row_group": 321,
+   "rows": 1000
+  },
+  {
+   "rank": 716,
+   "path": "data/ita_Latn/train/000_00000.parquet",
+   "row_group": 2294,
+   "rows": 1000
+  },
+  {
+   "rank": 717,
+   "path": "data/ita_Latn/train/002_00012.parquet",
+   "row_group": 1421,
+   "rows": 1000
+  },
+  {
+   "rank": 718,
+   "path": "data/ita_Latn/train/003_00003.parquet",
+   "row_group": 2464,
+   "rows": 1000
+  },
+  {
+   "rank": 719,
+   "path": "data/ita_Latn/train/003_00003.parquet",
+   "row_group": 412,
+   "rows": 1000
+  },
+  {
+   "rank": 720,
+   "path": "data/ita_Latn/train/002_00012.parquet",
+   "row_group": 1178,
+   "rows": 1000
+  },
+  {
+   "rank": 721,
+   "path": "data/ita_Latn/train/000_00006.parquet",
+   "row_group": 2793,
+   "rows": 1000
+  },
+  {
+   "rank": 722,
+   "path": "data/ita_Latn/train/001_00000.parquet",
+   "row_group": 520,
+   "rows": 1000
+  },
+  {
+   "rank": 723,
+   "path": "data/ita_Latn/train/003_00008.parquet",
+   "row_group": 2589,
+   "rows": 1000
+  },
+  {
+   "rank": 724,
+   "path": "data/ita_Latn/train/002_00004.parquet",
+   "row_group": 78,
+   "rows": 1000
+  },
+  {
+   "rank": 725,
+   "path": "data/ita_Latn/train/003_00000.parquet",
+   "row_group": 1913,
+   "rows": 1000
+  },
+  {
+   "rank": 726,
+   "path": "data/ita_Latn/train/002_00017.parquet",
+   "row_group": 218,
+   "rows": 1000
+  },
+  {
+   "rank": 727,
+   "path": "data/ita_Latn/train/001_00003.parquet",
+   "row_group": 726,
+   "rows": 1000
+  },
+  {
+   "rank": 728,
+   "path": "data/ita_Latn/train/001_00007.parquet",
+   "row_group": 964,
+   "rows": 1000
+  },
+  {
+   "rank": 729,
+   "path": "data/ita_Latn/train/002_00009.parquet",
+   "row_group": 1847,
+   "rows": 1000
+  },
+  {
+   "rank": 730,
+   "path": "data/ita_Latn/train/001_00008.parquet",
+   "row_group": 2048,
+   "rows": 1000
+  },
+  {
+   "rank": 731,
+   "path": "data/ita_Latn/train/002_00016.parquet",
+   "row_group": 504,
+   "rows": 1000
+  },
+  {
+   "rank": 732,
+   "path": "data/ita_Latn/train/003_00006.parquet",
+   "row_group": 2121,
+   "rows": 1000
+  },
+  {
+   "rank": 733,
+   "path": "data/ita_Latn/train/002_00010.parquet",
+   "row_group": 3227,
+   "rows": 1000
+  },
+  {
+   "rank": 734,
+   "path": "data/ita_Latn/train/003_00002.parquet",
+   "row_group": 29,
+   "rows": 1000
+  },
+  {
+   "rank": 735,
+   "path": "data/ita_Latn/train/001_00012.parquet",
+   "row_group": 131,
+   "rows": 1000
+  },
+  {
+   "rank": 736,
+   "path": "data/ita_Latn/train/001_00005.parquet",
+   "row_group": 542,
+   "rows": 1000
+  },
+  {
+   "rank": 737,
+   "path": "data/ita_Latn/train/003_00014.parquet",
+   "row_group": 2037,
+   "rows": 1000
+  },
+  {
+   "rank": 738,
+   "path": "data/ita_Latn/train/003_00016.parquet",
+   "row_group": 2731,
+   "rows": 1000
+  },
+  {
+   "rank": 739,
+   "path": "data/ita_Latn/train/000_00010.parquet",
+   "row_group": 2978,
+   "rows": 1000
+  },
+  {
+   "rank": 740,
+   "path": "data/ita_Latn/train/000_00002.parquet",
+   "row_group": 1080,
+   "rows": 1000
+  },
+  {
+   "rank": 741,
+   "path": "data/ita_Latn/train/003_00015.parquet",
+   "row_group": 1106,
+   "rows": 1000
+  },
+  {
+   "rank": 742,
+   "path": "data/ita_Latn/train/003_00003.parquet",
+   "row_group": 3011,
+   "rows": 1000
+  },
+  {
+   "rank": 743,
+   "path": "data/ita_Latn/train/000_00002.parquet",
+   "row_group": 1437,
+   "rows": 1000
+  },
+  {
+   "rank": 744,
+   "path": "data/ita_Latn/train/001_00011.parquet",
+   "row_group": 979,
+   "rows": 1000
+  },
+  {
+   "rank": 745,
+   "path": "data/ita_Latn/train/000_00015.parquet",
+   "row_group": 473,
+   "rows": 1000
+  },
+  {
+   "rank": 746,
+   "path": "data/ita_Latn/train/000_00009.parquet",
+   "row_group": 2703,
+   "rows": 1000
+  },
+  {
+   "rank": 747,
+   "path": "data/ita_Latn/train/003_00000.parquet",
+   "row_group": 1579,
+   "rows": 1000
+  },
+  {
+   "rank": 748,
+   "path": "data/ita_Latn/train/003_00006.parquet",
+   "row_group": 2877,
+   "rows": 1000
+  },
+  {
+   "rank": 749,
+   "path": "data/ita_Latn/train/003_00006.parquet",
+   "row_group": 2078,
+   "rows": 1000
+  },
+  {
+   "rank": 750,
+   "path": "data/ita_Latn/train/000_00010.parquet",
+   "row_group": 2370,
+   "rows": 1000
+  },
+  {
+   "rank": 751,
+   "path": "data/ita_Latn/train/001_00015.parquet",
+   "row_group": 1931,
+   "rows": 1000
+  },
+  {
+   "rank": 752,
+   "path": "data/ita_Latn/train/001_00009.parquet",
+   "row_group": 325,
+   "rows": 1000
+  },
+  {
+   "rank": 753,
+   "path": "data/ita_Latn/train/003_00001.parquet",
+   "row_group": 482,
+   "rows": 1000
+  },
+  {
+   "rank": 754,
+   "path": "data/ita_Latn/train/000_00016.parquet",
+   "row_group": 2750,
+   "rows": 1000
+  },
+  {
+   "rank": 755,
+   "path": "data/ita_Latn/train/001_00004.parquet",
+   "row_group": 1592,
+   "rows": 1000
+  },
+  {
+   "rank": 756,
+   "path": "data/ita_Latn/train/003_00013.parquet",
+   "row_group": 259,
+   "rows": 1000
+  },
+  {
+   "rank": 757,
+   "path": "data/ita_Latn/train/001_00015.parquet",
+   "row_group": 2736,
+   "rows": 1000
+  },
+  {
+   "rank": 758,
+   "path": "data/ita_Latn/train/003_00004.parquet",
+   "row_group": 2722,
+   "rows": 1000
+  },
+  {
+   "rank": 759,
+   "path": "data/ita_Latn/train/002_00007.parquet",
+   "row_group": 846,
+   "rows": 1000
+  },
+  {
+   "rank": 760,
+   "path": "data/ita_Latn/train/000_00012.parquet",
+   "row_group": 1225,
+   "rows": 1000
+  },
+  {
+   "rank": 761,
+   "path": "data/ita_Latn/train/001_00001.parquet",
+   "row_group": 157,
+   "rows": 1000
+  },
+  {
+   "rank": 762,
+   "path": "data/ita_Latn/train/000_00011.parquet",
+   "row_group": 1480,
+   "rows": 1000
+  },
+  {
+   "rank": 763,
+   "path": "data/ita_Latn/train/000_00005.parquet",
+   "row_group": 1893,
+   "rows": 1000
+  },
+  {
+   "rank": 764,
+   "path": "data/ita_Latn/train/003_00017.parquet",
+   "row_group": 1471,
+   "rows": 1000
+  },
+  {
+   "rank": 765,
+   "path": "data/ita_Latn/train/003_00011.parquet",
+   "row_group": 2673,
+   "rows": 1000
+  },
+  {
+   "rank": 766,
+   "path": "data/ita_Latn/train/001_00007.parquet",
+   "row_group": 2179,
+   "rows": 1000
+  },
+  {
+   "rank": 767,
+   "path": "data/ita_Latn/train/002_00008.parquet",
+   "row_group": 3116,
+   "rows": 1000
+  },
+  {
+   "rank": 768,
+   "path": "data/ita_Latn/train/000_00017.parquet",
+   "row_group": 1302,
+   "rows": 1000
+  },
+  {
+   "rank": 769,
+   "path": "data/ita_Latn/train/001_00000.parquet",
+   "row_group": 2045,
+   "rows": 1000
+  },
+  {
+   "rank": 770,
+   "path": "data/ita_Latn/train/001_00013.parquet",
+   "row_group": 2830,
+   "rows": 1000
+  },
+  {
+   "rank": 771,
+   "path": "data/ita_Latn/train/004_00000.parquet",
+   "row_group": 360,
+   "rows": 1000
+  },
+  {
+   "rank": 772,
+   "path": "data/ita_Latn/train/002_00005.parquet",
+   "row_group": 510,
+   "rows": 1000
+  },
+  {
+   "rank": 773,
+   "path": "data/ita_Latn/train/001_00006.parquet",
+   "row_group": 1367,
+   "rows": 1000
+  },
+  {
+   "rank": 774,
+   "path": "data/ita_Latn/train/000_00004.parquet",
+   "row_group": 1533,
+   "rows": 1000
+  },
+  {
+   "rank": 775,
+   "path": "data/ita_Latn/train/000_00017.parquet",
+   "row_group": 815,
+   "rows": 1000
+  },
+  {
+   "rank": 776,
+   "path": "data/ita_Latn/train/003_00011.parquet",
+   "row_group": 2043,
+   "rows": 1000
+  },
+  {
+   "rank": 777,
+   "path": "data/ita_Latn/train/001_00006.parquet",
+   "row_group": 1333,
+   "rows": 1000
+  },
+  {
+   "rank": 778,
+   "path": "data/ita_Latn/train/001_00003.parquet",
+   "row_group": 961,
+   "rows": 1000
+  },
+  {
+   "rank": 779,
+   "path": "data/ita_Latn/train/000_00001.parquet",
+   "row_group": 1869,
+   "rows": 1000
+  },
+  {
+   "rank": 780,
+   "path": "data/ita_Latn/train/002_00009.parquet",
+   "row_group": 1605,
+   "rows": 1000
+  },
+  {
+   "rank": 781,
+   "path": "data/ita_Latn/train/002_00010.parquet",
+   "row_group": 1937,
+   "rows": 1000
+  },
+  {
+   "rank": 782,
+   "path": "data/ita_Latn/train/001_00011.parquet",
+   "row_group": 2621,
+   "rows": 1000
+  },
+  {
+   "rank": 783,
+   "path": "data/ita_Latn/train/002_00015.parquet",
+   "row_group": 1145,
+   "rows": 1000
+  },
+  {
+   "rank": 784,
+   "path": "data/ita_Latn/train/003_00007.parquet",
+   "row_group": 1701,
+   "rows": 1000
+  },
+  {
+   "rank": 785,
+   "path": "data/ita_Latn/train/002_00004.parquet",
+   "row_group": 1828,
+   "rows": 1000
+  },
+  {
+   "rank": 786,
+   "path": "data/ita_Latn/train/001_00014.parquet",
+   "row_group": 1001,
+   "rows": 1000
+  },
+  {
+   "rank": 787,
+   "path": "data/ita_Latn/train/002_00000.parquet",
+   "row_group": 405,
+   "rows": 1000
+  },
+  {
+   "rank": 788,
+   "path": "data/ita_Latn/train/002_00013.parquet",
+   "row_group": 2389,
+   "rows": 1000
+  },
+  {
+   "rank": 789,
+   "path": "data/ita_Latn/train/002_00009.parquet",
+   "row_group": 3187,
+   "rows": 1000
+  },
+  {
+   "rank": 790,
+   "path": "data/ita_Latn/train/003_00016.parquet",
+   "row_group": 876,
+   "rows": 1000
+  },
+  {
+   "rank": 791,
+   "path": "data/ita_Latn/train/001_00003.parquet",
+   "row_group": 2069,
+   "rows": 1000
+  },
+  {
+   "rank": 792,
+   "path": "data/ita_Latn/train/003_00009.parquet",
+   "row_group": 2584,
+   "rows": 1000
+  },
+  {
+   "rank": 793,
+   "path": "data/ita_Latn/train/002_00016.parquet",
+   "row_group": 1879,
+   "rows": 1000
+  },
+  {
+   "rank": 794,
+   "path": "data/ita_Latn/train/001_00016.parquet",
+   "row_group": 2381,
+   "rows": 1000
+  },
+  {
+   "rank": 795,
+   "path": "data/ita_Latn/train/002_00014.parquet",
+   "row_group": 308,
+   "rows": 1000
+  },
+  {
+   "rank": 796,
+   "path": "data/ita_Latn/train/001_00010.parquet",
+   "row_group": 3294,
+   "rows": 1000
+  },
+  {
+   "rank": 797,
+   "path": "data/ita_Latn/train/001_00004.parquet",
+   "row_group": 820,
+   "rows": 1000
+  },
+  {
+   "rank": 798,
+   "path": "data/ita_Latn/train/001_00003.parquet",
+   "row_group": 2104,
+   "rows": 1000
+  },
+  {
+   "rank": 799,
+   "path": "data/ita_Latn/train/001_00004.parquet",
+   "row_group": 2482,
+   "rows": 1000
+  },
+  {
+   "rank": 800,
+   "path": "data/ita_Latn/train/001_00006.parquet",
+   "row_group": 977,
+   "rows": 1000
+  },
+  {
+   "rank": 801,
+   "path": "data/ita_Latn/train/004_00011.parquet",
+   "row_group": 58,
+   "rows": 1000
+  },
+  {
+   "rank": 802,
+   "path": "data/ita_Latn/train/002_00001.parquet",
+   "row_group": 845,
+   "rows": 1000
+  },
+  {
+   "rank": 803,
+   "path": "data/ita_Latn/train/001_00006.parquet",
+   "row_group": 2807,
+   "rows": 1000
+  },
+  {
+   "rank": 804,
+   "path": "data/ita_Latn/train/000_00003.parquet",
+   "row_group": 1218,
+   "rows": 1000
+  },
+  {
+   "rank": 805,
+   "path": "data/ita_Latn/train/002_00016.parquet",
+   "row_group": 3083,
+   "rows": 1000
+  },
+  {
+   "rank": 806,
+   "path": "data/ita_Latn/train/002_00004.parquet",
+   "row_group": 15,
+   "rows": 1000
+  },
+  {
+   "rank": 807,
+   "path": "data/ita_Latn/train/001_00016.parquet",
+   "row_group": 1762,
+   "rows": 1000
+  },
+  {
+   "rank": 808,
+   "path": "data/ita_Latn/train/002_00013.parquet",
+   "row_group": 569,
+   "rows": 1000
+  },
+  {
+   "rank": 809,
+   "path": "data/ita_Latn/train/000_00008.parquet",
+   "row_group": 2853,
+   "rows": 1000
+  },
+  {
+   "rank": 810,
+   "path": "data/ita_Latn/train/001_00002.parquet",
+   "row_group": 1754,
+   "rows": 1000
+  },
+  {
+   "rank": 811,
+   "path": "data/ita_Latn/train/000_00003.parquet",
+   "row_group": 2226,
+   "rows": 1000
+  },
+  {
+   "rank": 812,
+   "path": "data/ita_Latn/train/001_00016.parquet",
+   "row_group": 1704,
+   "rows": 1000
+  },
+  {
+   "rank": 813,
+   "path": "data/ita_Latn/train/002_00004.parquet",
+   "row_group": 676,
+   "rows": 1000
+  },
+  {
+   "rank": 814,
+   "path": "data/ita_Latn/train/001_00005.parquet",
+   "row_group": 3122,
+   "rows": 1000
+  },
+  {
+   "rank": 815,
+   "path": "data/ita_Latn/train/000_00000.parquet",
+   "row_group": 218,
+   "rows": 1000
+  },
+  {
+   "rank": 816,
+   "path": "data/ita_Latn/train/002_00009.parquet",
+   "row_group": 1208,
+   "rows": 1000
+  },
+  {
+   "rank": 817,
+   "path": "data/ita_Latn/train/000_00017.parquet",
+   "row_group": 2998,
+   "rows": 1000
+  },
+  {
+   "rank": 818,
+   "path": "data/ita_Latn/train/003_00008.parquet",
+   "row_group": 2660,
+   "rows": 1000
+  },
+  {
+   "rank": 819,
+   "path": "data/ita_Latn/train/004_00000.parquet",
+   "row_group": 341,
+   "rows": 1000
+  },
+  {
+   "rank": 820,
+   "path": "data/ita_Latn/train/000_00007.parquet",
+   "row_group": 1666,
+   "rows": 1000
+  },
+  {
+   "rank": 821,
+   "path": "data/ita_Latn/train/000_00010.parquet",
+   "row_group": 2624,
+   "rows": 1000
+  },
+  {
+   "rank": 822,
+   "path": "data/ita_Latn/train/001_00001.parquet",
+   "row_group": 635,
+   "rows": 1000
+  },
+  {
+   "rank": 823,
+   "path": "data/ita_Latn/train/003_00009.parquet",
+   "row_group": 586,
+   "rows": 1000
+  },
+  {
+   "rank": 824,
+   "path": "data/ita_Latn/train/000_00005.parquet",
+   "row_group": 842,
+   "rows": 1000
+  },
+  {
+   "rank": 825,
+   "path": "data/ita_Latn/train/001_00009.parquet",
+   "row_group": 2015,
+   "rows": 1000
+  },
+  {
+   "rank": 826,
+   "path": "data/ita_Latn/train/003_00003.parquet",
+   "row_group": 347,
+   "rows": 1000
+  },
+  {
+   "rank": 827,
+   "path": "data/ita_Latn/train/004_00003.parquet",
+   "row_group": 531,
+   "rows": 1000
+  },
+  {
+   "rank": 828,
+   "path": "data/ita_Latn/train/003_00007.parquet",
+   "row_group": 1045,
+   "rows": 1000
+  },
+  {
+   "rank": 829,
+   "path": "data/ita_Latn/train/000_00001.parquet",
+   "row_group": 2751,
+   "rows": 1000
+  },
+  {
+   "rank": 830,
+   "path": "data/ita_Latn/train/001_00005.parquet",
+   "row_group": 820,
+   "rows": 1000
+  },
+  {
+   "rank": 831,
+   "path": "data/ita_Latn/train/000_00000.parquet",
+   "row_group": 3110,
+   "rows": 1000
+  },
+  {
+   "rank": 832,
+   "path": "data/ita_Latn/train/001_00000.parquet",
+   "row_group": 3257,
+   "rows": 1000
+  },
+  {
+   "rank": 833,
+   "path": "data/ita_Latn/train/001_00006.parquet",
+   "row_group": 1701,
+   "rows": 1000
+  },
+  {
+   "rank": 834,
+   "path": "data/ita_Latn/train/000_00013.parquet",
+   "row_group": 594,
+   "rows": 1000
+  },
+  {
+   "rank": 835,
+   "path": "data/ita_Latn/train/001_00015.parquet",
+   "row_group": 3043,
+   "rows": 1000
+  },
+  {
+   "rank": 836,
+   "path": "data/ita_Latn/train/001_00009.parquet",
+   "row_group": 3235,
+   "rows": 1000
+  },
+  {
+   "rank": 837,
+   "path": "data/ita_Latn/train/002_00013.parquet",
+   "row_group": 781,
+   "rows": 1000
+  },
+  {
+   "rank": 838,
+   "path": "data/ita_Latn/train/001_00004.parquet",
+   "row_group": 577,
+   "rows": 1000
+  },
+  {
+   "rank": 839,
+   "path": "data/ita_Latn/train/000_00014.parquet",
+   "row_group": 166,
+   "rows": 1000
+  },
+  {
+   "rank": 840,
+   "path": "data/ita_Latn/train/000_00003.parquet",
+   "row_group": 2223,
+   "rows": 1000
+  },
+  {
+   "rank": 841,
+   "path": "data/ita_Latn/train/003_00006.parquet",
+   "row_group": 3066,
+   "rows": 1000
+  },
+  {
+   "rank": 842,
+   "path": "data/ita_Latn/train/000_00006.parquet",
+   "row_group": 2717,
+   "rows": 1000
+  },
+  {
+   "rank": 843,
+   "path": "data/ita_Latn/train/000_00011.parquet",
+   "row_group": 2712,
+   "rows": 1000
+  },
+  {
+   "rank": 844,
+   "path": "data/ita_Latn/train/002_00001.parquet",
+   "row_group": 1365,
+   "rows": 1000
+  },
+  {
+   "rank": 845,
+   "path": "data/ita_Latn/train/003_00006.parquet",
+   "row_group": 2683,
+   "rows": 1000
+  },
+  {
+   "rank": 846,
+   "path": "data/ita_Latn/train/004_00000.parquet",
+   "row_group": 429,
+   "rows": 1000
+  },
+  {
+   "rank": 847,
+   "path": "data/ita_Latn/train/001_00009.parquet",
+   "row_group": 2529,
+   "rows": 1000
+  },
+  {
+   "rank": 848,
+   "path": "data/ita_Latn/train/002_00007.parquet",
+   "row_group": 317,
+   "rows": 1000
+  },
+  {
+   "rank": 849,
+   "path": "data/ita_Latn/train/003_00002.parquet",
+   "row_group": 1461,
+   "rows": 1000
+  },
+  {
+   "rank": 850,
+   "path": "data/ita_Latn/train/001_00006.parquet",
+   "row_group": 2032,
+   "rows": 1000
+  },
+  {
+   "rank": 851,
+   "path": "data/ita_Latn/train/000_00015.parquet",
+   "row_group": 517,
+   "rows": 1000
+  },
+  {
+   "rank": 852,
+   "path": "data/ita_Latn/train/001_00008.parquet",
+   "row_group": 104,
+   "rows": 1000
+  },
+  {
+   "rank": 853,
+   "path": "data/ita_Latn/train/001_00017.parquet",
+   "row_group": 2598,
+   "rows": 1000
+  },
+  {
+   "rank": 854,
+   "path": "data/ita_Latn/train/004_00003.parquet",
+   "row_group": 72,
+   "rows": 1000
+  },
+  {
+   "rank": 855,
+   "path": "data/ita_Latn/train/002_00013.parquet",
+   "row_group": 65,
+   "rows": 1000
+  },
+  {
+   "rank": 856,
+   "path": "data/ita_Latn/train/003_00014.parquet",
+   "row_group": 655,
+   "rows": 1000
+  },
+  {
+   "rank": 857,
+   "path": "data/ita_Latn/train/002_00016.parquet",
+   "row_group": 1273,
+   "rows": 1000
+  },
+  {
+   "rank": 858,
+   "path": "data/ita_Latn/train/001_00001.parquet",
+   "row_group": 1519,
+   "rows": 1000
+  },
+  {
+   "rank": 859,
+   "path": "data/ita_Latn/train/001_00007.parquet",
+   "row_group": 3283,
+   "rows": 1000
+  },
+  {
+   "rank": 860,
+   "path": "data/ita_Latn/train/000_00009.parquet",
+   "row_group": 725,
+   "rows": 1000
+  },
+  {
+   "rank": 861,
+   "path": "data/ita_Latn/train/004_00004.parquet",
+   "row_group": 117,
+   "rows": 1000
+  },
+  {
+   "rank": 862,
+   "path": "data/ita_Latn/train/001_00000.parquet",
+   "row_group": 134,
+   "rows": 1000
+  },
+  {
+   "rank": 863,
+   "path": "data/ita_Latn/train/004_00002.parquet",
+   "row_group": 674,
+   "rows": 1000
+  },
+  {
+   "rank": 864,
+   "path": "data/ita_Latn/train/002_00014.parquet",
+   "row_group": 618,
+   "rows": 1000
+  },
+  {
+   "rank": 865,
+   "path": "data/ita_Latn/train/004_00005.parquet",
+   "row_group": 180,
+   "rows": 1000
+  },
+  {
+   "rank": 866,
+   "path": "data/ita_Latn/train/001_00000.parquet",
+   "row_group": 1867,
+   "rows": 1000
+  },
+  {
+   "rank": 867,
+   "path": "data/ita_Latn/train/003_00001.parquet",
+   "row_group": 1638,
+   "rows": 1000
+  },
+  {
+   "rank": 868,
+   "path": "data/ita_Latn/train/002_00011.parquet",
+   "row_group": 218,
+   "rows": 1000
+  },
+  {
+   "rank": 869,
+   "path": "data/ita_Latn/train/000_00011.parquet",
+   "row_group": 2950,
+   "rows": 1000
+  },
+  {
+   "rank": 870,
+   "path": "data/ita_Latn/train/001_00010.parquet",
+   "row_group": 1331,
+   "rows": 1000
+  },
+  {
+   "rank": 871,
+   "path": "data/ita_Latn/train/002_00001.parquet",
+   "row_group": 2153,
+   "rows": 1000
+  },
+  {
+   "rank": 872,
+   "path": "data/ita_Latn/train/000_00010.parquet",
+   "row_group": 2720,
+   "rows": 1000
+  },
+  {
+   "rank": 873,
+   "path": "data/ita_Latn/train/002_00016.parquet",
+   "row_group": 980,
+   "rows": 1000
+  },
+  {
+   "rank": 874,
+   "path": "data/ita_Latn/train/003_00000.parquet",
+   "row_group": 284,
+   "rows": 1000
+  }
+ ],
+ "output": {
+  "file": "slice.parquet",
+  "documents": 175000,
+  "sha256": "7403c720ec7646e92a04a33ef342c46fca91fa2fa44b3de1040a24d6a681adcc"
+ },
+ "note": "Hub SHA256s are of whole files and are recorded, not re-checked: only row groups were read, at a fixed commit, so the content cannot change.",
+ "command": [
+  "/Users/sarahlogue/Desktop/DATASCIENCE-FDS/03 Final Project - MiniPLE/miniple-challenge/.venv/bin/python",
+  "VariABleS_TrackF/src/download_italian.py",
+  "--row-groups",
+  "875",
+  "--first-rank",
+  "700",
+  "--out-dir",
+  "VariABleS_TrackF/data/fineweb2_ita_slice_ext1"
+ ],
+ "packages": {
+  "numpy": "2.5.5",
+  "pyarrow": "26.0.1",
+  "huggingface_hub": "1.33.0",
+  "datasets": "5.0.1"
+ },
+ "started_utc": "2026-12-28T13:45:28.605470+00:00",
+ "finished_utc": "2026-12-28T13:49:32.444863+00:00"
+}

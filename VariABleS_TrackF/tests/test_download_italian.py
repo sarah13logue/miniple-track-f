@@ -25,6 +25,11 @@ class SelectRowGroups(unittest.TestCase):
     def test_taking_more_keeps_earlier_picks(self):
         self.assertEqual(di.select_row_groups(self.counts, 60, 1337)[:40], di.select_row_groups(self.counts, 40, 1337))
 
+    def test_extension_picks_continue_the_same_permutation(self):
+        full = di.select_row_groups(self.counts, 60, 1337)
+        self.assertEqual(full[40:], di.select_row_groups(self.counts, 60, 1337)[40:])
+        self.assertFalse(set(full[40:]) & set(di.select_row_groups(self.counts, 40, 1337)))
+
     def test_bounds(self):
         for k in (0, 101):
             with self.assertRaises(ValueError):
@@ -50,6 +55,9 @@ class WriteSlice(unittest.TestCase):
             ranks = {(s, g): r for s, g, r in zip(out["source_file"].to_pylist(), out["row_group"].to_pylist(), out["pick_rank"].to_pylist())}
             self.assertEqual(ranks, {pick: r for r, pick in enumerate(picks)})
             self.assertEqual(set(per_pick.values()), {4})
+            # An extension slice records absolute ranks in the permutation.
+            di.write_slice(fsspec.filesystem("file"), picks, d / "ext.parquet", first_rank=700)
+            self.assertEqual(sorted(pq.read_table(d / "ext.parquet")["pick_rank"].to_pylist())[::4], [700, 701, 702])
 
 
 if __name__ == "__main__":

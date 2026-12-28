@@ -117,6 +117,46 @@ class ContinuePretrainingTests(unittest.TestCase):
                     self.assertRaises(FileExistsError):
                 cp.main(argv)
 
+    def test_branch_from_snapshot_continues_the_uninterrupted_run(self):
+        torch.manual_seed(0)
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            argv, _, en, _ = self.tiny_run(root, ["replay.bin:16", "replay.bin:16"], "0.25")
+            with patch.object(cp, "validation_files", return_value=(en / "val_l2.bin", "test")):
+                cp.main(argv)  # run A: 8 updates, snapshot after update 4 (128 tokens)
+
+            def branch(start, out):
+                b = list(argv)
+                b[b.index("--init-checkpoint") + 1] = str(root / "run/snapshots/tokens_00000000128.pt")
+                b[b.index("--out-dir") + 1] = str(root / out)
+                return b + ["--start-step", str(start), "--rewarm-tokens", "64", "--log-interval", "1"]
+
+            with patch.object(cp, "validation_files", return_value=(en / "val_l2.bin", "test")):
+                cp.main(branch(4, "branch"))  # run B: updates 5-8 from A's snapshot
+                with self.assertRaisesRegex(SystemExit, "saved after update 4, not after --start-step 3"):
+                    cp.main(branch(3, "wrong"))
+
+            def events(run):
+                return [json.loads(line) for line in (root / run / "metrics.jsonl").read_text().splitlines()]
+            a, b = events("run"), events("branch")
+            # B starts with A's weights at update 4: identical evaluation.
+            a4 = next(e for e in a if e["event"] == "eval" and e["step"] == 4)
+            b4 = next(e for e in b if e["event"] == "eval")
+            self.assertEqual(b4["step"], 4)
+            self.assertAlmostEqual(b4["italian_dev"]["ce"], a4["italian_dev"]["ce"], places=5)
+            self.assertAlmostEqual(b4["english_val"]["ce"], a4["english_val"]["ce"], places=5)
+            self.assertEqual((b4["italian_tokens"], b4["english_tokens"]), (a4["italian_tokens"], a4["english_tokens"]))
+            # Same data stream: the readers end where A's ended, with the same token counts.
+            sa = torch.load(root / "run/final.pt", weights_only=False)["loader_states"]
+            sb = torch.load(root / "branch/final.pt", weights_only=False)["loader_states"]
+            self.assertEqual({k: v["pos"] for k, v in sb.items()}, {k: v["pos"] for k, v in sa.items()})
+            self.assertEqual((b[-1]["italian_tokens"], b[-1]["english_tokens"]), (a[-1]["italian_tokens"], a[-1]["english_tokens"]))
+            # Re-warm over 2 updates (stable phase): x0.5 at update 5, x1 at update 6; cooldown afterwards.
+            factors = {e["step"]: e["lr_factor"] for e in b if e["event"] == "train"}
+            self.assertEqual((factors[5], factors[6]), (0.5, 1.0))
+            self.assertLess(factors[8], 1.0)
+            self.assertEqual(b[0]["schedule"]["start_step"], 4)
+
     def test_file_listed_twice_is_read_on_not_repeated(self):
         torch.manual_seed(0)
         with tempfile.TemporaryDirectory() as d:

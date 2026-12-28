@@ -15,6 +15,12 @@ Logged to <out-dir>/metrics.jsonl:
   snapshot   weights-only checkpoint at fixed token milestones and at the schedule boundaries
              (end of warmup, start of cooldown)
   complete   wall-clock time, GPU-hours and cost
+
+Branching (28 Dec, for the 1B-token runs): --start-step S continues the same schedule from update S, starting from
+the weights-only snapshot saved after update S of an earlier run with the same data arguments. Every data reader
+starts exactly where an uninterrupted run would be at update S, and the step and token counters continue from there,
+so the logs join the earlier run's. Only the weights are carried over (snapshots hold no optimizer state), so the
+optimizer is new and --rewarm-tokens ramps the learning rate up again from zero.
 """
 from __future__ import annotations
 
@@ -89,6 +95,11 @@ def parse_args(argv=None):
     p.add_argument("--decay-tokens", type=int, required=True,
                    help="Length of the final linear cooldown to zero LR")
 
+    p.add_argument("--start-step", type=int, default=0,
+                   help="branch: continue the schedule from this update; --init-checkpoint must be the snapshot "
+                        "saved after it (same data arguments as the earlier run)")
+    p.add_argument("--rewarm-tokens", type=int, default=0,
+                   help="with --start-step: ramp the learning rate linearly from 0 over this many tokens")
     p.add_argument("--eval-every-tokens", type=int, default=20_000_000)
     p.add_argument("--eval-sequences", type=int, default=128,
                    help="Sequences of --seq-len for both Italian dev and English validation")
@@ -201,9 +212,18 @@ def main(argv=None):
     is_english = english_microbatches(total_steps * args.grad_accum, args.english_share)
     n_english = sum(is_english)
     n_italian = len(is_english) - n_english
+    start = args.start_step
+    if start and not warmup_steps <= start < stable_end:
+        raise SystemExit("--start-step must lie after the warmup and before the cooldown")
+    if args.rewarm_tokens and not start:
+        raise SystemExit("--rewarm-tokens needs --start-step")
+    rewarm_steps = math.ceil(args.rewarm_tokens / tokens_per_step) if args.rewarm_tokens else 0
+    pre_english = sum(is_english[:start * args.grad_accum])  # microbatches an uninterrupted run used before `start`
+    pre_italian = start * args.grad_accum - pre_english
 
     it_meta = load_italian_metadata(args.italian_dir)
     it_train = MemmapTokenLoader(args.italian_dir / "train.bin", args.micro_batch, args.seq_len, device, args.seed)
+    it_train.reset(pre_italian * tokens_per_micro)
     if n_italian * tokens_per_micro + 1 > len(it_train.tokens):
         raise SystemExit(f"train.bin has {len(it_train.tokens):,} tokens; budget needs "
                          f"{n_italian * tokens_per_micro + 1:,}")
@@ -215,14 +235,16 @@ def main(argv=None):
         if key not in readers:
             loader = MemmapTokenLoader(Path(path), args.micro_batch, args.seq_len, device, args.seed + 100 + len(readers))
             loader.reset(int(offset or 0))
-            readers[key] = {"file": path, "offset": loader.pos, "microbatches": 0, "loader": loader}
+            readers[key] = {"file": path, "offset": loader.pos, "microbatches": 0, "before_start": 0, "loader": loader}
         elif int(offset or 0) != readers[key]["offset"]:
             raise SystemExit(f"{path} is listed with two different offsets; give each file one offset")
         readers[key]["microbatches"] += len(range(i, n_english, len(args.english_replay)))
+        readers[key]["before_start"] += len(range(i, pre_english, len(args.english_replay)))
         replay.append(readers[key])
     for r in readers.values():
         if r["offset"] + r["microbatches"] * tokens_per_micro + 1 > len(r["loader"].tokens):
             raise SystemExit(f"{r['file']} is too short for {r['microbatches']:,} microbatches from offset {r['offset']:,}")
+        r["loader"].reset(r["offset"] + r["before_start"] * tokens_per_micro)
 
     # Fixed evaluation sets, scored with the reference evaluate().
     en_val_path, en_val_sha = validation_files(args.english_val_dir)
@@ -238,6 +260,11 @@ def main(argv=None):
                     for k, p in eval_sets.items()}
 
     args.out_dir.mkdir(parents=True, exist_ok=False)  # atomic: a second launch into the same folder fails here
+    if start:  # the snapshot after update S stores step S - 1 (as the trainer counts)
+        init_step = torch.load(args.init_checkpoint, map_location="cpu", weights_only=False, mmap=True).get("step")
+        if init_step != start - 1:
+            raise SystemExit(f"--init-checkpoint was saved after update {init_step + 1 if init_step is not None else '?'}, "
+                             f"not after --start-step {start}")
     raw_model, init_sha = load_init_weights(args.init_checkpoint, args, device)
     optimizer = make_optimizer(raw_model, args, device)  # fresh: no state from the checkpoint
     model = compile_training_model(raw_model, args.compile_mode) if args.compile else raw_model
@@ -249,6 +276,7 @@ def main(argv=None):
         "total_scheduled_tokens": total_steps * tokens_per_step,
         "italian_tokens": n_italian * tokens_per_micro, "english_tokens": n_english * tokens_per_micro,
         "lr": args.lr, "muon_lr": args.muon_lr, "dtype": str(dtype), "sampled_softmax": "off",
+        "start_step": start, "rewarm_steps": rewarm_steps,
     }
     log_metrics(args.out_dir, "start",
                 args={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
@@ -263,7 +291,7 @@ def main(argv=None):
                 gpu=torch.cuda.get_device_name(device) if device.type == "cuda" else None)
     print(json.dumps(schedule, indent=2))
 
-    counters = {"italian": 0, "english": 0}
+    counters = {"italian": pre_italian * tokens_per_micro, "english": pre_english * tokens_per_micro}
 
     def run_eval(step: int) -> float:
         t0 = time.time()
@@ -288,18 +316,20 @@ def main(argv=None):
         log_metrics(args.out_dir, "snapshot", step=step, tokens=step * tokens_per_step, path=str(path))
 
     eval_every = max(1, args.eval_every_tokens // tokens_per_step)
-    early_eval_steps = {math.ceil(t / tokens_per_step) for t in EARLY_EVAL_TOKENS}
+    early_eval_steps = {start + math.ceil(t / tokens_per_step) for t in EARLY_EVAL_TOKENS}  # after the (re)warm start
     snap_every = args.snapshot_every_tokens // tokens_per_step
-    snap_steps = {warmup_steps, stable_end}  # schedule boundaries, kept for diagnosis
-    run_eval(0)  # correctness check: must equal the init checkpoint's own numbers
+    snap_steps = {s for s in (warmup_steps, stable_end, start + rewarm_steps if rewarm_steps else 0) if s > start}
+    run_eval(start)  # correctness check: must equal the init checkpoint's own numbers
 
     raw_model.train()
-    micro = 0
+    micro = start * args.grad_accum
     window_loss, window_steps, window_start = 0.0, 0, time.perf_counter()
     lang_sum = {"italian": torch.zeros((), device=device), "english": torch.zeros((), device=device)}
     lang_n = {"italian": 0, "english": 0}
-    for step in range(total_steps):
+    for step in range(start, total_steps):
         factor = wsd_lr(step, total_steps, stable_end, 1.0, warmup_steps)
+        if rewarm_steps:
+            factor *= min(1.0, (step - start + 1) / rewarm_steps)
         for group in optimizer.param_groups:
             group["lr"] = group["initial_lr"] * factor
         loss_accum = torch.zeros((), device=device)

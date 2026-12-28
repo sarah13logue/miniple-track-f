@@ -2,7 +2,8 @@
 
 Row groups (1,000 documents each) are chosen as the first --row-groups entries of
 numpy.random.default_rng(--seed).permutation(N) over all N row groups of all train files, listed in
-file-name order. Taking more row groups later keeps the earlier ones. Only the chosen row groups are read,
+file-name order. Taking more row groups later keeps the earlier ones; --first-rank K downloads only picks K onwards
+(an extension slice that adds to an earlier one without re-downloading it). Only the chosen row groups are read,
 at a pinned dataset revision; nothing is filtered or deduplicated here (that is the next step).
 
 Output folder (must not exist yet):
@@ -12,6 +13,9 @@ Output folder (must not exist yet):
 
 Run from the repo root:
   python VariABleS_TrackF/src/download_italian.py --out-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1
+Extension used for the 1B-token M1 (28 Dec): picks 700-874 of the same permutation:
+  python VariABleS_TrackF/src/download_italian.py --row-groups 875 --first-rank 700 \
+      --out-dir VariABleS_TrackF/data/fineweb2_ita_slice_ext1
 """
 from __future__ import annotations
 
@@ -37,6 +41,7 @@ def parse_args(argv=None):
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--row-groups", type=int, default=700)
     p.add_argument("--seed", type=int, default=1337)
+    p.add_argument("--first-rank", type=int, default=0, help="skip the first K picks (already downloaded)")
     return p.parse_args(argv)
 
 
@@ -48,12 +53,13 @@ def select_row_groups(counts: list[tuple[str, int]], k: int, seed: int) -> list[
     return [flat[j] for j in np.random.default_rng(seed).permutation(len(flat))[:k]]
 
 
-def write_slice(fs, picks: list[tuple[str, int]], out_path: Path) -> tuple[int, dict]:
-    """Read the picked row groups file by file and append them to one parquet file."""
+def write_slice(fs, picks: list[tuple[str, int]], out_path: Path, first_rank: int = 0) -> tuple[int, dict]:
+    """Read the picked row groups file by file and append them to one parquet file.
+    pick_rank is the position in the whole permutation, so it starts at first_rank."""
     import pyarrow as pa
     import pyarrow.parquet as pq
 
-    rank = {pick: r for r, pick in enumerate(picks)}
+    rank = {pick: first_rank + r for r, pick in enumerate(picks)}
     by_file = defaultdict(list)
     for path, rg in picks:
         by_file[path].append(rg)
@@ -117,21 +123,25 @@ def main(argv=None):
         listing.append({"path": f.path, "size": f.size, "hub_sha256": f.lfs.sha256 if f.lfs else None,
                         "row_groups": md.num_row_groups, "rows": md.num_rows})
     total = sum(x["row_groups"] for x in listing)
-    picks = select_row_groups([(x["path"], x["row_groups"]) for x in listing], args.row_groups, args.seed)
-    print(f"Chose {len(picks)} of {total:,} row groups (seed {args.seed}); downloading", flush=True)
+    if not 0 <= args.first_rank < args.row_groups:
+        raise SystemExit("--first-rank must be at least 0 and below --row-groups")
+    picks = select_row_groups([(x["path"], x["row_groups"]) for x in listing], args.row_groups, args.seed)[args.first_rank:]
+    print(f"Chose picks {args.first_rank}-{args.row_groups - 1} of {total:,} row groups (seed {args.seed}); downloading",
+          flush=True)
 
     out = args.out_dir / "slice.parquet"
     # shortcut: no retry or resume; a network error aborts the run (~10 min) and you rerun into a new folder.
     # Add retries if that happens twice.
-    rows, per_pick = write_slice(fs, [(root + p, rg) for p, rg in picks], out)
+    rows, per_pick = write_slice(fs, [(root + p, rg) for p, rg in picks], out, args.first_rank)
     manifest = {
         "dataset": REPO, "config": "ita_Latn", "split": "train", "revision": REVISION,
         "selection": "first row_groups of numpy.random.default_rng(seed).permutation(N) over all (file, row group) "
                      "pairs, files sorted by path",
-        "seed": args.seed, "row_groups_requested": args.row_groups, "row_groups_total": total,
+        "seed": args.seed, "row_groups_requested": args.row_groups, "first_rank": args.first_rank,
+        "row_groups_total": total,
         "columns": COLUMNS,
         "files": listing,
-        "picks": [{"rank": r, "path": p, "row_group": rg, "rows": per_pick[(root + p, rg)]}
+        "picks": [{"rank": args.first_rank + r, "path": p, "row_group": rg, "rows": per_pick[(root + p, rg)]}
                   for r, (p, rg) in enumerate(picks)],
         "output": {"file": out.name, "documents": rows, "sha256": sha256_file(out)},
         "note": "Hub SHA256s are of whole files and are recorded, not re-checked: only row groups were read, "

@@ -39,6 +39,13 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 6. Git (11 Dec): `main` is the only live branch. `italian-eval` is the closed PR #1 (replaced by PR #2), nothing to merge;
    `task32-33-benchmarks-adeco` is merged (PR #2).
 
+## 1B branch runs (28 Dec, Sarah): in progress
+
+- Goal: one seed (1337) of M1 and of M2 to 1B tokens. Each starts from its own 500M run's snapshot after update 2289 (375,029,760 tokens, the last update before the cooldown) and runs to 6,103 updates (999,915,520 tokens) with the same LR, a 125M-token cooldown (stable phase ends at update 5341) and `--start-step 2289 --rewarm-tokens 25000000`.
+- Limitation for the report: the snapshots hold weights only, so the optimizer state is fresh, with a 153-update re-warm. Data order and counters do match the uninterrupted run (tested).
+- Data: M1 uses `italian_v1x` (v1 train unchanged + 211M new tokens, ledger row 33), so no Italian data repeats. M2 uses the same Italian data and a rebuilt replay (`english_replay_noval_1b`, 100.1M/50.1M/50.1M tokens) whose first bytes equal the 10 Dec files.
+- Next: task 73 (Sarah rents the GPU and copies the snapshots), then task 74 (evaluation). If time runs short: cut M2 1B, never M1 1B.
+
 ## Status at a glance
 
 - **Dates:** **presentation 17 Dec, 16:00, presenting time about 8 min**; final code and report due **29 Dec** (latest announcement; the intro slides'
