@@ -1,0 +1,10 @@
+2026-12-28T14:25:46Z 0 waiting for setup and snapshots
+m1_s1337.pt: OK
+m2_s1337.pt: OK
+2026-12-28T14:27:46Z 1 environment record and eval_ce check on M0
+eval_ce M0 English 128: 2.799484864808619
+2026-12-28T14:27:56Z 2 M1 1B (branch at update 2289)
+2026-12-28T17:07:38Z M1 1B done: {"time_unix": 1798477655.5183754, "event": "complete", "step": 6103, "tokens": 999915520, "italian_tokens": 999915520, "english_tokens": 0, "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m1_1b_s1337/final.pt", "checkpoint_sha256": "39ddd8a584c86f9da8c9de4483de1a29c164632d0213d850271a6e56
+2026-12-28T17:07:38Z 3 M2 1B (branch at update 2289)
+2026-12-28T19:44:34Z M2 1B done: {"time_unix": 1798487068.00604, "event": "complete", "step": 6103, "tokens": 999915520, "italian_tokens": 799948800, "english_tokens": 199966720, "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m2_1b_s1337/final.pt", "checkpoint_sha256": "4f0ba482208c1eeaaa28f38e9c43bbc95145b72324745ca725
+2026-12-28T19:44:34Z RUNS DONE

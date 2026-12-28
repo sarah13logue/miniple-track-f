@@ -39,12 +39,14 @@ and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`
 6. Git (11 Dec): `main` is the only live branch. `italian-eval` is the closed PR #1 (replaced by PR #2), nothing to merge;
    `task32-33-benchmarks-adeco` is merged (PR #2).
 
-## 1B branch runs (28 Dec, Sarah): in progress
+## 1B branch runs (28 Dec, Sarah): done
 
 - Goal: one seed (1337) of M1 and of M2 to 1B tokens. Each starts from its own 500M run's snapshot after update 2289 (375,029,760 tokens, the last update before the cooldown) and runs to 6,103 updates (999,915,520 tokens) with the same LR, a 125M-token cooldown (stable phase ends at update 5341) and `--start-step 2289 --rewarm-tokens 25000000`.
 - Limitation for the report: the snapshots hold weights only, so the optimizer state is fresh, with a 153-update re-warm. Data order and counters do match the uninterrupted run (tested).
 - Data: M1 uses `italian_v1x` (v1 train unchanged + 211M new tokens, ledger row 33), so no Italian data repeats. M2 uses the same Italian data and a rebuilt replay (`english_replay_noval_1b`, 100.1M/50.1M/50.1M tokens) whose first bytes equal the 10 Dec files.
-- Next: task 73 (Sarah rents the GPU and copies the snapshots), then task 74 (evaluation). If time runs short: cut M2 1B, never M1 1B.
+- Done 28 Dec (ledger rows 34–38): Italian test CE M1 1B 1.9569, M2 1B 1.9992 (500M seed 1337: 2.0368, 2.0847); English all 4.0494, 3.0599 (500M: 3.8039, 3.0244). Tables `results/tables/T_1b.md`, statistics `results/statistics/1b/`, figures `results/figures/1b/` (`src/analyze_1b.py`).
+- For the report: one seed only; weights-only branch with a fresh optimizer; HellaSwag-it of the 1B runs at dataset commit 10038db (pinned 3677daa is README-only now; 10038db reproduced the 11 Dec 375M-snapshot score exactly). 1B generations are not labelled.
+- Checkpoints: `final.pt` of both on Sarah's Mac; full run folders (with 9 snapshots each) on Drive `MiniPLE_TrackF/runs/`. Large *_samples folders only on the Mac.
 
 ## Status at a glance
 

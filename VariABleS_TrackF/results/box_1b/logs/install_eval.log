@@ -1,0 +1,190 @@
+Collecting lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520 (from -r requirements-eval.txt (line 2))
+  Cloning https://github.com/EleutherAI/lm-evaluation-harness.git (to revision d6de81643928d653435c431bae19945d41d32520) to /tmp/pip-install-kzwehaxz/lm-eval_bdee241425054effaa45229925e39e0c
+  Running command git clone --filter=blob:none --quiet https://github.com/EleutherAI/lm-evaluation-harness.git /tmp/pip-install-kzwehaxz/lm-eval_bdee241425054effaa45229925e39e0c
+  Running command git rev-parse -q --verify 'd6de81643928d653435c431bae19945d41d32520^{commit}'
+  d6de81643928d653435c431bae19945d41d32520
+  Running command git checkout -q d6de81643928d653435c431bae19945d41d32520
+  Resolved https://github.com/EleutherAI/lm-evaluation-harness.git to commit d6de81643928d653435c431bae19945d41d32520
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: datasets>=2.16.0 in ./.venv/lib/python3.12/site-packages (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (5.0.1)
+Requirement already satisfied: numpy in ./.venv/lib/python3.12/site-packages (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (2.5.5)
+Collecting evaluate>=0.4.0 (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading evaluate-0.4.6-py3-none-any.whl.metadata (9.5 kB)
+Requirement already satisfied: jinja2 in ./.venv/lib/python3.12/site-packages (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (3.1.6)
+Collecting pytablewriter (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading pytablewriter-1.2.1-py3-none-any.whl.metadata (38 kB)
+Collecting rouge-score>=0.0.4 (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading rouge_score-0.1.2.tar.gz (17 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting sacrebleu>=1.5.0 (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading sacrebleu-2.6.0-py3-none-any.whl.metadata (39 kB)
+Collecting scikit-learn>=0.24.1 (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting sqlitedict (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading sqlitedict-2.1.0.tar.gz (21 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: dill in ./.venv/lib/python3.12/site-packages (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (0.4.1)
+Collecting word2number (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading word2number-1.1.zip (9.7 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting more_itertools (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading more_itertools-11.2.1-py3-none-any.whl.metadata (42 kB)
+Requirement already satisfied: typing_extensions in ./.venv/lib/python3.12/site-packages (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (4.16.0)
+Requirement already satisfied: tqdm>=4.59.0 in ./.venv/lib/python3.12/site-packages (from lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (4.70.2)
+Requirement already satisfied: filelock in ./.venv/lib/python3.12/site-packages (from datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (4.6.1)
+Requirement already satisfied: pyarrow>=21.0.0 in ./.venv/lib/python3.12/site-packages (from datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (27.0.0)
+Requirement already satisfied: pandas in ./.venv/lib/python3.12/site-packages (from datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (3.1.2)
+Requirement already satisfied: requests>=2.32.2 in ./.venv/lib/python3.12/site-packages (from datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (2.34.2)
+Requirement already satisfied: httpx<1.0.0 in ./.venv/lib/python3.12/site-packages (from datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (0.29.0)
+Requirement already satisfied: xxhash in ./.venv/lib/python3.12/site-packages (from datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (4.1.0)
+Requirement already satisfied: multiprocess<0.70.20 in ./.venv/lib/python3.12/site-packages (from datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (0.70.19)
+Requirement already satisfied: fsspec<=2026.6.0,>=2023.1.0 in ./.venv/lib/python3.12/site-packages (from fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (2026.6.0)
+Requirement already satisfied: huggingface-hub<2.0,>=0.25.0 in ./.venv/lib/python3.12/site-packages (from datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (1.33.0)
+Requirement already satisfied: packaging in ./.venv/lib/python3.12/site-packages (from datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (26.4)
+Requirement already satisfied: pyyaml>=5.1 in ./.venv/lib/python3.12/site-packages (from datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (6.0.5)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in ./.venv/lib/python3.12/site-packages (from fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (3.14.5)
+Requirement already satisfied: anyio in ./.venv/lib/python3.12/site-packages (from httpx<1.0.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (4.16.0)
+Requirement already satisfied: certifi in ./.venv/lib/python3.12/site-packages (from httpx<1.0.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (2026.11.20)
+Requirement already satisfied: httpcore==1.* in ./.venv/lib/python3.12/site-packages (from httpx<1.0.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (1.0.9)
+Requirement already satisfied: idna in ./.venv/lib/python3.12/site-packages (from httpx<1.0.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (3.22)
+Requirement already satisfied: h11>=0.16 in ./.venv/lib/python3.12/site-packages (from httpcore==1.*->httpx<1.0.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (0.16.0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in ./.venv/lib/python3.12/site-packages (from huggingface-hub<2.0,>=0.25.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (8.5.1)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in ./.venv/lib/python3.12/site-packages (from huggingface-hub<2.0,>=0.25.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (1.8.2)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in ./.venv/lib/python3.12/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (2.7.1)
+Requirement already satisfied: aiosignal>=1.4.0 in ./.venv/lib/python3.12/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in ./.venv/lib/python3.12/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in ./.venv/lib/python3.12/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (1.8.0)
+Requirement already satisfied: multidict<8.0,>=4.5 in ./.venv/lib/python3.12/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (7.3.0)
+Requirement already satisfied: propcache>=0.2.0 in ./.venv/lib/python3.12/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (0.5.4)
+Requirement already satisfied: yarl<2.0,>=1.25.1 in ./.venv/lib/python3.12/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (1.25.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./.venv/lib/python3.12/site-packages (from requests>=2.32.2->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (3.5.3)
+Requirement already satisfied: urllib3<3,>=1.26 in ./.venv/lib/python3.12/site-packages (from requests>=2.32.2->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (2.8.1)
+Collecting absl-py (from rouge-score>=0.0.4->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting nltk (from rouge-score>=0.0.4->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading nltk-3.10.4-py3-none-any.whl.metadata (5.0 kB)
+Collecting six>=1.14.0 (from rouge-score>=0.0.4->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting portalocker (from sacrebleu>=1.5.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading portalocker-4.5.0-py3-none-any.whl.metadata (10 kB)
+Collecting regex (from sacrebleu>=1.5.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading regex-2026.12.31-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+Collecting tabulate>=0.8.9 (from sacrebleu>=1.5.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+Collecting colorama (from sacrebleu>=1.5.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting lxml (from sacrebleu>=1.5.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting scipy>=1.12.0 (from scikit-learn>=0.24.1->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting joblib>=1.4.0 (from scikit-learn>=0.24.1->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn>=0.24.1->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn>=0.24.1->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=0.24.1->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.12/site-packages (from jinja2->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (3.0.3)
+Collecting defusedxml (from nltk->rouge-score>=0.0.4->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+Requirement already satisfied: python-dateutil>=2.9.0 in ./.venv/lib/python3.12/site-packages (from pandas->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (4.0.0)
+Requirement already satisfied: tzdata in ./.venv/lib/python3.12/site-packages (from python-dateutil>=2.9.0->pandas->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (2026.6)
+Requirement already satisfied: setuptools>=38.3.0 in ./.venv/lib/python3.12/site-packages (from pytablewriter->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2)) (78.1.0)
+Collecting DataProperty<2,>=1.1.0 (from pytablewriter->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading dataproperty-1.1.1-py3-none-any.whl.metadata (12 kB)
+Collecting mbstrdecoder<2,>=1.0.0 (from pytablewriter->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading mbstrdecoder-1.1.5-py3-none-any.whl.metadata (4.3 kB)
+Collecting pathvalidate<4,>=2.3.0 (from pytablewriter->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading pathvalidate-3.3.1-py3-none-any.whl.metadata (12 kB)
+Collecting tabledata<2,>=1.3.1 (from pytablewriter->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading tabledata-1.3.5-py3-none-any.whl.metadata (4.0 kB)
+Collecting tcolorpy<1,>=0.0.5 (from pytablewriter->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading tcolorpy-0.1.7-py3-none-any.whl.metadata (6.3 kB)
+Collecting typepy<2,>=1.3.2 (from typepy[datetime]<2,>=1.3.2->pytablewriter->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading typepy-1.3.5-py3-none-any.whl.metadata (9.6 kB)
+Collecting chardet<7,>=3.0.4 (from mbstrdecoder<2,>=1.0.0->pytablewriter->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading chardet-6.0.0.post1-py3-none-any.whl.metadata (3.3 kB)
+Collecting python-dateutil>=2.9.0 (from pandas->datasets>=2.16.0->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting pytz>=2018.9 (from typepy[datetime]<2,>=1.3.2->pytablewriter->lm_eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@d6de81643928d653435c431bae19945d41d32520->-r requirements-eval.txt (line 2))
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Downloading evaluate-0.4.6-py3-none-any.whl (84 kB)
+Downloading sacrebleu-2.6.0-py3-none-any.whl (100 kB)
+Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 239.3 MB/s  0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 391.7 MB/s  0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 157.0 MB/s  0:00:00
+Downloading more_itertools-11.2.1-py3-none-any.whl (74 kB)
+Downloading nltk-3.10.4-py3-none-any.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 70.0 MB/s  0:00:00
+Downloading regex-2026.12.31-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (976 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 976.5/976.5 kB 41.7 MB/s  0:00:00
+Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+Downloading portalocker-4.5.0-py3-none-any.whl (166 kB)
+Downloading pytablewriter-1.2.1-py3-none-any.whl (91 kB)
+Downloading dataproperty-1.1.1-py3-none-any.whl (27 kB)
+Downloading mbstrdecoder-1.1.5-py3-none-any.whl (8.0 kB)
+Downloading chardet-6.0.0.post1-py3-none-any.whl (627 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 627.2/627.2 kB 22.0 MB/s  0:00:00
+Downloading pathvalidate-3.3.1-py3-none-any.whl (24 kB)
+Downloading tabledata-1.3.5-py3-none-any.whl (11 kB)
+Downloading tcolorpy-0.1.7-py3-none-any.whl (8.1 kB)
+Downloading typepy-1.3.5-py3-none-any.whl (31 kB)
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Building wheels for collected packages: lm_eval, rouge-score, sqlitedict, word2number
+  Building wheel for lm_eval (pyproject.toml): started
+  Building wheel for lm_eval (pyproject.toml): finished with status 'done'
+  Created wheel for lm_eval: filename=lm_eval-0.4.14.dev0-py3-none-any.whl size=9157528 sha256=45ea8fb859ee8242c282f6b798f80453bdc66b48a96de8facb0a91287913f696
+  Stored in directory: /root/.cache/pip/wheels/2e/f3/48/f861e8b46faa8bed30fe4ce743528167f8f49b45a7c0d6ba8b
+  Building wheel for rouge-score (pyproject.toml): started
+  Building wheel for rouge-score (pyproject.toml): finished with status 'done'
+  Created wheel for rouge-score: filename=rouge_score-0.1.2-py3-none-any.whl size=24985 sha256=6560797a279d3b4e882d44aacec61d8a46ae51be2ec2f8b2976ce82b2f30b182
+  Stored in directory: /root/.cache/pip/wheels/85/9d/af/01feefbe7d55ef5468796f0c68225b6788e85d9d0a281e7a70
+  Building wheel for sqlitedict (pyproject.toml): started
+  Building wheel for sqlitedict (pyproject.toml): finished with status 'done'
+  Created wheel for sqlitedict: filename=sqlitedict-2.1.0-py3-none-any.whl size=16957 sha256=8d6f0b9f538b26ee0c7289645a33237f2b9442639aa7d6ecba76220519bdd7fa
+  Stored in directory: /root/.cache/pip/wheels/7a/6f/21/fc016aef45ffcabe27129a2252f061387cbf278d2086225a64
+  Building wheel for word2number (pyproject.toml): started
+  Building wheel for word2number (pyproject.toml): finished with status 'done'
+  Created wheel for word2number: filename=word2number-1.1-py3-none-any.whl size=5659 sha256=81bed425389e3bfedbff72c40e9d81645ca2451bf3ec5b40ce659ef540f9d226
+  Stored in directory: /root/.cache/pip/wheels/5b/79/fb/d25928e599c7e11fe4e00d32048cd74933f34a74c633d2aea6
+Successfully built lm_eval rouge-score sqlitedict word2number
+Installing collected packages: word2number, sqlitedict, pytz, threadpoolctl, tcolorpy, tabulate, six, scipy, regex, portalocker, pathvalidate, narwhals, more_itertools, lxml, defusedxml, colorama, cloudpickle, chardet, absl-py, sacrebleu, python-dateutil, mbstrdecoder, joblib, typepy, scikit-learn, nltk, rouge-score, evaluate, DataProperty, tabledata, pytablewriter, lm_eval
+  Attempting uninstall: python-dateutil
+    Found existing installation: python-dateutil 4.0.0
+    Uninstalling python-dateutil-4.0.0:
+      Successfully uninstalled python-dateutil-4.0.0
+
+Successfully installed DataProperty-1.1.1 absl-py-2.5.1 chardet-6.0.0.post1 cloudpickle-3.1.3 colorama-0.4.6 defusedxml-0.7.1 evaluate-0.4.6 joblib-1.6.0 lm_eval-0.4.14.dev0 lxml-6.2.1 mbstrdecoder-1.1.5 more_itertools-11.2.1 narwhals-2.31.0 nltk-3.10.4 pathvalidate-3.3.1 portalocker-4.5.0 pytablewriter-1.2.1 python-dateutil-2.9.0.post0 pytz-2026.6 regex-2026.12.31 rouge-score-0.1.2 sacrebleu-2.6.0 scikit-learn-1.10.0 scipy-1.18.1 six-1.17.0 sqlitedict-2.1.0 tabledata-1.3.5 tabulate-0.10.0 tcolorpy-0.1.7 threadpoolctl-3.8.0 typepy-1.3.5 word2number-1.1

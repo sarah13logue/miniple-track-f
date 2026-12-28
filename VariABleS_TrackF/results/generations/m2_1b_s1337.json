@@ -1,0 +1,56 @@
+[
+ {
+  "id": "it_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Roma \\u00e8 la capitale d'Italia ed \\u00e8 famosa in tutto il mondo per\",\n  \"continuations\": [\n    \" la sua economia, per la sua produzione e per la sua storia.\\nRoma \\u00e8 una citt\\u00e0 ricca di storia e di cose da visitare in poco tempo, non solo di Italia e di tutto il mondo.\\nRoma, \\u00e8 famosa in tutto il mondo per la sua economia, per la sua produzione e per la sua storia.\\nRoma \\u00e8 anche una citt\\u00e0 conosciuta per la sua cultura, per il suo patrimon\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5505949740181677,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 232.47578717595857,\n  \"tokens_per_second_per_sequence\": 232.47578717595857\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_recipe",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Per preparare una buona carbonara servono pochi ingredienti:\",\n  \"continuations\": [\n    \" pane, olio, sale, pepe, sale marino, una ciotola di farina 00, uno spicchio d\\u2019aglio, pepe bianco, olio, sale e pepe; per fare la carbonara a casa invece, basta far sciogliere le uova in un pentolino dai bordi alti e unite al composto, aggiungete il sale, unite una macinata di pepe bianco e l\\u2019aglio e fate bollire per 20\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5224836730048992,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 244.98373176686763,\n  \"tokens_per_second_per_sequence\": 244.98373176686763\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_news",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per\",\n  \"continuations\": [\n    \" fare festa nel loro quartiere. In tanti hanno assistito ai loro eventi, dalla musica ai teatri. Per i pi\\u00f9 piccoli, anche il parco giochi.\\nIl quartiere in questione \\u00e8 \\u201clampada\\u201d dell\\u2019arte, una piazzetta dove viene allestito il Palais de l\\u2019Art d\\u2019Orsay (che sar\\u00e0 chiuso il 1\\u00b0 aprile), dove \\u00e8 possibile vedere dal\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5069063169939909,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 252.51214220223926,\n  \"tokens_per_second_per_sequence\": 252.51214220223926\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"C'era una volta, in un piccolo paese di montagna, una vecchia donna che\",\n  \"continuations\": [\n    \" veniva a visitare la sua famiglia: in un'ora e 20, la sua famiglia si era fatta strada da lei, una donna molto brava, che le accompagnava a casa. L'inizio fu l'unione: due bimbi, una donna e un bambino, con cui aveva vissuto, quella sera, per anni, prima del suo arrivo a casa del pap\\u00e0. Era il giorno in cui, in una g\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.609696127998177,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 209.94064768012228,\n  \"tokens_per_second_per_sequence\": 209.94064768012228\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_science",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"L'acqua bolle a cento gradi al livello del mare perch\\u00e9\",\n  \"continuations\": [\n    \", soprattutto quando si usa come filtro per le bollicine di caff\\u00e8, \\u00e8 molto pesante. Se, per esempio, abbiamo scelto una birra con il 20% di acqua a cento gradi, per la sua bellezza e versatilit\\u00e0, non dobbiamo aspettarci che abbia la migliore qualit\\u00e0. Batteria di caff\\u00e8 e acqua bolle: cosa cambia\\nLa birra \\u00e8 un prodotto al\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.4918883399805054,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 260.22165925923946,\n  \"tokens_per_second_per_sequence\": 260.22165925923946\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Rome is the capital of Italy and is famous all over the world for\",\n  \"continuations\": [\n    \" its unique architecture, culture, and people. It is one of the capital cities in Europe, with an estimated population of 2,500,500 people. Rome is the home of important historical sites, places of cultural and architectural significance, and is a popular tourist destination. The city is known for its well-preserved medieval architecture, its well-preserved historic buildings, and its rich cultural history. Roma, the capital city, is renowned for its well-preserved medieval architecture, its well-preserved historic buildings, and its rich cultural history. Rome is located in Italy and is the capital of the country, with an estimated\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5071997580234893,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 252.36605099892833,\n  \"tokens_per_second_per_sequence\": 252.36605099892833\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Once upon a time, in a small mountain village, an old woman who\",\n  \"continuations\": [\n    \" lived on a narrow ridge of a river lay waiting in quiet wait for his wife to arrive. The man, known as the \\u201cmad woman,\\u201d wore a bright red hair, silver, and had white teeth. The woman, who had no such name, lived in a small garden surrounded by thickets of grass, trees, and bushes. She was called the \\u201cmad man,\\u201d and her family\\u2019s children called him \\u201cthe good man.\\u201d The family\\u2019s children and the elderly man were among the few remaining people in the village, and the young woman, who had never slept in bed, had little choice but to live with\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5346657680056524,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 239.40189864305435,\n  \"tokens_per_second_per_sequence\": 239.40189864305435\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"The most important discovery was\",\n  \"continuations\": [\n    \" the finding that children with a history of trauma were 40% more likely to develop depression. This is a huge difference in terms of the number of adults who can experience depression, so we can think that it can also be a huge advantage for parents looking for the best treatment for their children.\\nWhen I was a young child, there were a lot of children who had a traumatic event. This happened at school, in their home, at work, or even in their day-to-day life. We have talked about the trauma in more detail in our blog here at The Mindful Parent. It was a lot of time and effort to figure\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.567024117015535,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 225.73995736497594,\n  \"tokens_per_second_per_sequence\": 225.73995736497594\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"La scoperta pi\\u00f9 importante fu\",\n  \"continuations\": [\n    \" data nel 1978 dalla scrittrice e critica giornalista americana Mary Ann Hoffman, quindi conosciuta in tutto il mondo come la scrittrice \\u201cpovera\\u201d e \\u201cscomoda\\u201d che nell\\u2019intere pianura americana, in particolare nelle citt\\u00e0 dello Stato Unito, nell\\u2019America Latina e nel nord America. \\u00c8 da qui che nel 1984 nasceva l\\u2019autrice per la prima volta\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.48499901601462625,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 263.9180612196126,\n  \"tokens_per_second_per_sequence\": 263.9180612196126\n}\n",
+  "stderr": ""
+ }
+]

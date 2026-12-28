@@ -1,0 +1,314 @@
+{
+  "checkpoint": "VariABleS_TrackF/runs/m1_1b_s1337/final.pt",
+  "checkpoint_sha256": "39ddd8a584c86f9da8c9de4483de1a29c164632d0213d850271a6e56c569ef11",
+  "step": 6103,
+  "zero_shot": true,
+  "fewshot": 0,
+  "limit": null,
+  "batch_size": 16,
+  "seeds": {
+    "random_seed": 0,
+    "numpy_random_seed": 1234,
+    "torch_random_seed": 1234,
+    "fewshot_random_seed": 1234
+  },
+  "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+  "ita_bench_commit": "9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9",
+  "dataset_revisions": {
+    "multiblimp": "de923efa8d2483d6b13364ee68e65308e990a991",
+    "piqa": "6751d4e78b80ffb283af2e36c2f69b3d3c9c6050",
+    "evalita_faq": "c78458ff3e660c06db8175550183cbe3febc39ae"
+  },
+  "truncated_requests": 0,
+  "tasks": {
+    "multiblimp_ita": {
+      "family": "multiblimp",
+      "language": "it",
+      "dataset": "jumelet/multiblimp",
+      "split": "train",
+      "expected_n": 2999,
+      "sample_len": 2999,
+      "saved_rows": 2999,
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "metrics": {
+        "name": "multiblimp_ita",
+        "alias": "multiblimp_ita",
+        "sample_len": 2999,
+        "acc,none": 0.9393131043681227,
+        "acc_stderr,none": 0.004360505488536623,
+        "acc_norm,none": 0.9259753251083694,
+        "acc_norm_stderr,none": 0.004781587935863836
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/multiblimp_ita.jsonl"
+    },
+    "itabench_piqa_it-it": {
+      "family": "piqa",
+      "language": "it",
+      "dataset": "sapienzanlp/piqa_italian",
+      "split": "validation",
+      "expected_n": 1713,
+      "sample_len": 1713,
+      "saved_rows": 1713,
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "metrics": {
+        "name": "itabench_piqa_it-it",
+        "alias": "itabench_piqa_it-it",
+        "sample_len": 1713,
+        "acc,none": 0.5907764156450671,
+        "acc_stderr,none": 0.011883381015969212,
+        "acc_norm,none": 0.6024518388791593,
+        "acc_norm_stderr,none": 0.01182780515201142
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/itabench_piqa_it-it.jsonl"
+    },
+    "evalita-mp_faq_prompt-1": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 401,
+      "saved_rows": 401,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-1",
+        "alias": "prompt-1",
+        "sample_len": 401,
+        "acc,none": 0.26184538653366585,
+        "acc_stderr,none": 0.02198194600602395
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-1.jsonl",
+      "prompt_variant": 1
+    },
+    "evalita-mp_faq_prompt-2": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 401,
+      "saved_rows": 401,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-2",
+        "alias": "prompt-2",
+        "sample_len": 401,
+        "acc,none": 0.26433915211970077,
+        "acc_stderr,none": 0.022049034263224458
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-2.jsonl",
+      "prompt_variant": 2
+    },
+    "evalita-mp_faq_prompt-5": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 401,
+      "saved_rows": 401,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-5",
+        "alias": "prompt-5",
+        "sample_len": 401,
+        "acc,none": 0.2718204488778055,
+        "acc_stderr,none": 0.022244892247978737
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-5.jsonl",
+      "prompt_variant": 5
+    },
+    "evalita-mp_faq_prompt-6": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 401,
+      "saved_rows": 401,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-6",
+        "alias": "prompt-6",
+        "sample_len": 401,
+        "acc,none": 0.26184538653366585,
+        "acc_stderr,none": 0.02198194600602395
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-6.jsonl",
+      "prompt_variant": 6
+    }
+  },
+  "benchmark_families": {
+    "multiblimp": {
+      "description": "Italian grammatical acceptability from minimal pairs",
+      "dataset": "jumelet/multiblimp",
+      "split": "train",
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "tasks": {
+        "multiblimp_ita": {
+          "family": "multiblimp",
+          "language": "it",
+          "dataset": "jumelet/multiblimp",
+          "split": "train",
+          "expected_n": 2999,
+          "sample_len": 2999,
+          "saved_rows": 2999,
+          "chance": 0.5,
+          "primary_metric": "acc_norm",
+          "metrics": {
+            "name": "multiblimp_ita",
+            "alias": "multiblimp_ita",
+            "sample_len": 2999,
+            "acc,none": 0.9393131043681227,
+            "acc_stderr,none": 0.004360505488536623,
+            "acc_norm,none": 0.9259753251083694,
+            "acc_norm_stderr,none": 0.004781587935863836
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/multiblimp_ita.jsonl"
+        }
+      }
+    },
+    "piqa": {
+      "description": "Italian physical commonsense reasoning (ITA-Bench)",
+      "dataset": "sapienzanlp/piqa_italian",
+      "split": "validation",
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "tasks": {
+        "itabench_piqa_it-it": {
+          "family": "piqa",
+          "language": "it",
+          "dataset": "sapienzanlp/piqa_italian",
+          "split": "validation",
+          "expected_n": 1713,
+          "sample_len": 1713,
+          "saved_rows": 1713,
+          "chance": 0.5,
+          "primary_metric": "acc_norm",
+          "metrics": {
+            "name": "itabench_piqa_it-it",
+            "alias": "itabench_piqa_it-it",
+            "sample_len": 1713,
+            "acc,none": 0.5907764156450671,
+            "acc_stderr,none": 0.011883381015969212,
+            "acc_norm,none": 0.6024518388791593,
+            "acc_norm_stderr,none": 0.01182780515201142
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/itabench_piqa_it-it.jsonl"
+        }
+      }
+    },
+    "evalita_faq": {
+      "description": "Italian FAQ multiple choice, scored as full answer-text continuations",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "tasks": {
+        "evalita-mp_faq_prompt-1": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 401,
+          "saved_rows": 401,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-1",
+            "alias": "prompt-1",
+            "sample_len": 401,
+            "acc,none": 0.26184538653366585,
+            "acc_stderr,none": 0.02198194600602395
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-1.jsonl",
+          "prompt_variant": 1
+        },
+        "evalita-mp_faq_prompt-2": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 401,
+          "saved_rows": 401,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-2",
+            "alias": "prompt-2",
+            "sample_len": 401,
+            "acc,none": 0.26433915211970077,
+            "acc_stderr,none": 0.022049034263224458
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-2.jsonl",
+          "prompt_variant": 2
+        },
+        "evalita-mp_faq_prompt-5": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 401,
+          "saved_rows": 401,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-5",
+            "alias": "prompt-5",
+            "sample_len": 401,
+            "acc,none": 0.2718204488778055,
+            "acc_stderr,none": 0.022244892247978737
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-5.jsonl",
+          "prompt_variant": 5
+        },
+        "evalita-mp_faq_prompt-6": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 401,
+          "saved_rows": 401,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-6",
+            "alias": "prompt-6",
+            "sample_len": 401,
+            "acc,none": 0.26184538653366585,
+            "acc_stderr,none": 0.02198194600602395
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-6.jsonl",
+          "prompt_variant": 6
+        }
+      },
+      "scoring_note": "Uses the course-pinned official Evalita FAQ task configs. Each selected prompt sets doc_to_choice to the four full answer texts in fields A-D and doc_to_target to the correct answer text. The model scores answer-text likelihoods, not A/B/C/D label continuations.",
+      "prompt_macro_average": {
+        "prompt_count": 4,
+        "unique_questions_per_prompt": 401,
+        "prompt_evaluations": 1604,
+        "macro_average_acc": 0.2649625935162095,
+        "per_prompt_acc": {
+          "evalita-mp_faq_prompt-1": 0.26184538653366585,
+          "evalita-mp_faq_prompt-2": 0.26433915211970077,
+          "evalita-mp_faq_prompt-5": 0.2718204488778055,
+          "evalita-mp_faq_prompt-6": 0.26184538653366585
+        },
+        "uncertainty_note": "Each prompt variant uses the same 401 questions. Report prompt-specific standard errors; the prompt evaluations are repeated formulations, not independent samples."
+      }
+    }
+  },
+  "sample_dir": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples",
+  "note": "Task 32 contains only the selected Italian tasks. Use full runs (limit=null) for reported results; Task 33 separately logs the course's English retention benchmarks."
+}

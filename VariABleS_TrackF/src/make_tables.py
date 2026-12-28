@@ -502,7 +502,8 @@ def appendix(res: Path) -> str:
     cfg = json.loads((ROOT / "src/prompts.json").read_text())
     lab = json.loads((res / "generations/labels.json").read_text())
     item = {(x["prompt_id"], x["run"]): x for x in lab["items"]}
-    runs = [p.stem for p in sorted((res / "generations").glob("m*.json"))]
+    labelled = {x["run"] for x in lab["items"]}  # 28 Dec: the 1B runs' generations are not labelled
+    runs = [p.stem for p in sorted((res / "generations").glob("m*.json")) if p.stem in labelled]
     out = {(e["id"], run): json.loads(e["stdout"])
            for run in runs for e in json.loads((res / "generations" / f"{run}.json").read_text())}
     s = cfg["settings"]

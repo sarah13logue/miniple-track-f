@@ -1,0 +1,341 @@
+SMOKE TEST ONLY: do not report limited scores.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 15038 examples [00:00, 244127.28 examples/s]
+Generating validation split: 0 examples [00:00, ? examples/s]Generating validation split: 1713 examples [00:00, 190736.22 examples/s]
+Map:   0%|          | 0/15038 [00:00<?, ? examples/s]Map:   7%|▋         | 1108/15038 [00:00<00:01, 10988.50 examples/s]Map:  16%|█▌        | 2345/15038 [00:00<00:01, 11795.31 examples/s]Map:  26%|██▌       | 3917/15038 [00:00<00:01, 11037.71 examples/s]Map:  37%|███▋      | 5554/15038 [00:00<00:00, 10977.55 examples/s]Map:  46%|████▋     | 6973/15038 [00:00<00:00, 10030.21 examples/s]Map:  56%|█████▌    | 8424/15038 [00:00<00:00, 9884.47 examples/s] Map:  66%|██████▌   | 9910/15038 [00:00<00:00, 9822.99 examples/s]Map:  73%|███████▎  | 11000/15038 [00:01<00:00, 9907.64 examples/s]Map:  80%|████████  | 12046/15038 [00:01<00:00, 10031.93 examples/s]Map:  89%|████████▉ | 13350/15038 [00:01<00:00, 10808.86 examples/s]Map:  99%|█████████▉| 14944/15038 [00:01<00:00, 10710.06 examples/s]Map: 100%|██████████| 15038/15038 [00:01<00:00, 10342.00 examples/s]
+Map:   0%|          | 0/1713 [00:00<?, ? examples/s]Map:  60%|██████    | 1031/1713 [00:00<00:00, 10158.04 examples/s]Map: 100%|██████████| 1713/1713 [00:00<00:00, 10601.51 examples/s]
+Generating test_1 split: 0 examples [00:00, ? examples/s]Generating test_1 split: 401 examples [00:00, 86247.67 examples/s]
+Generating dev_1 split: 0 examples [00:00, ? examples/s]Generating dev_1 split: 5 examples [00:00, 2995.93 examples/s]
+Generating test_2 split: 0 examples [00:00, ? examples/s]Generating test_2 split: 401 examples [00:00, 51579.85 examples/s]
+Generating dev_2 split: 0 examples [00:00, ? examples/s]Generating dev_2 split: 5 examples [00:00, 1520.12 examples/s]
+Overwriting default num_fewshot of itabench_piqa_it-it from None to 0
+Overwriting default num_fewshot of evalita-mp_faq_prompt-1 from None to 0
+Overwriting default num_fewshot of evalita-mp_faq_prompt-2 from None to 0
+Overwriting default num_fewshot of evalita-mp_faq_prompt-5 from None to 0
+Overwriting default num_fewshot of evalita-mp_faq_prompt-6 from None to 0
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 423.25it/s]
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 4415.06it/s]
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 316.61it/s]
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 270.78it/s]
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 344.28it/s]
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 232.81it/s]
+Tokenizing inputs:   0%|          | 0/100 [00:00<?, ?it/s]Tokenizing inputs: 100%|██████████| 100/100 [00:00<00:00, 4276.28it/s]
+Scoring choices:   0%|          | 0/7 [00:00<?, ?it/s]Scoring choices:  14%|█▍        | 1/7 [00:00<00:03,  1.94it/s]Scoring choices:  43%|████▎     | 3/7 [00:00<00:00,  5.45it/s]Scoring choices:  86%|████████▌ | 6/7 [00:00<00:00, 10.37it/s]Scoring choices: 100%|██████████| 7/7 [00:00<00:00,  8.55it/s]
+fatal: detected dubious ownership in repository at '/root/miniple-track-f'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /root/miniple-track-f
+{
+  "checkpoint": "VariABleS_TrackF/runs/m1_1b_s1337/final.pt",
+  "checkpoint_sha256": "39ddd8a584c86f9da8c9de4483de1a29c164632d0213d850271a6e56c569ef11",
+  "step": 6103,
+  "zero_shot": true,
+  "fewshot": 0,
+  "limit": 5,
+  "batch_size": 16,
+  "seeds": {
+    "random_seed": 0,
+    "numpy_random_seed": 1234,
+    "torch_random_seed": 1234,
+    "fewshot_random_seed": 1234
+  },
+  "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+  "ita_bench_commit": "9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9",
+  "dataset_revisions": {
+    "multiblimp": "de923efa8d2483d6b13364ee68e65308e990a991",
+    "piqa": "6751d4e78b80ffb283af2e36c2f69b3d3c9c6050",
+    "evalita_faq": "c78458ff3e660c06db8175550183cbe3febc39ae"
+  },
+  "truncated_requests": 0,
+  "tasks": {
+    "multiblimp_ita": {
+      "family": "multiblimp",
+      "language": "it",
+      "dataset": "jumelet/multiblimp",
+      "split": "train",
+      "expected_n": 2999,
+      "sample_len": 5,
+      "saved_rows": 5,
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "metrics": {
+        "name": "multiblimp_ita",
+        "alias": "multiblimp_ita",
+        "sample_len": 5,
+        "acc,none": 0.8,
+        "acc_stderr,none": 0.19999999999999998,
+        "acc_norm,none": 0.4,
+        "acc_norm_stderr,none": 0.24494897427831783
+      },
+      "samples_file": "/root/logs/smoke_it_1b_nohs_samples/multiblimp_ita.jsonl"
+    },
+    "itabench_piqa_it-it": {
+      "family": "piqa",
+      "language": "it",
+      "dataset": "sapienzanlp/piqa_italian",
+      "split": "validation",
+      "expected_n": 1713,
+      "sample_len": 5,
+      "saved_rows": 5,
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "metrics": {
+        "name": "itabench_piqa_it-it",
+        "alias": "itabench_piqa_it-it",
+        "sample_len": 5,
+        "acc,none": 0.4,
+        "acc_stderr,none": 0.24494897427831783,
+        "acc_norm,none": 0.6,
+        "acc_norm_stderr,none": 0.24494897427831783
+      },
+      "samples_file": "/root/logs/smoke_it_1b_nohs_samples/itabench_piqa_it-it.jsonl"
+    },
+    "evalita-mp_faq_prompt-1": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 5,
+      "saved_rows": 5,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-1",
+        "alias": "prompt-1",
+        "sample_len": 5,
+        "acc,none": 0.2,
+        "acc_stderr,none": 0.2
+      },
+      "samples_file": "/root/logs/smoke_it_1b_nohs_samples/evalita-mp_faq_prompt-1.jsonl",
+      "prompt_variant": 1
+    },
+    "evalita-mp_faq_prompt-2": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 5,
+      "saved_rows": 5,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-2",
+        "alias": "prompt-2",
+        "sample_len": 5,
+        "acc,none": 0.2,
+        "acc_stderr,none": 0.2
+      },
+      "samples_file": "/root/logs/smoke_it_1b_nohs_samples/evalita-mp_faq_prompt-2.jsonl",
+      "prompt_variant": 2
+    },
+    "evalita-mp_faq_prompt-5": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 5,
+      "saved_rows": 5,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-5",
+        "alias": "prompt-5",
+        "sample_len": 5,
+        "acc,none": 0.2,
+        "acc_stderr,none": 0.2
+      },
+      "samples_file": "/root/logs/smoke_it_1b_nohs_samples/evalita-mp_faq_prompt-5.jsonl",
+      "prompt_variant": 5
+    },
+    "evalita-mp_faq_prompt-6": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 5,
+      "saved_rows": 5,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-6",
+        "alias": "prompt-6",
+        "sample_len": 5,
+        "acc,none": 0.2,
+        "acc_stderr,none": 0.2
+      },
+      "samples_file": "/root/logs/smoke_it_1b_nohs_samples/evalita-mp_faq_prompt-6.jsonl",
+      "prompt_variant": 6
+    }
+  },
+  "benchmark_families": {
+    "multiblimp": {
+      "description": "Italian grammatical acceptability from minimal pairs",
+      "dataset": "jumelet/multiblimp",
+      "split": "train",
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "tasks": {
+        "multiblimp_ita": {
+          "family": "multiblimp",
+          "language": "it",
+          "dataset": "jumelet/multiblimp",
+          "split": "train",
+          "expected_n": 2999,
+          "sample_len": 5,
+          "saved_rows": 5,
+          "chance": 0.5,
+          "primary_metric": "acc_norm",
+          "metrics": {
+            "name": "multiblimp_ita",
+            "alias": "multiblimp_ita",
+            "sample_len": 5,
+            "acc,none": 0.8,
+            "acc_stderr,none": 0.19999999999999998,
+            "acc_norm,none": 0.4,
+            "acc_norm_stderr,none": 0.24494897427831783
+          },
+          "samples_file": "/root/logs/smoke_it_1b_nohs_samples/multiblimp_ita.jsonl"
+        }
+      }
+    },
+    "piqa": {
+      "description": "Italian physical commonsense reasoning (ITA-Bench)",
+      "dataset": "sapienzanlp/piqa_italian",
+      "split": "validation",
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "tasks": {
+        "itabench_piqa_it-it": {
+          "family": "piqa",
+          "language": "it",
+          "dataset": "sapienzanlp/piqa_italian",
+          "split": "validation",
+          "expected_n": 1713,
+          "sample_len": 5,
+          "saved_rows": 5,
+          "chance": 0.5,
+          "primary_metric": "acc_norm",
+          "metrics": {
+            "name": "itabench_piqa_it-it",
+            "alias": "itabench_piqa_it-it",
+            "sample_len": 5,
+            "acc,none": 0.4,
+            "acc_stderr,none": 0.24494897427831783,
+            "acc_norm,none": 0.6,
+            "acc_norm_stderr,none": 0.24494897427831783
+          },
+          "samples_file": "/root/logs/smoke_it_1b_nohs_samples/itabench_piqa_it-it.jsonl"
+        }
+      }
+    },
+    "evalita_faq": {
+      "description": "Italian FAQ multiple choice, scored as full answer-text continuations",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "tasks": {
+        "evalita-mp_faq_prompt-1": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 5,
+          "saved_rows": 5,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-1",
+            "alias": "prompt-1",
+            "sample_len": 5,
+            "acc,none": 0.2,
+            "acc_stderr,none": 0.2
+          },
+          "samples_file": "/root/logs/smoke_it_1b_nohs_samples/evalita-mp_faq_prompt-1.jsonl",
+          "prompt_variant": 1
+        },
+        "evalita-mp_faq_prompt-2": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 5,
+          "saved_rows": 5,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-2",
+            "alias": "prompt-2",
+            "sample_len": 5,
+            "acc,none": 0.2,
+            "acc_stderr,none": 0.2
+          },
+          "samples_file": "/root/logs/smoke_it_1b_nohs_samples/evalita-mp_faq_prompt-2.jsonl",
+          "prompt_variant": 2
+        },
+        "evalita-mp_faq_prompt-5": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 5,
+          "saved_rows": 5,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-5",
+            "alias": "prompt-5",
+            "sample_len": 5,
+            "acc,none": 0.2,
+            "acc_stderr,none": 0.2
+          },
+          "samples_file": "/root/logs/smoke_it_1b_nohs_samples/evalita-mp_faq_prompt-5.jsonl",
+          "prompt_variant": 5
+        },
+        "evalita-mp_faq_prompt-6": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 5,
+          "saved_rows": 5,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-6",
+            "alias": "prompt-6",
+            "sample_len": 5,
+            "acc,none": 0.2,
+            "acc_stderr,none": 0.2
+          },
+          "samples_file": "/root/logs/smoke_it_1b_nohs_samples/evalita-mp_faq_prompt-6.jsonl",
+          "prompt_variant": 6
+        }
+      },
+      "scoring_note": "Uses the course-pinned official Evalita FAQ task configs. Each selected prompt sets doc_to_choice to the four full answer texts in fields A-D and doc_to_target to the correct answer text. The model scores answer-text likelihoods, not A/B/C/D label continuations.",
+      "prompt_macro_average": {
+        "prompt_count": 4,
+        "unique_questions_per_prompt": 401,
+        "prompt_evaluations": 1604,
+        "macro_average_acc": 0.2,
+        "per_prompt_acc": {
+          "evalita-mp_faq_prompt-1": 0.2,
+          "evalita-mp_faq_prompt-2": 0.2,
+          "evalita-mp_faq_prompt-5": 0.2,
+          "evalita-mp_faq_prompt-6": 0.2
+        },
+        "uncertainty_note": "Each prompt variant uses the same 401 questions. Report prompt-specific standard errors; the prompt evaluations are repeated formulations, not independent samples."
+      }
+    }
+  },
+  "sample_dir": "/root/logs/smoke_it_1b_nohs_samples",
+  "note": "Task 32 contains only the selected Italian tasks. Use full runs (limit=null) for reported results; Task 33 separately logs the course's English retention benchmarks."
+}

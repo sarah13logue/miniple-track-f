@@ -1,0 +1,231 @@
+85 train files at HuggingFaceFW/fineweb-2@af9c133; reading footers
+Chose picks 0-699 of 238,995 row groups (seed 1337); downloading
+  [1/79] 000_00000.parquet: 14 row groups; 14,000 documents so far
+  [2/79] 000_00001.parquet: 10 row groups; 24,000 documents so far
+  [3/79] 000_00002.parquet: 4 row groups; 28,000 documents so far
+  [4/79] 000_00003.parquet: 10 row groups; 38,000 documents so far
+  [5/79] 000_00004.parquet: 13 row groups; 51,000 documents so far
+  [6/79] 000_00005.parquet: 9 row groups; 60,000 documents so far
+  [7/79] 000_00006.parquet: 11 row groups; 71,000 documents so far
+  [8/79] 000_00007.parquet: 13 row groups; 84,000 documents so far
+  [9/79] 000_00008.parquet: 13 row groups; 97,000 documents so far
+  [10/79] 000_00009.parquet: 9 row groups; 106,000 documents so far
+  [11/79] 000_00010.parquet: 5 row groups; 111,000 documents so far
+  [12/79] 000_00011.parquet: 11 row groups; 122,000 documents so far
+  [13/79] 000_00012.parquet: 14 row groups; 136,000 documents so far
+  [14/79] 000_00013.parquet: 15 row groups; 151,000 documents so far
+  [15/79] 000_00014.parquet: 12 row groups; 163,000 documents so far
+  [16/79] 000_00015.parquet: 13 row groups; 176,000 documents so far
+  [17/79] 000_00016.parquet: 8 row groups; 184,000 documents so far
+  [18/79] 000_00017.parquet: 9 row groups; 193,000 documents so far
+  [19/79] 001_00000.parquet: 14 row groups; 207,000 documents so far
+  [20/79] 001_00001.parquet: 8 row groups; 215,000 documents so far
+  [21/79] 001_00002.parquet: 11 row groups; 226,000 documents so far
+  [22/79] 001_00003.parquet: 10 row groups; 236,000 documents so far
+  [23/79] 001_00004.parquet: 12 row groups; 248,000 documents so far
+  [24/79] 001_00005.parquet: 7 row groups; 255,000 documents so far
+  [25/79] 001_00006.parquet: 8 row groups; 263,000 documents so far
+  [26/79] 001_00007.parquet: 6 row groups; 269,000 documents so far
+  [27/79] 001_00008.parquet: 10 row groups; 279,000 documents so far
+  [28/79] 001_00009.parquet: 10 row groups; 289,000 documents so far
+  [29/79] 001_00010.parquet: 8 row groups; 297,000 documents so far
+  [30/79] 001_00011.parquet: 12 row groups; 309,000 documents so far
+  [31/79] 001_00012.parquet: 7 row groups; 316,000 documents so far
+  [32/79] 001_00013.parquet: 10 row groups; 326,000 documents so far
+  [33/79] 001_00014.parquet: 9 row groups; 335,000 documents so far
+  [34/79] 001_00015.parquet: 8 row groups; 343,000 documents so far
+  [35/79] 001_00016.parquet: 14 row groups; 357,000 documents so far
+  [36/79] 001_00017.parquet: 10 row groups; 367,000 documents so far
+  [37/79] 002_00000.parquet: 12 row groups; 379,000 documents so far
+  [38/79] 002_00001.parquet: 8 row groups; 387,000 documents so far
+  [39/79] 002_00002.parquet: 11 row groups; 398,000 documents so far
+  [40/79] 002_00003.parquet: 12 row groups; 410,000 documents so far
+  [41/79] 002_00004.parquet: 9 row groups; 419,000 documents so far
+  [42/79] 002_00005.parquet: 9 row groups; 428,000 documents so far
+  [43/79] 002_00006.parquet: 11 row groups; 439,000 documents so far
+  [44/79] 002_00007.parquet: 13 row groups; 452,000 documents so far
+  [45/79] 002_00008.parquet: 6 row groups; 458,000 documents so far
+  [46/79] 002_00009.parquet: 8 row groups; 466,000 documents so far
+  [47/79] 002_00010.parquet: 12 row groups; 478,000 documents so far
+  [48/79] 002_00011.parquet: 12 row groups; 490,000 documents so far
+  [49/79] 002_00012.parquet: 14 row groups; 504,000 documents so far
+  [50/79] 002_00013.parquet: 8 row groups; 512,000 documents so far
+  [51/79] 002_00014.parquet: 5 row groups; 517,000 documents so far
+  [52/79] 002_00015.parquet: 10 row groups; 527,000 documents so far
+  [53/79] 002_00016.parquet: 4 row groups; 531,000 documents so far
+  [54/79] 002_00017.parquet: 9 row groups; 540,000 documents so far
+  [55/79] 003_00000.parquet: 5 row groups; 545,000 documents so far
+  [56/79] 003_00001.parquet: 9 row groups; 554,000 documents so far
+  [57/79] 003_00002.parquet: 9 row groups; 563,000 documents so far
+  [58/79] 003_00003.parquet: 8 row groups; 571,000 documents so far
+  [59/79] 003_00004.parquet: 9 row groups; 580,000 documents so far
+  [60/79] 003_00005.parquet: 10 row groups; 590,000 documents so far
+  [61/79] 003_00006.parquet: 8 row groups; 598,000 documents so far
+  [62/79] 003_00007.parquet: 5 row groups; 603,000 documents so far
+  [63/79] 003_00008.parquet: 8 row groups; 611,000 documents so far
+  [64/79] 003_00009.parquet: 10 row groups; 621,000 documents so far
+  [65/79] 003_00010.parquet: 8 row groups; 629,000 documents so far
+  [66/79] 003_00011.parquet: 8 row groups; 637,000 documents so far
+  [67/79] 003_00012.parquet: 4 row groups; 641,000 documents so far
+  [68/79] 003_00013.parquet: 7 row groups; 648,000 documents so far
+  [69/79] 003_00014.parquet: 11 row groups; 659,000 documents so far
+  [70/79] 003_00015.parquet: 9 row groups; 668,000 documents so far
+  [71/79] 003_00016.parquet: 7 row groups; 675,000 documents so far
+  [72/79] 003_00017.parquet: 13 row groups; 688,000 documents so far
+  [73/79] 004_00000.parquet: 5 row groups; 693,000 documents so far
+  [74/79] 004_00002.parquet: 1 row groups; 694,000 documents so far
+  [75/79] 004_00005.parquet: 2 row groups; 696,000 documents so far
+  [76/79] 004_00006.parquet: 1 row groups; 697,000 documents so far
+  [77/79] 004_00008.parquet: 1 row groups; 698,000 documents so far
+  [78/79] 004_00009.parquet: 1 row groups; 699,000 documents so far
+  [79/79] 004_00011.parquet: 1 row groups; 700,000 documents so far
+Done: 700,000 documents in VariABleS_TrackF/data/fineweb2_ita_slice_v1/slice.parquet (sha256 d22bd0b2cff5…)
+Traceback (most recent call last):
+  File "/root/miniple-track-f/VariABleS_TrackF/src/build_italian.py", line 217, in <module>
+    main()
+  File "/root/miniple-track-f/VariABleS_TrackF/src/build_italian.py", line 96, in main
+    bos = tok.token_to_id(BOS_TOKEN)
+          ^^^^^^^^^^^^^^^
+AttributeError: 'tokenizers.Tokenizer' object has no attribute 'token_to_id'
+italian exit 1
+=== resume 2026-12-28T14:17:06Z after pinning tokenizers==0.23.3 pyarrow==26.0.1
+  read 2,000 documents; kept 2,000; 2,330,114 tokens  read 4,000 documents; kept 4,000; 4,997,039 tokens  read 6,000 documents; kept 6,000; 7,370,558 tokens  read 8,000 documents; kept 8,000; 9,761,473 tokens  read 10,000 documents; kept 10,000; 12,022,588 tokens  read 12,000 documents; kept 12,000; 14,279,842 tokens  read 14,000 documents; kept 14,000; 16,757,724 tokens  read 16,000 documents; kept 16,000; 18,630,742 tokens  read 18,000 documents; kept 18,000; 20,812,459 tokens  read 20,000 documents; kept 20,000; 23,252,463 tokens  read 22,000 documents; kept 22,000; 25,837,252 tokens  read 24,000 documents; kept 24,000; 28,171,055 tokens  read 26,000 documents; kept 26,000; 30,583,475 tokens  read 28,000 documents; kept 28,000; 32,995,789 tokens  read 30,000 documents; kept 30,000; 35,479,606 tokens  read 32,000 documents; kept 32,000; 37,818,539 tokens  read 34,000 documents; kept 34,000; 40,157,257 tokens  read 36,000 documents; kept 36,000; 42,378,242 tokens  read 38,000 documents; kept 38,000; 44,569,346 tokens  read 40,000 documents; kept 40,000; 46,571,846 tokens  read 42,000 documents; kept 42,000; 48,716,902 tokens  read 44,000 documents; kept 44,000; 50,883,196 tokens  read 46,000 documents; kept 46,000; 53,494,396 tokens  read 48,000 documents; kept 48,000; 55,823,025 tokens  read 50,000 documents; kept 50,000; 57,983,502 tokens  read 52,000 documents; kept 52,000; 60,605,436 tokens  read 54,000 documents; kept 54,000; 62,944,385 tokens  read 56,000 documents; kept 56,000; 65,185,588 tokens  read 58,000 documents; kept 58,000; 67,743,710 tokens  read 60,000 documents; kept 60,000; 70,236,599 tokens  read 62,000 documents; kept 62,000; 72,504,890 tokens  read 64,000 documents; kept 64,000; 74,682,985 tokens  read 66,000 documents; kept 66,000; 76,824,456 tokens  read 68,000 documents; kept 68,000; 79,321,703 tokens  read 70,000 documents; kept 70,000; 81,691,756 tokens  read 72,000 documents; kept 72,000; 84,194,196 tokens  read 74,000 documents; kept 74,000; 86,291,928 tokens  read 76,000 documents; kept 76,000; 88,616,828 tokens  read 78,000 documents; kept 78,000; 90,979,480 tokens  read 80,000 documents; kept 80,000; 92,947,997 tokens  read 82,000 documents; kept 82,000; 95,286,845 tokens  read 84,000 documents; kept 84,000; 97,362,413 tokens  read 86,000 documents; kept 86,000; 99,635,729 tokens  read 88,000 documents; kept 88,000; 102,070,273 tokens  read 90,000 documents; kept 90,000; 104,249,893 tokens  read 92,000 documents; kept 92,000; 106,322,578 tokens  read 94,000 documents; kept 94,000; 108,645,828 tokens  read 96,000 documents; kept 96,000; 110,800,022 tokens  read 98,000 documents; kept 98,000; 113,168,613 tokens  read 100,000 documents; kept 100,000; 115,389,791 tokens  read 102,000 documents; kept 102,000; 117,743,514 tokens  read 104,000 documents; kept 104,000; 120,348,363 tokens  read 106,000 documents; kept 106,000; 122,624,438 tokens  read 108,000 documents; kept 108,000; 124,947,151 tokens  read 110,000 documents; kept 110,000; 127,147,036 tokens  read 112,000 documents; kept 112,000; 129,298,646 tokens  read 114,000 documents; kept 114,000; 131,485,732 tokens  read 116,000 documents; kept 116,000; 133,684,934 tokens  read 118,000 documents; kept 118,000; 135,797,593 tokens  read 120,000 documents; kept 120,000; 137,899,913 tokens  read 122,000 documents; kept 122,000; 140,107,210 tokens  read 124,000 documents; kept 124,000; 142,320,166 tokens  read 126,000 documents; kept 126,000; 144,671,058 tokens  read 128,000 documents; kept 128,000; 147,198,125 tokens  read 130,000 documents; kept 130,000; 149,488,986 tokens  read 132,000 documents; kept 132,000; 151,900,344 tokens  read 134,000 documents; kept 134,000; 154,303,433 tokens  read 136,000 documents; kept 136,000; 156,478,883 tokens  read 138,000 documents; kept 138,000; 159,016,713 tokens  read 140,000 documents; kept 140,000; 161,109,901 tokens  read 142,000 documents; kept 142,000; 163,354,210 tokens  read 144,000 documents; kept 144,000; 165,639,280 tokens  read 146,000 documents; kept 146,000; 167,955,359 tokens  read 148,000 documents; kept 148,000; 170,416,466 tokens  read 150,000 documents; kept 150,000; 172,601,825 tokens  read 152,000 documents; kept 152,000; 175,371,027 tokens  read 154,000 documents; kept 154,000; 177,629,823 tokens  read 156,000 documents; kept 156,000; 180,273,166 tokens  read 158,000 documents; kept 158,000; 182,480,973 tokens  read 160,000 documents; kept 160,000; 184,947,655 tokens  read 162,000 documents; kept 162,000; 187,221,274 tokens  read 164,000 documents; kept 164,000; 189,427,402 tokens  read 166,000 documents; kept 166,000; 191,628,698 tokens  read 168,000 documents; kept 168,000; 194,003,172 tokens  read 170,000 documents; kept 170,000; 196,396,828 tokens  read 172,000 documents; kept 172,000; 198,836,253 tokens  read 174,000 documents; kept 174,000; 201,543,755 tokens  read 176,000 documents; kept 176,000; 204,015,642 tokens  read 178,000 documents; kept 178,000; 206,319,227 tokens  read 180,000 documents; kept 180,000; 208,616,163 tokens  read 182,000 documents; kept 182,000; 210,633,337 tokens  read 184,000 documents; kept 184,000; 212,905,652 tokens  read 186,000 documents; kept 186,000; 215,381,426 tokens  read 188,000 documents; kept 188,000; 217,821,861 tokens  read 190,000 documents; kept 190,000; 220,029,062 tokens  read 192,000 documents; kept 192,000; 222,251,719 tokens  read 194,000 documents; kept 194,000; 224,492,300 tokens  read 196,000 documents; kept 196,000; 226,759,806 tokens  read 198,000 documents; kept 198,000; 229,191,178 tokens  read 200,000 documents; kept 200,000; 231,595,927 tokens  read 202,000 documents; kept 202,000; 233,650,457 tokens  read 204,000 documents; kept 204,000; 235,943,063 tokens  read 206,000 documents; kept 206,000; 237,982,792 tokens  read 208,000 documents; kept 208,000; 240,710,509 tokens  read 210,000 documents; kept 210,000; 242,897,248 tokens  read 212,000 documents; kept 212,000; 245,026,389 tokens  read 214,000 documents; kept 214,000; 247,426,045 tokens  read 216,000 documents; kept 216,000; 249,833,994 tokens  read 218,000 documents; kept 218,000; 252,164,018 tokens  read 220,000 documents; kept 220,000; 254,300,910 tokens  read 222,000 documents; kept 222,000; 256,968,280 tokens  read 224,000 documents; kept 224,000; 259,344,613 tokens  read 226,000 documents; kept 226,000; 261,721,442 tokens  read 228,000 documents; kept 228,000; 264,070,265 tokens  read 230,000 documents; kept 230,000; 266,533,127 tokens  read 232,000 documents; kept 232,000; 268,568,181 tokens  read 234,000 documents; kept 234,000; 271,271,661 tokens  read 236,000 documents; kept 236,000; 273,859,499 tokens  read 238,000 documents; kept 238,000; 276,361,566 tokens  read 240,000 documents; kept 240,000; 278,707,893 tokens  read 242,000 documents; kept 242,000; 280,865,393 tokens  read 244,000 documents; kept 244,000; 283,063,970 tokens  read 246,000 documents; kept 246,000; 285,399,160 tokens  read 248,000 documents; kept 248,000; 287,699,441 tokens  read 250,000 documents; kept 250,000; 290,233,721 tokens  read 252,000 documents; kept 252,000; 292,299,543 tokens  read 254,000 documents; kept 254,000; 294,668,339 tokens  read 256,000 documents; kept 256,000; 297,087,305 tokens  read 258,000 documents; kept 258,000; 299,371,989 tokens  read 260,000 documents; kept 260,000; 301,535,314 tokens  read 262,000 documents; kept 262,000; 303,906,695 tokens  read 264,000 documents; kept 264,000; 306,088,033 tokens  read 266,000 documents; kept 266,000; 308,395,400 tokens  read 268,000 documents; kept 268,000; 310,579,000 tokens  read 270,000 documents; kept 270,000; 313,097,114 tokens  read 272,000 documents; kept 272,000; 315,759,344 tokens  read 274,000 documents; kept 274,000; 317,984,153 tokens  read 276,000 documents; kept 276,000; 320,340,345 tokens  read 278,000 documents; kept 278,000; 322,557,808 tokens  read 280,000 documents; kept 280,000; 324,896,676 tokens  read 282,000 documents; kept 282,000; 327,289,506 tokens  read 284,000 documents; kept 284,000; 329,877,049 tokens  read 286,000 documents; kept 286,000; 332,180,197 tokens  read 288,000 documents; kept 288,000; 334,378,184 tokens  read 290,000 documents; kept 290,000; 336,604,540 tokens  read 292,000 documents; kept 292,000; 338,734,285 tokens  read 294,000 documents; kept 294,000; 341,134,218 tokens  read 296,000 documents; kept 296,000; 343,340,168 tokens  read 298,000 documents; kept 298,000; 345,466,995 tokens  read 300,000 documents; kept 300,000; 347,257,336 tokens  read 302,000 documents; kept 302,000; 349,447,318 tokens  read 304,000 documents; kept 304,000; 351,809,550 tokens  read 306,000 documents; kept 306,000; 354,562,309 tokens  read 308,000 documents; kept 308,000; 356,775,965 tokens  read 310,000 documents; kept 310,000; 359,130,420 tokens  read 312,000 documents; kept 312,000; 361,461,050 tokens  read 314,000 documents; kept 314,000; 363,395,729 tokens  read 316,000 documents; kept 316,000; 366,170,988 tokens  read 318,000 documents; kept 318,000; 368,310,656 tokens  read 320,000 documents; kept 320,000; 370,589,123 tokens  read 322,000 documents; kept 322,000; 372,895,771 tokens  read 324,000 documents; kept 324,000; 375,286,219 tokens  read 326,000 documents; kept 326,000; 377,717,446 tokens  read 328,000 documents; kept 328,000; 379,891,292 tokens  read 330,000 documents; kept 330,000; 382,105,336 tokens  read 332,000 documents; kept 332,000; 384,331,153 tokens  read 334,000 documents; kept 334,000; 386,948,556 tokens  read 336,000 documents; kept 336,000; 389,040,565 tokens  read 338,000 documents; kept 338,000; 390,998,845 tokens  read 340,000 documents; kept 340,000; 393,518,721 tokens  read 342,000 documents; kept 342,000; 396,007,579 tokens  read 344,000 documents; kept 344,000; 398,376,856 tokens  read 346,000 documents; kept 346,000; 401,028,899 tokens  read 348,000 documents; kept 348,000; 403,184,221 tokens  read 350,000 documents; kept 350,000; 405,531,353 tokens  read 352,000 documents; kept 352,000; 407,571,941 tokens  read 354,000 documents; kept 354,000; 409,929,439 tokens  read 356,000 documents; kept 356,000; 412,942,616 tokens  read 358,000 documents; kept 358,000; 415,219,526 tokens  read 360,000 documents; kept 360,000; 417,559,886 tokens  read 362,000 documents; kept 362,000; 419,797,388 tokens  read 364,000 documents; kept 364,000; 422,201,678 tokens  read 366,000 documents; kept 366,000; 424,112,517 tokens  read 368,000 documents; kept 368,000; 426,616,572 tokens  read 370,000 documents; kept 370,000; 428,768,894 tokens  read 372,000 documents; kept 372,000; 431,036,519 tokens  read 374,000 documents; kept 374,000; 433,397,829 tokens  read 376,000 documents; kept 376,000; 436,216,605 tokens  read 378,000 documents; kept 378,000; 439,282,647 tokens  read 380,000 documents; kept 380,000; 442,115,274 tokens  read 382,000 documents; kept 382,000; 444,310,800 tokens  read 384,000 documents; kept 384,000; 446,531,643 tokens  read 386,000 documents; kept 386,000; 448,890,223 tokens  read 388,000 documents; kept 388,000; 451,362,324 tokens  read 390,000 documents; kept 390,000; 453,537,904 tokens  read 392,000 documents; kept 392,000; 455,855,147 tokens  read 394,000 documents; kept 394,000; 458,128,637 tokens  read 396,000 documents; kept 396,000; 460,379,662 tokens  read 398,000 documents; kept 398,000; 462,681,337 tokens  read 400,000 documents; kept 400,000; 465,541,236 tokens  read 402,000 documents; kept 402,000; 468,319,878 tokens  read 404,000 documents; kept 404,000; 470,538,523 tokens  read 406,000 documents; kept 406,000; 472,698,982 tokens  read 408,000 documents; kept 408,000; 475,078,854 tokens  read 410,000 documents; kept 410,000; 477,523,228 tokens  read 412,000 documents; kept 412,000; 479,541,212 tokens  read 414,000 documents; kept 414,000; 482,137,518 tokens  read 416,000 documents; kept 416,000; 484,344,473 tokens  read 418,000 documents; kept 418,000; 486,824,023 tokens  read 420,000 documents; kept 420,000; 489,031,592 tokens  read 422,000 documents; kept 422,000; 491,533,121 tokens  read 424,000 documents; kept 424,000; 493,803,142 tokens  read 426,000 documents; kept 426,000; 496,272,103 tokens  read 428,000 documents; kept 428,000; 498,616,486 tokens  read 430,000 documents; kept 430,000; 500,872,023 tokens  read 432,000 documents; kept 432,000; 503,300,376 tokens  read 434,000 documents; kept 434,000; 505,681,963 tokens  read 436,000 documents; kept 436,000; 508,083,820 tokens  read 438,000 documents; kept 438,000; 510,458,544 tokens  read 440,000 documents; kept 440,000; 512,849,536 tokens  read 442,000 documents; kept 442,000; 515,822,979 tokens  read 444,000 documents; kept 444,000; 517,955,712 tokens  read 446,000 documents; kept 446,000; 520,702,910 tokens  read 448,000 documents; kept 448,000; 523,058,739 tokens  read 450,000 documents; kept 450,000; 525,552,911 tokens  read 452,000 documents; kept 452,000; 528,085,958 tokens  read 454,000 documents; kept 454,000; 530,464,854 tokens  read 456,000 documents; kept 456,000; 533,230,929 tokens  read 458,000 documents; kept 458,000; 536,067,973 tokens  read 460,000 documents; kept 460,000; 538,455,109 tokens  read 462,000 documents; kept 462,000; 540,694,255 tokens  read 464,000 documents; kept 464,000; 542,984,654 tokens  read 466,000 documents; kept 466,000; 545,183,521 tokens  read 468,000 documents; kept 468,000; 547,621,547 tokens  read 470,000 documents; kept 470,000; 550,502,647 tokens  read 472,000 documents; kept 472,000; 553,537,506 tokens  read 474,000 documents; kept 474,000; 555,878,429 tokens  read 476,000 documents; kept 476,000; 558,301,951 tokens  read 478,000 documents; kept 478,000; 561,118,712 tokens  read 480,000 documents; kept 480,000; 563,833,211 tokens  read 482,000 documents; kept 482,000; 566,087,192 tokens  read 484,000 documents; kept 484,000; 568,414,261 tokens  read 486,000 documents; kept 486,000; 571,062,368 tokens  read 488,000 documents; kept 488,000; 573,661,779 tokens  read 490,000 documents; kept 490,000; 576,580,534 tokens  read 492,000 documents; kept 492,000; 578,757,712 tokens  read 494,000 documents; kept 494,000; 581,382,376 tokens  read 496,000 documents; kept 496,000; 583,816,794 tokens  read 498,000 documents; kept 498,000; 586,230,393 tokens  read 500,000 documents; kept 500,000; 588,468,439 tokens  read 502,000 documents; kept 502,000; 590,822,584 tokens  read 504,000 documents; kept 504,000; 593,370,113 tokens  read 506,000 documents; kept 506,000; 596,437,775 tokens  read 508,000 documents; kept 508,000; 598,907,990 tokens  read 510,000 documents; kept 510,000; 601,104,540 tokens  read 512,000 documents; kept 512,000; 603,422,398 tokens  read 514,000 documents; kept 514,000; 605,782,414 tokens  read 516,000 documents; kept 516,000; 608,448,228 tokens  read 518,000 documents; kept 518,000; 610,376,880 tokens  read 520,000 documents; kept 520,000; 612,687,717 tokens  read 522,000 documents; kept 522,000; 614,853,668 tokens  read 524,000 documents; kept 524,000; 617,258,088 tokens  read 526,000 documents; kept 526,000; 620,120,741 tokens  read 528,000 documents; kept 528,000; 622,854,710 tokens  read 530,000 documents; kept 530,000; 625,043,857 tokens  read 532,000 documents; kept 532,000; 627,456,890 tokens  read 534,000 documents; kept 534,000; 629,743,212 tokens  read 536,000 documents; kept 536,000; 632,104,334 tokens  read 538,000 documents; kept 538,000; 634,365,985 tokens  read 540,000 documents; kept 540,000; 636,855,531 tokens  read 542,000 documents; kept 542,000; 639,162,471 tokens  read 544,000 documents; kept 544,000; 641,268,261 tokens  read 546,000 documents; kept 546,000; 644,311,376 tokens  read 548,000 documents; kept 548,000; 646,937,532 tokens  read 550,000 documents; kept 550,000; 649,002,009 tokens  read 552,000 documents; kept 552,000; 652,016,952 tokens  read 554,000 documents; kept 554,000; 654,596,943 tokens  read 556,000 documents; kept 556,000; 657,434,583 tokens  read 558,000 documents; kept 558,000; 660,102,803 tokens  read 560,000 documents; kept 560,000; 663,279,315 tokens  read 562,000 documents; kept 562,000; 665,805,565 tokens  read 564,000 documents; kept 564,000; 668,308,518 tokens  read 566,000 documents; kept 566,000; 671,372,594 tokens  read 568,000 documents; kept 568,000; 674,521,778 tokens  read 570,000 documents; kept 570,000; 676,846,903 tokens  read 572,000 documents; kept 572,000; 679,455,963 tokens  read 574,000 documents; kept 574,000; 681,972,472 tokens  read 576,000 documents; kept 576,000; 684,720,289 tokens  read 578,000 documents; kept 578,000; 687,139,858 tokens  read 580,000 documents; kept 580,000; 689,922,060 tokens  read 582,000 documents; kept 582,000; 692,327,162 tokens  read 584,000 documents; kept 584,000; 694,581,135 tokens  read 586,000 documents; kept 586,000; 697,200,616 tokens  read 588,000 documents; kept 588,000; 699,609,939 tokens  read 590,000 documents; kept 590,000; 702,074,449 tokens  read 592,000 documents; kept 592,000; 704,496,280 tokens  read 594,000 documents; kept 594,000; 707,013,951 tokens  read 596,000 documents; kept 596,000; 709,289,899 tokens  read 598,000 documents; kept 598,000; 711,646,235 tokens  read 600,000 documents; kept 600,000; 714,027,736 tokens  read 602,000 documents; kept 602,000; 716,384,346 tokens  read 604,000 documents; kept 604,000; 719,507,316 tokens  read 606,000 documents; kept 606,000; 721,264,468 tokens  read 608,000 documents; kept 608,000; 723,767,814 tokens  read 610,000 documents; kept 610,000; 726,296,365 tokens  read 612,000 documents; kept 612,000; 728,847,446 tokens  read 614,000 documents; kept 614,000; 731,130,151 tokens  read 616,000 documents; kept 616,000; 733,639,036 tokens  read 618,000 documents; kept 618,000; 736,046,832 tokens  read 620,000 documents; kept 620,000; 738,555,628 tokens  read 622,000 documents; kept 622,000; 741,180,698 tokens  read 624,000 documents; kept 624,000; 743,803,237 tokens  read 626,000 documents; kept 626,000; 746,440,230 tokens  read 628,000 documents; kept 628,000; 748,744,628 tokens  read 630,000 documents; kept 630,000; 751,293,253 tokens  read 632,000 documents; kept 632,000; 753,796,367 tokens  read 634,000 documents; kept 634,000; 756,682,361 tokens  read 636,000 documents; kept 636,000; 759,123,970 tokens  read 638,000 documents; kept 638,000; 761,383,830 tokens  read 640,000 documents; kept 640,000; 764,333,832 tokens  read 642,000 documents; kept 642,000; 768,038,797 tokens  read 644,000 documents; kept 644,000; 770,986,734 tokens  read 646,000 documents; kept 646,000; 773,337,013 tokens  read 648,000 documents; kept 648,000; 775,739,717 tokens  read 650,000 documents; kept 650,000; 778,226,832 tokens  read 652,000 documents; kept 652,000; 780,690,253 tokens  read 654,000 documents; kept 654,000; 783,350,589 tokens  read 656,000 documents; kept 656,000; 785,719,879 tokens  read 658,000 documents; kept 658,000; 787,938,897 tokens  read 660,000 documents; kept 660,000; 790,432,038 tokens  read 662,000 documents; kept 662,000; 792,576,741 tokens  read 664,000 documents; kept 664,000; 795,202,483 tokens  read 666,000 documents; kept 666,000; 798,172,679 tokens  read 668,000 documents; kept 668,000; 800,780,073 tokens  read 670,000 documents; kept 670,000; 803,203,951 tokens  read 672,000 documents; kept 672,000; 805,946,182 tokens  read 674,000 documents; kept 674,000; 808,341,642 tokens  read 676,000 documents; kept 676,000; 810,882,849 tokens  read 678,000 documents; kept 678,000; 813,279,734 tokens  read 680,000 documents; kept 680,000; 815,594,317 tokens  read 682,000 documents; kept 682,000; 818,709,151 tokens  read 684,000 documents; kept 684,000; 820,984,772 tokens  read 686,000 documents; kept 686,000; 823,694,655 tokens  read 688,000 documents; kept 688,000; 826,272,382 tokens  read 690,000 documents; kept 690,000; 828,594,228 tokens  read 692,000 documents; kept 692,000; 831,771,631 tokens  read 694,000 documents; kept 694,000; 834,472,053 tokens  read 696,000 documents; kept 696,000; 836,747,756 tokens  read 698,000 documents; kept 698,000; 839,175,215 tokens  read 700,000 documents; kept 700,000; 841,389,326 tokens
+{
+ "files": {
+  "test.bin": 5000106,
+  "dev.bin": 5002252,
+  "train.bin": 831386968
+ },
+ "documents": {
+  "test": 4150,
+  "dev": 4259,
+  "train": 691591
+ },
+ "processing": {
+  "rows_read": 700000,
+  "empty_removed": 0,
+  "exact_duplicates_removed": 0,
+  "kept": 700000,
+  "dedup_key": "sha256(NFC text, whitespace runs -> one space, stripped); first copy kept",
+  "split": "documents shuffled with seed; test then dev filled to their token targets; train is the rest, in shuffled order",
+  "seed": 1337,
+  "targets": {
+   "test": 5000000,
+   "dev": 5000000,
+   "min_train": 800000000
+  },
+  "filters": "none beyond FineWeb-2; no rehydration"
+ },
+ "checks": {
+  "no_shared_ids_or_text_between_splits": true,
+  "special_tokens_inside_documents": 0,
+  "share_of_docs_whose_site_is_in_train": {
+   "dev": 0.7896,
+   "test": 0.7851
+  }
+ }
+}
+85 train files at HuggingFaceFW/fineweb-2@af9c133; reading footers
+Chose picks 700-874 of 238,995 row groups (seed 1337); downloading
+  [1/73] 000_00000.parquet: 3 row groups; 3,000 documents so far
+  [2/73] 000_00001.parquet: 2 row groups; 5,000 documents so far
+  [3/73] 000_00002.parquet: 3 row groups; 8,000 documents so far
+  [4/73] 000_00003.parquet: 3 row groups; 11,000 documents so far
+  [5/73] 000_00004.parquet: 2 row groups; 13,000 documents so far
+  [6/73] 000_00005.parquet: 2 row groups; 15,000 documents so far
+  [7/73] 000_00006.parquet: 2 row groups; 17,000 documents so far
+  [8/73] 000_00007.parquet: 1 row groups; 18,000 documents so far
+  [9/73] 000_00008.parquet: 1 row groups; 19,000 documents so far
+  [10/73] 000_00009.parquet: 2 row groups; 21,000 documents so far
+  [11/73] 000_00010.parquet: 5 row groups; 26,000 documents so far
+  [12/73] 000_00011.parquet: 4 row groups; 30,000 documents so far
+  [13/73] 000_00012.parquet: 1 row groups; 31,000 documents so far
+  [14/73] 000_00013.parquet: 1 row groups; 32,000 documents so far
+  [15/73] 000_00014.parquet: 1 row groups; 33,000 documents so far
+  [16/73] 000_00015.parquet: 2 row groups; 35,000 documents so far
+  [17/73] 000_00016.parquet: 1 row groups; 36,000 documents so far
+  [18/73] 000_00017.parquet: 3 row groups; 39,000 documents so far
+  [19/73] 001_00000.parquet: 5 row groups; 44,000 documents so far
+  [20/73] 001_00001.parquet: 3 row groups; 47,000 documents so far
+  [21/73] 001_00002.parquet: 2 row groups; 49,000 documents so far
+  [22/73] 001_00003.parquet: 4 row groups; 53,000 documents so far
+  [23/73] 001_00004.parquet: 5 row groups; 58,000 documents so far
+  [24/73] 001_00005.parquet: 4 row groups; 62,000 documents so far
+  [25/73] 001_00006.parquet: 6 row groups; 68,000 documents so far
+  [26/73] 001_00007.parquet: 3 row groups; 71,000 documents so far
+  [27/73] 001_00008.parquet: 2 row groups; 73,000 documents so far
+  [28/73] 001_00009.parquet: 4 row groups; 77,000 documents so far
+  [29/73] 001_00010.parquet: 2 row groups; 79,000 documents so far
+  [30/73] 001_00011.parquet: 2 row groups; 81,000 documents so far
+  [31/73] 001_00012.parquet: 1 row groups; 82,000 documents so far
+  [32/73] 001_00013.parquet: 1 row groups; 83,000 documents so far
+  [33/73] 001_00014.parquet: 1 row groups; 84,000 documents so far
+  [34/73] 001_00015.parquet: 3 row groups; 87,000 documents so far
+  [35/73] 001_00016.parquet: 3 row groups; 90,000 documents so far
+  [36/73] 001_00017.parquet: 1 row groups; 91,000 documents so far
+  [37/73] 002_00000.parquet: 1 row groups; 92,000 documents so far
+  [38/73] 002_00001.parquet: 3 row groups; 95,000 documents so far
+  [39/73] 002_00004.parquet: 4 row groups; 99,000 documents so far
+  [40/73] 002_00005.parquet: 1 row groups; 100,000 documents so far
+  [41/73] 002_00006.parquet: 1 row groups; 101,000 documents so far
+  [42/73] 002_00007.parquet: 3 row groups; 104,000 documents so far
+  [43/73] 002_00008.parquet: 4 row groups; 108,000 documents so far
+  [44/73] 002_00009.parquet: 4 row groups; 112,000 documents so far
+  [45/73] 002_00010.parquet: 2 row groups; 114,000 documents so far
+  [46/73] 002_00011.parquet: 1 row groups; 115,000 documents so far
+  [47/73] 002_00012.parquet: 2 row groups; 117,000 documents so far
+  [48/73] 002_00013.parquet: 4 row groups; 121,000 documents so far
+  [49/73] 002_00014.parquet: 2 row groups; 123,000 documents so far
+  [50/73] 002_00015.parquet: 1 row groups; 124,000 documents so far
+  [51/73] 002_00016.parquet: 5 row groups; 129,000 documents so far
+  [52/73] 002_00017.parquet: 1 row groups; 130,000 documents so far
+  [53/73] 003_00000.parquet: 3 row groups; 133,000 documents so far
+  [54/73] 003_00001.parquet: 2 row groups; 135,000 documents so far
+  [55/73] 003_00002.parquet: 2 row groups; 137,000 documents so far
+  [56/73] 003_00003.parquet: 4 row groups; 141,000 documents so far
+  [57/73] 003_00004.parquet: 2 row groups; 143,000 documents so far
+  [58/73] 003_00006.parquet: 5 row groups; 148,000 documents so far
+  [59/73] 003_00007.parquet: 2 row groups; 150,000 documents so far
+  [60/73] 003_00008.parquet: 3 row groups; 153,000 documents so far
+  [61/73] 003_00009.parquet: 2 row groups; 155,000 documents so far
+  [62/73] 003_00011.parquet: 2 row groups; 157,000 documents so far
+  [63/73] 003_00013.parquet: 2 row groups; 159,000 documents so far
+  [64/73] 003_00014.parquet: 2 row groups; 161,000 documents so far
+  [65/73] 003_00015.parquet: 2 row groups; 163,000 documents so far
+  [66/73] 003_00016.parquet: 2 row groups; 165,000 documents so far
+  [67/73] 003_00017.parquet: 1 row groups; 166,000 documents so far
+  [68/73] 004_00000.parquet: 3 row groups; 169,000 documents so far
+  [69/73] 004_00002.parquet: 1 row groups; 170,000 documents so far
+  [70/73] 004_00003.parquet: 2 row groups; 172,000 documents so far
+  [71/73] 004_00004.parquet: 1 row groups; 173,000 documents so far
+  [72/73] 004_00005.parquet: 1 row groups; 174,000 documents so far
+  [73/73] 004_00011.parquet: 1 row groups; 175,000 documents so far
+Done: 175,000 documents in VariABleS_TrackF/data/fineweb2_ita_slice_ext1/slice.parquet (sha256 7403c720ec76…)
+  read 2,000 documents; kept 2,000; 2,221,523 tokens  read 4,000 documents; kept 4,000; 4,697,949 tokens  read 6,000 documents; kept 6,000; 6,982,635 tokens  read 8,000 documents; kept 8,000; 9,086,844 tokens  read 10,000 documents; kept 10,000; 11,265,989 tokens  read 12,000 documents; kept 12,000; 13,289,240 tokens  read 14,000 documents; kept 14,000; 15,798,264 tokens  read 16,000 documents; kept 16,000; 17,849,221 tokens  read 18,000 documents; kept 18,000; 20,155,702 tokens  read 20,000 documents; kept 20,000; 22,402,621 tokens  read 22,000 documents; kept 22,000; 24,613,564 tokens  read 24,000 documents; kept 24,000; 26,722,940 tokens  read 26,000 documents; kept 26,000; 29,157,177 tokens  read 28,000 documents; kept 28,000; 31,604,219 tokens  read 30,000 documents; kept 30,000; 33,744,849 tokens  read 32,000 documents; kept 32,000; 36,125,948 tokens  read 34,000 documents; kept 34,000; 38,513,471 tokens  read 36,000 documents; kept 36,000; 41,070,558 tokens  read 38,000 documents; kept 38,000; 43,471,420 tokens  read 40,000 documents; kept 40,000; 45,864,939 tokens  read 42,000 documents; kept 42,000; 48,121,065 tokens  read 44,000 documents; kept 44,000; 50,860,670 tokens  read 46,000 documents; kept 46,000; 53,069,444 tokens  read 48,000 documents; kept 48,000; 55,658,881 tokens  read 50,000 documents; kept 50,000; 57,832,093 tokens  read 52,000 documents; kept 52,000; 59,853,946 tokens  read 54,000 documents; kept 54,000; 62,129,641 tokens  read 56,000 documents; kept 56,000; 64,317,107 tokens  read 58,000 documents; kept 58,000; 66,481,032 tokens  read 60,000 documents; kept 60,000; 68,745,994 tokens  read 62,000 documents; kept 62,000; 70,960,864 tokens  read 64,000 documents; kept 64,000; 73,360,011 tokens  read 66,000 documents; kept 66,000; 75,814,728 tokens  read 68,000 documents; kept 68,000; 78,107,894 tokens  read 70,000 documents; kept 70,000; 80,205,707 tokens  read 72,000 documents; kept 72,000; 82,499,940 tokens  read 74,000 documents; kept 74,000; 85,074,805 tokens  read 76,000 documents; kept 76,000; 87,166,455 tokens  read 78,000 documents; kept 78,000; 89,262,429 tokens  read 80,000 documents; kept 80,000; 91,530,110 tokens  read 82,000 documents; kept 82,000; 93,939,079 tokens  read 84,000 documents; kept 84,000; 96,251,921 tokens  read 86,000 documents; kept 86,000; 98,430,493 tokens  read 88,000 documents; kept 88,000; 100,850,442 tokens  read 90,000 documents; kept 90,000; 103,128,070 tokens  read 92,000 documents; kept 92,000; 104,972,404 tokens  read 94,000 documents; kept 94,000; 107,292,845 tokens  read 96,000 documents; kept 96,000; 109,541,363 tokens  read 98,000 documents; kept 98,000; 111,811,794 tokens  read 100,000 documents; kept 100,000; 114,410,095 tokens  read 102,000 documents; kept 102,000; 116,658,995 tokens  read 104,000 documents; kept 104,000; 119,332,083 tokens  read 106,000 documents; kept 106,000; 121,931,640 tokens  read 108,000 documents; kept 108,000; 124,410,552 tokens  read 110,000 documents; kept 110,000; 126,661,602 tokens  read 112,000 documents; kept 112,000; 129,111,583 tokens  read 114,000 documents; kept 114,000; 131,626,111 tokens  read 116,000 documents; kept 116,000; 134,015,931 tokens  read 118,000 documents; kept 118,000; 136,463,463 tokens  read 120,000 documents; kept 120,000; 138,748,726 tokens  read 122,000 documents; kept 122,000; 141,408,414 tokens  read 124,000 documents; kept 124,000; 143,957,821 tokens  read 126,000 documents; kept 126,000; 146,216,193 tokens  read 128,000 documents; kept 128,000; 149,228,194 tokens  read 130,000 documents; kept 130,000; 151,931,380 tokens  read 132,000 documents; kept 132,000; 154,309,515 tokens  read 134,000 documents; kept 134,000; 157,167,526 tokens  read 136,000 documents; kept 136,000; 159,429,102 tokens  read 138,000 documents; kept 138,000; 161,633,822 tokens  read 140,000 documents; kept 140,000; 164,359,495 tokens  read 142,000 documents; kept 142,000; 166,994,430 tokens  read 144,000 documents; kept 144,000; 169,404,451 tokens  read 146,000 documents; kept 146,000; 171,721,527 tokens  read 148,000 documents; kept 148,000; 173,971,557 tokens  read 150,000 documents; kept 150,000; 177,257,152 tokens  read 152,000 documents; kept 152,000; 179,652,754 tokens  read 154,000 documents; kept 154,000; 182,111,895 tokens  read 156,000 documents; kept 156,000; 184,780,560 tokens  read 158,000 documents; kept 158,000; 187,350,620 tokens  read 160,000 documents; kept 160,000; 189,725,544 tokens  read 162,000 documents; kept 162,000; 192,176,608 tokens  read 164,000 documents; kept 164,000; 196,409,660 tokens  read 166,000 documents; kept 166,000; 198,705,672 tokens  read 168,000 documents; kept 168,000; 201,854,417 tokens  read 170,000 documents; kept 170,000; 204,546,085 tokens  read 172,000 documents; kept 172,000; 207,240,698 tokens  read 174,000 documents; kept 174,000; 210,035,465 tokens  read 175,000 documents; kept 175,000; 211,307,470 tokens
+{
+ "files": {
+  "train.bin": 1042694438,
+  "dev.bin": 5002252,
+  "test.bin": 5000106
+ },
+ "train_layout": {
+  "base_tokens": 831386968,
+  "base_sha256": "745588a3cc537ac04c69474fcbaef14c5d3b51cfda9ff2d754bc9825d84d3c9d",
+  "extension_tokens": 211307470,
+  "extension_documents": 175000,
+  "note": "tokens [0, base_tokens) are italian_v1 train.bin unchanged; the rest are new documents"
+ },
+ "processing": {
+  "rows_read": 175000,
+  "empty_removed": 0,
+  "exact_duplicates_removed": 0,
+  "removed_as_in_base_slice": 0,
+  "kept": 175000,
+  "dedup_key": "same as build_italian.py; also checked against every base-slice document",
+  "seed": 1337,
+  "min_ext_tokens": 168528553
+ }
+}
+italian_v1 hashes identical to the Mac build
+italian_v1x hashes identical to the Mac build
+italian exit 0

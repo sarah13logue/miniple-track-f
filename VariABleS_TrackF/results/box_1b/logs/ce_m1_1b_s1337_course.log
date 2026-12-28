@@ -1,0 +1,20 @@
+{
+  "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m1_1b_s1337/final.pt",
+  "checkpoint_sha256": "39ddd8a584c86f9da8c9de4483de1a29c164632d0213d850271a6e56c569ef11",
+  "step": 6103,
+  "training_tokens": 999915520,
+  "loss": 4.033371940255165,
+  "perplexity": 56.45093988110277,
+  "full_vocabulary": true,
+  "sequences": 128,
+  "sequence_length": 2048,
+  "validation_tokens": 262144,
+  "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+  "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+  "batch_size": 20,
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "torch_version": "2.8.0+cu128",
+  "attention_backend": "flash",
+  "loss_backend": "liger"
+}

@@ -1,0 +1,78 @@
+{
+  "checkpoint": "VariABleS_TrackF/runs/m1_1b_s1337/final.pt",
+  "checkpoint_sha256": "39ddd8a584c86f9da8c9de4483de1a29c164632d0213d850271a6e56c569ef11",
+  "step": 6103,
+  "zero_shot": true,
+  "fewshot": 0,
+  "limit": null,
+  "batch_size": 16,
+  "seeds": {
+    "random_seed": 0,
+    "numpy_random_seed": 1234,
+    "torch_random_seed": 1234,
+    "fewshot_random_seed": 1234
+  },
+  "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+  "ita_bench_commit": "9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9",
+  "dataset_revisions": {
+    "hellaswag": "10038db5c00a2d40acdba29a2d9e0813f1a6869d"
+  },
+  "truncated_requests": 0,
+  "tasks": {
+    "itabench_hellaswag_it-it": {
+      "family": "hellaswag",
+      "language": "it",
+      "dataset": "sapienzanlp/hellaswag_italian",
+      "split": "validation",
+      "expected_n": 9998,
+      "sample_len": 9998,
+      "saved_rows": 9998,
+      "chance": 0.25,
+      "primary_metric": "acc_norm",
+      "metrics": {
+        "name": "itabench_hellaswag_it-it",
+        "alias": "itabench_hellaswag_it-it",
+        "sample_len": 9998,
+        "acc,none": 0.2994598919783957,
+        "acc_stderr,none": 0.004580901866012864,
+        "acc_norm,none": 0.3262652530506101,
+        "acc_norm_stderr,none": 0.0046891598646574256
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_hellaswag_10038db_samples/itabench_hellaswag_it-it.jsonl"
+    }
+  },
+  "benchmark_families": {
+    "hellaswag": {
+      "description": "Italian commonsense continuation selection (ITA-Bench)",
+      "dataset": "sapienzanlp/hellaswag_italian",
+      "split": "validation",
+      "chance": 0.25,
+      "primary_metric": "acc_norm",
+      "tasks": {
+        "itabench_hellaswag_it-it": {
+          "family": "hellaswag",
+          "language": "it",
+          "dataset": "sapienzanlp/hellaswag_italian",
+          "split": "validation",
+          "expected_n": 9998,
+          "sample_len": 9998,
+          "saved_rows": 9998,
+          "chance": 0.25,
+          "primary_metric": "acc_norm",
+          "metrics": {
+            "name": "itabench_hellaswag_it-it",
+            "alias": "itabench_hellaswag_it-it",
+            "sample_len": 9998,
+            "acc,none": 0.2994598919783957,
+            "acc_stderr,none": 0.004580901866012864,
+            "acc_norm,none": 0.3262652530506101,
+            "acc_norm_stderr,none": 0.0046891598646574256
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_hellaswag_10038db_samples/itabench_hellaswag_it-it.jsonl"
+        }
+      }
+    }
+  },
+  "sample_dir": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_hellaswag_10038db_samples",
+  "note": "Task 32 contains only the selected Italian tasks. Use full runs (limit=null) for reported results; Task 33 separately logs the course's English retention benchmarks."
+}

@@ -1,0 +1,16 @@
+{
+ "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m2_1b_s1337/final.pt",
+ "checkpoint_sha256": "4f0ba482208c1eeaaa28f38e9c43bbc95145b72324745ca7255c5e6a35058fc6",
+ "data": "/root/miniple-track-f/VariABleS_TrackF/data/italian_v1x/test.bin",
+ "data_sha256": "298bff5a3772111444b6387ec9686fda27d3198e93c5c8415e46a1393416a0e6",
+ "sequences": 2441,
+ "sequence_length": 2048,
+ "tokens_scored": 4999168,
+ "ce": 1.9992167264015546,
+ "ce_se": 0.00691812002582743,
+ "perplexity": 7.3832707124369605,
+ "bits_per_byte": 1.0496362631003726,
+ "device": "cuda",
+ "dtype": "torch.bfloat16",
+ "torch_version": "2.8.0+cu128"
+}

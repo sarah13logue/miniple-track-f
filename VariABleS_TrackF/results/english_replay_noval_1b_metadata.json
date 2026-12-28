@@ -1,0 +1,74 @@
+{
+ "task": 28,
+ "rule": "drop documents that are an exact copy of a validation document or share a 50-token run with one; keep order and <|bos|> packing",
+ "ngram": 50,
+ "bos": 32759,
+ "val": {
+  "file": "miniple-challenge_original/baselines/validation/val_l2.bin",
+  "bytes": 10000002,
+  "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+  "matches_manifest": true
+ },
+ "files": [
+  {
+   "source": {
+    "file": "miniple-challenge_original/data/ultrafineweb_3b/decay_l2.bin",
+    "bytes": 1802000002,
+    "sha256": "138786abc20a07f3e162b815ac71029fe65dbfd07cec06ea013499b0323fe007",
+    "matches_manifest": true
+   },
+   "source_tokens_used": 102747186,
+   "tokens_requested": 100100000,
+   "dropped_exact_documents": 160,
+   "dropped_exact_tokens": 50789,
+   "dropped_near_documents": 950,
+   "dropped_near_tokens": 2595094,
+   "output": {
+    "file": "VariABleS_TrackF/data/english_replay_noval_1b/decay_l2_noval.bin",
+    "bytes": 200200386,
+    "sha256": "1f46a135037aab566b33eaef028d8a101fb50e912678452c72f293dd74a2cad5"
+   },
+   "output_tokens": 100100193
+  },
+  {
+   "source": {
+    "file": "miniple-challenge_original/data/ultrafineweb_3b/decay_l3_qa.bin",
+    "bytes": 602000002,
+    "sha256": "1c50faaeecd7f1b4dfbe3633c2482328336eab3125944c5cfde99382252f5b4c",
+    "matches_manifest": true
+   },
+   "source_tokens_used": 50225264,
+   "tokens_requested": 50100000,
+   "dropped_exact_documents": 0,
+   "dropped_exact_tokens": 0,
+   "dropped_near_documents": 147,
+   "dropped_near_tokens": 124645,
+   "output": {
+    "file": "VariABleS_TrackF/data/english_replay_noval_1b/decay_l3_qa_noval.bin",
+    "bytes": 100200944,
+    "sha256": "f9f859ee253a75524bebd8f2e9d6b3fc3efd15ec56a1e19617cfad9a9c25668c"
+   },
+   "output_tokens": 50100472
+  },
+  {
+   "source": {
+    "file": "miniple-challenge_original/data/ultrafineweb_3b/decay_l3_style.bin",
+    "bytes": 602000002,
+    "sha256": "4781f76e372668310009b5f67578fb6393856212ac2853c3bf6554df4cd510de",
+    "matches_manifest": true
+   },
+   "source_tokens_used": 50101929,
+   "tokens_requested": 50100000,
+   "dropped_exact_documents": 0,
+   "dropped_exact_tokens": 0,
+   "dropped_near_documents": 3,
+   "dropped_near_tokens": 1549,
+   "output": {
+    "file": "VariABleS_TrackF/data/english_replay_noval_1b/decay_l3_style_noval.bin",
+    "bytes": 100200754,
+    "sha256": "8faa11f953dcde268ed09dfff572239371b07baf36302f140bfae6e1db1e72c3"
+   },
+   "output_tokens": 50100377
+  }
+ ]
+}

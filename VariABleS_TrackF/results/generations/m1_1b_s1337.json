@@ -1,0 +1,56 @@
+[
+ {
+  "id": "it_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Roma \\u00e8 la capitale d'Italia ed \\u00e8 famosa in tutto il mondo per\",\n  \"continuations\": [\n    \" la sua spettacolare architettura dalla storia millenaria, che dalla sua fondazione nel 1100, per una svolta di passo, ha portato questo capoluogo a diventare una citt\\u00e0 cosmopolita che si trova nella regione di Puglia e la provincia di Roma.\\nCon la sua famosa Cattedrale di S. Pietro di S. Maria in Cattedrale di San Giovanni in Laterano, la citt\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.3145516380027402,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 406.92841662736765,\n  \"tokens_per_second_per_sequence\": 406.92841662736765\n}\n",
+  "stderr": "', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4\n  triton_mm_126 0.0604 ms 98.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4\n  triton_mm_129 0.0604 ms 98.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4\n  triton_mm_131 0.0604 ms 98.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8\n  triton_mm_120 0.0605 ms 98.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8\n  triton_mm_124 0.0613 ms 96.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4\n  triton_mm_127 0.0613 ms 96.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8\n  triton_mm_122 0.0614 ms 96.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4\nSingleProcess AUTOTUNE benchmarking takes 0.6921 seconds and 0.0002 seconds precompiling for 20 choices\n"
+ },
+ {
+  "id": "it_recipe",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Per preparare una buona carbonara servono pochi ingredienti:\",\n  \"continuations\": [\n    \" due fette di pane raffermo, 3 zucchine, 1 spicchio d\\u2019aglio, 5 g di grana grattugiato, sale e pepe. Per preparare la pellicina di pomodoro, in un pentolino, fate soffriggere 4 cucchiai di olio d\\u2019oliva, 2 cucchiaini di sale e pepe. Scolate la pellicina e fate cuocere per due minuti. Scolare le patate, sciacquarle s\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.501524603983853,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 255.22177572791836,\n  \"tokens_per_second_per_sequence\": 255.22177572791836\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_news",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Ieri sera, nel centro di Milano, centinaia di persone si sono riunite per\",\n  \"continuations\": [\n    \" commemorare i 100 anni dell\\u2019Europa. A dirlo sono stati i sindaci di Matera, Nola e Perugia e gli avvocati di Milano. \\u00abNon si possono fare finta di nulla\\u00bb ha detto una delegazione, \\u00abma bisogna avere rispetto, con attenzione, degli altri. Non siamo stati vittima di nessuna politica europea\\u00bb. La cerimonia si \\u00e8 svolta nel pomerigg\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5869624289916828,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 218.07187935330992,\n  \"tokens_per_second_per_sequence\": 218.07187935330992\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"C'era una volta, in un piccolo paese di montagna, una vecchia donna che\",\n  \"continuations\": [\n    \" portava un libro e una borsa in giro a leggere, un libro in una borsa, nell'abbigliamento. Si chiamava Laura Lattanzio.\\nLaura in quel momento era alta 1 metro e l'aveva chiamata \\\"Sandra\\\", perch\\u00e9 la mamma la chiamava \\u201csandra\\u201d, e una volta che la sua vita era passata per le mura della sua casa, era passata a leggere un libro con una borsa\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5496931909874547,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 232.8571685053331,\n  \"tokens_per_second_per_sequence\": 232.8571685053331\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_science",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"L'acqua bolle a cento gradi al livello del mare perch\\u00e9\",\n  \"continuations\": [\n    \" sulla superficie del mare si forma una goccia di sale che, se non correttamente gestita, sfugge alla regolazione degli scambiatori di calore. Eppure questo fenomeno \\u00e8 stato descritto da molte persone e anche da alcuni scienziati in tutto il mondo. Per esempio nel giappone c'\\u00e8 chi dice che l'acqua bolle per il fatto che \\u00e8 stata raccolta per\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.4829835270065814,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 265.019390605957,\n  \"tokens_per_second_per_sequence\": 265.019390605957\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_fact",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Rome is the capital of Italy and is famous all over the world for\",\n  \"continuations\": [\n    \" its industrial industrias, art and food. Roma is also very famous for the food industry and for its food and wine. Roma is one of the most important cities in the world for food and wine industry. Roma is one of the most important cities in the world for its industrial industrias, art and food.\\nRoma is a capital of Italy for its industrial industrias, art and food. Roma is one of the most important cities in the world for its industrial industrias, art and food. Roma is one of the most important cities in the world for its industrial industrias,\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5278970210056286,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 242.4715330959127,\n  \"tokens_per_second_per_sequence\": 242.4715330959127\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_story",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"Once upon a time, in a small mountain village, an old woman who\",\n  \"continuations\": [\n    \"avigates her the mountain with a soft and quiet heart\\nSono andata con un amico a scuola a scoprire l\\u2019ultima scuola, quella pi\\u00f9 grande, ma lui c\\u2019\\u00e8 rimasto sorpreso: \\u201cQuest\\u2019anno siamo a 40 anni\\u201d. S\\u00ec, lo sono io e il resto del mondo, ma siamo ancora quasi a 40. Ogni anno per\\u00f2 le classi sono divise, quindi non escon\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.5182547029980924,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 246.98280451585433,\n  \"tokens_per_second_per_sequence\": 246.98280451585433\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "en_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"The most important discovery was\",\n  \"continuations\": [\n    \" made on the date of 1982, the 100th of the 2.500 years of the 2.500 years. The same 2.500 years are also used to show the most important discovery of the second millennium. The 2.500 year old data has been associated with a very important event of the 2.500 years and that it could have been the last of the 2.500 years. So, the 2.500 years are associated with a very important event of the 2.500 years and it could have been the last of\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.523381220002193,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 244.5636089110413,\n  \"tokens_per_second_per_sequence\": 244.5636089110413\n}\n",
+  "stderr": ""
+ },
+ {
+  "id": "it_course",
+  "returncode": 0,
+  "stdout": "{\n  \"prompt\": \"La scoperta pi\\u00f9 importante fu\",\n  \"continuations\": [\n    \" data a un gruppo di scienziati e ricercatori britannici che scoprirono che le sostanze chimiche contenute nello stesso gruppo di batteri di origine animale, i batteri Killer, erano le stesse che venivano utilizzate nella medicina occidentale nella sua forma vegetale. La scoperta ha avuto un effetto decisivo nel campo della ricerca scientifica: gli studi sulle sost\"\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"top_k\": 20,\n  \"seconds_including_prefill\": 0.4993399539962411,\n  \"computed_tokens\": 128,\n  \"total_tokens_per_second\": 256.33839026020246,\n  \"tokens_per_second_per_sequence\": 256.33839026020246\n}\n",
+  "stderr": ""
+ }
+]

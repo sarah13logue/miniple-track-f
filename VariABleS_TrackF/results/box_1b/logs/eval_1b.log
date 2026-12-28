@@ -1,0 +1,12 @@
+2026-12-28T19:45:04Z 4 evaluation of the 1B models: m1_1b_s1337 m2_1b_s1337
+test.bin sha256 OK 298bff5a3772
+2026-12-28T19:50:22Z CE m1_1b_s1337: Italian test 1.9569 | English all 4.0494 | English 128 course 4.0334
+2026-12-28T19:55:08Z CE m2_1b_s1337: Italian test 1.9992 | English all 3.0599 | English 128 course 3.0412
+2026-12-28T19:55:11Z CE DONE (results/ce, results/runs, results/box_1b/final_sha256.txt)
+2026-12-28T19:56:01Z English evaluator smoke test OK
+2026-12-28T19:56:28Z Italian evaluator smoke test FAILED
+2026-12-28T20:00:36Z Italian benchmarks m1_1b_s1337 failed
+2026-12-28T20:07:34Z evaluations m1_1b_s1337 finished
+2026-12-28T20:11:49Z Italian benchmarks m2_1b_s1337 failed
+2026-12-28T20:15:58Z evaluations m2_1b_s1337 finished
+2026-12-28T20:15:58Z EVAL 1B DONE

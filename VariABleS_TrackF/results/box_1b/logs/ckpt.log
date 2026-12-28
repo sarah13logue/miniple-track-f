@@ -1,0 +1,25 @@
+Downloading 50b checkpoint (1.41 GB)
+  5%
+  10%
+  14%
+  19%
+  24%
+  29%
+  33%
+  38%
+  43%
+  48%
+  52%
+  57%
+  62%
+  67%
+  72%
+  76%
+  81%
+  86%
+  91%
+  95%
+Downloaded and verified: /root/miniple-track-f/miniple-challenge_original/baselines/50b/final_l3_mix.pt
+PASS: baselines/validation/manifest.json (3 files)
+PASS: baselines/manifest.json (1 files)
+ckpt exit 0

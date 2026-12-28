@@ -1,0 +1,31 @@
+2026-12-28T14:02:31Z 0 waiting for setup and snapshots
+2026-12-28T14:13:01Z STOPPED: Italian build failed or hashes differ (see /root/logs/italian.log)
+2026-12-28T14:25:46Z 0 waiting for setup and snapshots
+m1_s1337.pt: OK
+m2_s1337.pt: OK
+2026-12-28T14:27:46Z 1 environment record and eval_ce check on M0
+eval_ce M0 English 128: 2.799484864808619
+2026-12-28T14:27:56Z 2 M1 1B (branch at update 2289)
+2026-12-28T17:07:38Z M1 1B done: {"time_unix": 1798477655.5183754, "event": "complete", "step": 6103, "tokens": 999915520, "italian_tokens": 999915520, "english_tokens": 0, "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m1_1b_s1337/final.pt", "checkpoint_sha256": "39ddd8a584c86f9da8c9de4483de1a29c164632d0213d850271a6e56
+2026-12-28T17:07:38Z 3 M2 1B (branch at update 2289)
+2026-12-28T19:44:34Z M2 1B done: {"time_unix": 1798487068.00604, "event": "complete", "step": 6103, "tokens": 999915520, "italian_tokens": 799948800, "english_tokens": 199966720, "checkpoint": "/root/miniple-track-f/VariABleS_TrackF/runs/m2_1b_s1337/final.pt", "checkpoint_sha256": "4f0ba482208c1eeaaa28f38e9c43bbc95145b72324745ca725
+2026-12-28T19:44:34Z RUNS DONE
+2026-12-28T19:45:04Z 4 evaluation of the 1B models: m1_1b_s1337 m2_1b_s1337
+2026-12-28T19:50:22Z CE m1_1b_s1337: Italian test 1.9569 | English all 4.0494 | English 128 course 4.0334
+2026-12-28T19:55:08Z CE m2_1b_s1337: Italian test 1.9992 | English all 3.0599 | English 128 course 3.0412
+2026-12-28T19:55:11Z CE DONE (results/ce, results/runs, results/box_1b/final_sha256.txt)
+2026-12-28T19:56:01Z English evaluator smoke test OK
+2026-12-28T19:56:28Z Italian evaluator smoke test FAILED
+2026-12-28T20:00:36Z Italian benchmarks m1_1b_s1337 failed
+2026-12-28T20:07:34Z evaluations m1_1b_s1337 finished
+2026-12-28T20:11:49Z Italian benchmarks m2_1b_s1337 failed
+2026-12-28T20:15:58Z evaluations m2_1b_s1337 finished
+2026-12-28T20:15:58Z EVAL 1B DONE
+2026-12-28T21:15:32Z Italian benchmarks (no HellaSwag) m1_1b_s1337 OK
+HellaSwag 10038db check: 9998 9998 {'acc,none': 0.29415883176635327, 'acc_norm,none': 0.3164632926585317} {'acc,none': 0.29415883176635327, 'acc_norm,none': 0.3163632726545309}
+2026-12-28T21:17:12Z HellaSwag 10038db reproduces 11 Dec exactly
+2026-12-28T21:17:29Z Italian benchmarks (no HellaSwag) m2_1b_s1337 OK
+2026-12-28T21:17:29Z ITALIAN NO-HELLASWAG DONE
+2026-12-28T21:19:44Z HellaSwag m1_1b_s1337 OK
+2026-12-28T21:22:16Z HellaSwag m2_1b_s1337 OK
+2026-12-28T21:22:16Z HELLASWAG DONE

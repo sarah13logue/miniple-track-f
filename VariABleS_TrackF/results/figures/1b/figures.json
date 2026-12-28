@@ -1,0 +1,64 @@
+{
+ "script": "VariABleS_TrackF/src/plot_runs.py",
+ "metric": "ce",
+ "inputs": [
+  {
+   "label": "M1 500M",
+   "metrics_file": "VariABleS_TrackF/results/runs/m1_s1337/metrics.jsonl",
+   "sha256": "a1f938b93f137dcf0ca63628207f2cd735aa50ce7ecc20b4012295ef944adaee",
+   "complete": true,
+   "evaluations": 67
+  },
+  {
+   "label": "M1 1B",
+   "metrics_file": "VariABleS_TrackF/results/runs/m1_1b_s1337/metrics.jsonl",
+   "sha256": "f76f639383de8ba40beb60c388dff404d0c8c6e1a3a4779db38b3a1af8d29099",
+   "complete": true,
+   "evaluations": 83
+  },
+  {
+   "label": "M2 500M",
+   "metrics_file": "VariABleS_TrackF/results/runs/m2_s1337/metrics.jsonl",
+   "sha256": "41e9f63043f54205b95c94226624c142bc9a66eaf7be30f6f9969f036a13103a",
+   "complete": true,
+   "evaluations": 67
+  },
+  {
+   "label": "M2 1B",
+   "metrics_file": "VariABleS_TrackF/results/runs/m2_1b_s1337/metrics.jsonl",
+   "sha256": "82c786f41c6a5a63522ecf3a60ed15c62f2badbe5e641717c7427962fa631c99",
+   "complete": true,
+   "evaluations": 83
+  }
+ ],
+ "figures": {
+  "F1_P3_tradeoff": {
+   "files": [
+    "F1_P3_tradeoff.png",
+    "F1_P3_tradeoff.svg"
+   ],
+   "data": [
+    "eval_points.csv"
+   ]
+  },
+  "F2_P1_P2_learning_curves": {
+   "files": [
+    "F2_P1_P2_learning_curves.png",
+    "F2_P1_P2_learning_curves.svg"
+   ],
+   "data": [
+    "eval_points.csv",
+    "arm_means.csv"
+   ]
+  },
+  "F3_P4_training_loss_by_language": {
+   "files": [
+    "F3_P4_training_loss_by_language.png",
+    "F3_P4_training_loss_by_language.svg"
+   ],
+   "data": [
+    "train_points.csv"
+   ]
+  }
+ }
+}

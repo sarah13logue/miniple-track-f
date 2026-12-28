@@ -1,0 +1,332 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Overwriting default num_fewshot of itabench_piqa_it-it from None to 0
+Overwriting default num_fewshot of evalita-mp_faq_prompt-1 from None to 0
+Overwriting default num_fewshot of evalita-mp_faq_prompt-2 from None to 0
+Overwriting default num_fewshot of evalita-mp_faq_prompt-5 from None to 0
+Overwriting default num_fewshot of evalita-mp_faq_prompt-6 from None to 0
+  0%|          | 0/2999 [00:00<?, ?it/s]  2%|▏         | 69/2999 [00:00<00:04, 682.73it/s]  5%|▍         | 138/2999 [00:00<00:04, 592.33it/s]  7%|▋         | 199/2999 [00:00<00:04, 598.96it/s]  9%|▉         | 273/2999 [00:00<00:04, 651.55it/s] 11%|█▏        | 341/2999 [00:00<00:04, 660.19it/s] 14%|█▎        | 408/2999 [00:00<00:03, 649.47it/s] 16%|█▌        | 482/2999 [00:00<00:03, 677.90it/s] 18%|█▊        | 551/2999 [00:00<00:03, 643.14it/s] 21%|██        | 633/2999 [00:00<00:03, 694.96it/s] 23%|██▎       | 704/2999 [00:01<00:03, 691.30it/s] 26%|██▋       | 790/2999 [00:01<00:02, 738.78it/s] 29%|██▉       | 865/2999 [00:01<00:02, 737.48it/s] 31%|███▏      | 940/2999 [00:01<00:02, 712.04it/s] 34%|███▎      | 1012/2999 [00:01<00:02, 685.99it/s] 36%|███▌      | 1081/2999 [00:01<00:02, 665.65it/s] 38%|███▊      | 1150/2999 [00:01<00:02, 671.18it/s] 41%|████      | 1218/2999 [00:01<00:02, 648.56it/s] 43%|████▎     | 1288/2999 [00:01<00:02, 662.44it/s] 45%|████▌     | 1355/2999 [00:02<00:02, 649.97it/s] 47%|████▋     | 1421/2999 [00:02<00:02, 638.62it/s] 50%|████▉     | 1486/2999 [00:02<00:02, 629.92it/s] 52%|█████▏    | 1550/2999 [00:02<00:02, 626.52it/s] 54%|█████▍    | 1613/2999 [00:02<00:02, 605.55it/s] 56%|█████▌    | 1674/2999 [00:02<00:02, 593.36it/s] 58%|█████▊    | 1744/2999 [00:02<00:02, 622.22it/s] 60%|██████    | 1807/2999 [00:02<00:01, 611.70it/s] 63%|██████▎   | 1876/2999 [00:02<00:01, 633.69it/s] 65%|██████▌   | 1956/2999 [00:02<00:01, 674.55it/s] 68%|██████▊   | 2034/2999 [00:03<00:01, 703.48it/s] 70%|███████   | 2105/2999 [00:03<00:01, 675.01it/s] 72%|███████▏  | 2173/2999 [00:03<00:01, 637.19it/s] 75%|███████▌  | 2254/2999 [00:03<00:01, 681.57it/s] 78%|███████▊  | 2332/2999 [00:03<00:00, 707.45it/s] 80%|████████  | 2404/2999 [00:03<00:00, 688.19it/s] 82%|████████▏ | 2474/2999 [00:03<00:00, 671.44it/s] 85%|████████▍ | 2542/2999 [00:03<00:00, 632.49it/s] 87%|████████▋ | 2609/2999 [00:03<00:00, 642.53it/s] 89%|████████▉ | 2682/2999 [00:04<00:00, 666.08it/s] 92%|█████████▏| 2756/2999 [00:04<00:00, 686.72it/s] 94%|█████████▍| 2826/2999 [00:04<00:00, 648.08it/s] 96%|█████████▋| 2892/2999 [00:04<00:00, 619.06it/s] 99%|█████████▊| 2955/2999 [00:04<00:00, 589.40it/s]100%|██████████| 2999/2999 [00:04<00:00, 652.15it/s]
+  0%|          | 0/1713 [00:00<?, ?it/s]100%|██████████| 1713/1713 [00:00<00:00, 88721.48it/s]
+  0%|          | 0/401 [00:00<?, ?it/s]  6%|▌         | 24/401 [00:00<00:01, 236.22it/s] 13%|█▎        | 53/401 [00:00<00:01, 263.65it/s] 20%|█▉        | 80/401 [00:00<00:01, 255.48it/s] 28%|██▊       | 112/401 [00:00<00:01, 279.66it/s] 35%|███▌      | 141/401 [00:00<00:00, 274.36it/s] 42%|████▏     | 169/401 [00:00<00:00, 256.33it/s] 49%|████▊     | 195/401 [00:00<00:00, 256.46it/s] 55%|█████▌    | 221/401 [00:00<00:00, 250.23it/s] 62%|██████▏   | 247/401 [00:00<00:00, 249.45it/s] 68%|██████▊   | 274/401 [00:01<00:00, 254.16it/s] 77%|███████▋  | 309/401 [00:01<00:00, 279.56it/s] 84%|████████▍ | 338/401 [00:01<00:00, 252.09it/s] 92%|█████████▏| 368/401 [00:01<00:00, 263.73it/s] 99%|█████████▉| 396/401 [00:01<00:00, 266.72it/s]100%|██████████| 401/401 [00:01<00:00, 262.54it/s]
+  0%|          | 0/401 [00:00<?, ?it/s]  6%|▌         | 23/401 [00:00<00:01, 219.20it/s] 13%|█▎        | 53/401 [00:00<00:01, 264.05it/s] 20%|██        | 81/401 [00:00<00:01, 270.35it/s] 28%|██▊       | 111/401 [00:00<00:01, 278.63it/s] 36%|███▌      | 143/401 [00:00<00:00, 286.09it/s] 43%|████▎     | 172/401 [00:00<00:00, 281.04it/s] 50%|█████     | 202/401 [00:00<00:00, 286.08it/s] 58%|█████▊    | 231/401 [00:00<00:00, 283.60it/s] 66%|██████▌   | 264/401 [00:00<00:00, 295.89it/s] 73%|███████▎  | 294/401 [00:01<00:00, 289.79it/s] 81%|████████  | 324/401 [00:01<00:00, 280.02it/s] 89%|████████▊ | 355/401 [00:01<00:00, 287.51it/s] 96%|█████████▌| 385/401 [00:01<00:00, 289.33it/s]100%|██████████| 401/401 [00:01<00:00, 280.14it/s]
+  0%|          | 0/401 [00:00<?, ?it/s]  7%|▋         | 28/401 [00:00<00:01, 279.72it/s] 14%|█▍        | 56/401 [00:00<00:01, 271.15it/s] 21%|██        | 84/401 [00:00<00:01, 274.65it/s] 28%|██▊       | 112/401 [00:00<00:01, 275.95it/s] 35%|███▍      | 140/401 [00:00<00:01, 260.99it/s] 42%|████▏     | 167/401 [00:00<00:00, 261.07it/s] 50%|████▉     | 199/401 [00:00<00:00, 277.46it/s] 57%|█████▋    | 228/401 [00:00<00:00, 279.32it/s] 64%|██████▍   | 257/401 [00:00<00:00, 273.67it/s] 72%|███████▏  | 287/401 [00:01<00:00, 279.51it/s] 79%|███████▉  | 316/401 [00:01<00:00, 276.31it/s] 87%|████████▋ | 347/401 [00:01<00:00, 283.95it/s] 95%|█████████▌| 381/401 [00:01<00:00, 299.82it/s]100%|██████████| 401/401 [00:01<00:00, 283.10it/s]
+  0%|          | 0/401 [00:00<?, ?it/s]  8%|▊         | 31/401 [00:00<00:01, 304.22it/s] 15%|█▌        | 62/401 [00:00<00:01, 275.63it/s] 23%|██▎       | 91/401 [00:00<00:01, 280.80it/s] 30%|██▉       | 120/401 [00:00<00:01, 268.76it/s] 38%|███▊      | 152/401 [00:00<00:00, 282.19it/s] 46%|████▋     | 186/401 [00:00<00:00, 299.90it/s] 55%|█████▍    | 220/401 [00:00<00:00, 309.58it/s] 63%|██████▎   | 252/401 [00:00<00:00, 295.19it/s] 70%|███████   | 282/401 [00:00<00:00, 295.45it/s] 78%|███████▊  | 312/401 [00:01<00:00, 284.13it/s] 85%|████████▌ | 341/401 [00:01<00:00, 271.45it/s] 93%|█████████▎| 372/401 [00:01<00:00, 281.86it/s]100%|██████████| 401/401 [00:01<00:00, 287.86it/s]
+Tokenizing inputs:   0%|          | 0/15840 [00:00<?, ?it/s]Tokenizing inputs:   6%|▌         | 944/15840 [00:00<00:01, 9421.95it/s]Tokenizing inputs:  13%|█▎        | 2000/15840 [00:00<00:01, 10088.37it/s]Tokenizing inputs:  19%|█▉        | 3009/15840 [00:00<00:01, 9901.74it/s] Tokenizing inputs:  26%|██▌       | 4111/15840 [00:00<00:01, 10337.13it/s]Tokenizing inputs:  32%|███▏      | 5146/15840 [00:00<00:01, 10130.51it/s]Tokenizing inputs:  39%|███▉      | 6161/15840 [00:00<00:00, 10065.41it/s]Tokenizing inputs:  45%|████▌     | 7169/15840 [00:00<00:00, 9006.01it/s] Tokenizing inputs:  51%|█████     | 8088/15840 [00:00<00:00, 8550.36it/s]Tokenizing inputs:  57%|█████▋    | 8958/15840 [00:01<00:00, 7897.00it/s]Tokenizing inputs:  62%|██████▏   | 9763/15840 [00:01<00:00, 6548.14it/s]Tokenizing inputs:  66%|██████▌   | 10459/15840 [00:01<00:01, 4515.29it/s]Tokenizing inputs:  70%|██████▉   | 11014/15840 [00:01<00:01, 3905.97it/s]Tokenizing inputs:  72%|███████▏  | 11481/15840 [00:01<00:01, 3608.00it/s]Tokenizing inputs:  75%|███████▌  | 11892/15840 [00:02<00:01, 3146.73it/s]Tokenizing inputs:  77%|███████▋  | 12243/15840 [00:02<00:01, 2839.39it/s]Tokenizing inputs:  79%|███████▉  | 12551/15840 [00:02<00:01, 2644.50it/s]Tokenizing inputs:  81%|████████  | 12829/15840 [00:02<00:01, 2539.76it/s]Tokenizing inputs:  83%|████████▎ | 13090/15840 [00:02<00:01, 2468.72it/s]Tokenizing inputs:  84%|████████▍ | 13373/15840 [00:02<00:00, 2546.84it/s]Tokenizing inputs:  86%|████████▌ | 13632/15840 [00:02<00:00, 2365.11it/s]Tokenizing inputs:  88%|████████▊ | 13884/15840 [00:02<00:00, 2399.59it/s]Tokenizing inputs:  89%|████████▉ | 14127/15840 [00:03<00:00, 2406.92it/s]Tokenizing inputs:  91%|█████████ | 14398/15840 [00:03<00:00, 2488.41it/s]Tokenizing inputs:  92%|█████████▏| 14650/15840 [00:03<00:00, 2476.08it/s]Tokenizing inputs:  94%|█████████▍| 14900/15840 [00:03<00:00, 2367.91it/s]Tokenizing inputs:  96%|█████████▌| 15139/15840 [00:03<00:00, 2170.69it/s]Tokenizing inputs:  97%|█████████▋| 15360/15840 [00:03<00:00, 2137.25it/s]Tokenizing inputs:  98%|█████████▊| 15576/15840 [00:03<00:00, 1918.38it/s]Tokenizing inputs: 100%|█████████▉| 15773/15840 [00:03<00:00, 1863.69it/s]Tokenizing inputs: 100%|██████████| 15840/15840 [00:03<00:00, 4063.34it/s]
+Scoring choices:   0%|          | 0/990 [00:00<?, ?it/s]Scoring choices:   0%|          | 1/990 [00:00<11:05,  1.49it/s]Scoring choices:   0%|          | 2/990 [00:00<06:33,  2.51it/s]Scoring choices:   0%|          | 3/990 [00:01<04:46,  3.44it/s]Scoring choices:   0%|          | 4/990 [00:01<03:55,  4.20it/s]Scoring choices:   1%|          | 5/990 [00:01<03:19,  4.93it/s]Scoring choices:   1%|          | 6/990 [00:01<02:57,  5.53it/s]Scoring choices:   1%|          | 7/990 [00:01<02:42,  6.07it/s]Scoring choices:   1%|          | 8/990 [00:01<02:23,  6.85it/s]Scoring choices:   1%|          | 9/990 [00:01<02:10,  7.52it/s]Scoring choices:   1%|          | 10/990 [00:01<02:01,  8.09it/s]Scoring choices:   1%|          | 12/990 [00:02<01:49,  8.94it/s]Scoring choices:   1%|▏         | 14/990 [00:02<01:43,  9.47it/s]Scoring choices:   2%|▏         | 16/990 [00:02<01:37,  9.99it/s]Scoring choices:   2%|▏         | 18/990 [00:02<01:33, 10.36it/s]Scoring choices:   2%|▏         | 20/990 [00:02<01:31, 10.62it/s]Scoring choices:   2%|▏         | 22/990 [00:03<01:27, 11.03it/s]Scoring choices:   2%|▏         | 24/990 [00:03<01:25, 11.35it/s]Scoring choices:   3%|▎         | 26/990 [00:03<01:22, 11.62it/s]Scoring choices:   3%|▎         | 28/990 [00:03<01:20, 12.01it/s]Scoring choices:   3%|▎         | 30/990 [00:03<01:18, 12.29it/s]Scoring choices:   3%|▎         | 32/990 [00:03<01:16, 12.56it/s]Scoring choices:   3%|▎         | 34/990 [00:03<01:14, 12.86it/s]Scoring choices:   4%|▎         | 36/990 [00:04<01:12, 13.17it/s]Scoring choices:   4%|▍         | 38/990 [00:04<01:11, 13.38it/s]Scoring choices:   4%|▍         | 40/990 [00:04<01:10, 13.52it/s]Scoring choices:   4%|▍         | 42/990 [00:04<01:09, 13.60it/s]Scoring choices:   4%|▍         | 44/990 [00:04<01:09, 13.65it/s]Scoring choices:   5%|▍         | 46/990 [00:04<01:07, 14.00it/s]Scoring choices:   5%|▍         | 48/990 [00:04<01:06, 14.14it/s]Scoring choices:   5%|▌         | 50/990 [00:05<01:05, 14.38it/s]Scoring choices:   5%|▌         | 52/990 [00:05<01:04, 14.53it/s]Scoring choices:   5%|▌         | 54/990 [00:05<01:04, 14.43it/s]Scoring choices:   6%|▌         | 56/990 [00:05<01:04, 14.58it/s]Scoring choices:   6%|▌         | 58/990 [00:05<01:02, 14.80it/s]Scoring choices:   6%|▌         | 60/990 [00:05<01:02, 14.96it/s]Scoring choices:   6%|▋         | 62/990 [00:05<01:01, 15.06it/s]Scoring choices:   6%|▋         | 64/990 [00:06<01:00, 15.19it/s]Scoring choices:   7%|▋         | 66/990 [00:06<01:00, 15.31it/s]Scoring choices:   7%|▋         | 68/990 [00:06<00:59, 15.42it/s]Scoring choices:   7%|▋         | 70/990 [00:06<00:59, 15.52it/s]Scoring choices:   7%|▋         | 72/990 [00:06<00:58, 15.65it/s]Scoring choices:   7%|▋         | 74/990 [00:06<00:58, 15.70it/s]Scoring choices:   8%|▊         | 76/990 [00:06<00:58, 15.63it/s]Scoring choices:   8%|▊         | 78/990 [00:06<00:57, 15.85it/s]Scoring choices:   8%|▊         | 80/990 [00:07<00:56, 16.11it/s]Scoring choices:   8%|▊         | 82/990 [00:07<00:55, 16.32it/s]Scoring choices:   8%|▊         | 84/990 [00:07<00:54, 16.48it/s]Scoring choices:   9%|▊         | 86/990 [00:07<00:56, 16.02it/s]Scoring choices:   9%|▉         | 88/990 [00:07<00:55, 16.11it/s]Scoring choices:   9%|▉         | 90/990 [00:07<00:55, 16.16it/s]Scoring choices:   9%|▉         | 92/990 [00:07<00:55, 16.30it/s]Scoring choices:   9%|▉         | 94/990 [00:07<00:54, 16.40it/s]Scoring choices:  10%|▉         | 96/990 [00:07<00:53, 16.81it/s]Scoring choices:  10%|▉         | 98/990 [00:08<00:52, 16.93it/s]Scoring choices:  10%|█         | 100/990 [00:08<00:52, 16.84it/s]Scoring choices:  10%|█         | 102/990 [00:08<00:52, 17.03it/s]Scoring choices:  11%|█         | 104/990 [00:08<00:51, 17.05it/s]Scoring choices:  11%|█         | 106/990 [00:08<00:51, 17.22it/s]Scoring choices:  11%|█         | 108/990 [00:08<00:50, 17.43it/s]Scoring choices:  11%|█         | 110/990 [00:08<00:51, 17.16it/s]Scoring choices:  11%|█▏        | 112/990 [00:08<00:51, 17.04it/s]Scoring choices:  12%|█▏        | 114/990 [00:09<00:51, 17.14it/s]Scoring choices:  12%|█▏        | 116/990 [00:09<00:50, 17.47it/s]Scoring choices:  12%|█▏        | 118/990 [00:09<00:49, 17.50it/s]Scoring choices:  12%|█▏        | 120/990 [00:09<00:50, 17.19it/s]Scoring choices:  12%|█▏        | 122/990 [00:09<00:50, 17.24it/s]Scoring choices:  13%|█▎        | 124/990 [00:09<00:49, 17.35it/s]Scoring choices:  13%|█▎        | 126/990 [00:09<00:49, 17.60it/s]Scoring choices:  13%|█▎        | 128/990 [00:09<00:48, 17.79it/s]Scoring choices:  13%|█▎        | 130/990 [00:09<00:47, 18.07it/s]Scoring choices:  13%|█▎        | 132/990 [00:10<00:46, 18.32it/s]Scoring choices:  14%|█▎        | 134/990 [00:10<00:47, 18.18it/s]Scoring choices:  14%|█▍        | 137/990 [00:10<00:45, 18.80it/s]Scoring choices:  14%|█▍        | 140/990 [00:10<00:44, 19.14it/s]Scoring choices:  14%|█▍        | 142/990 [00:10<00:45, 18.55it/s]Scoring choices:  15%|█▍        | 144/990 [00:10<00:45, 18.44it/s]Scoring choices:  15%|█▍        | 146/990 [00:10<00:46, 18.14it/s]Scoring choices:  15%|█▌        | 149/990 [00:10<00:44, 18.76it/s]Scoring choices:  15%|█▌        | 151/990 [00:11<00:45, 18.60it/s]Scoring choices:  16%|█▌        | 154/990 [00:11<00:43, 19.16it/s]Scoring choices:  16%|█▌        | 156/990 [00:11<00:43, 18.98it/s]Scoring choices:  16%|█▌        | 158/990 [00:11<00:44, 18.77it/s]Scoring choices:  16%|█▌        | 160/990 [00:11<00:44, 18.70it/s]Scoring choices:  16%|█▋        | 162/990 [00:11<00:43, 18.94it/s]Scoring choices:  17%|█▋        | 164/990 [00:11<00:46, 17.92it/s]Scoring choices:  17%|█▋        | 166/990 [00:11<00:47, 17.35it/s]Scoring choices:  17%|█▋        | 168/990 [00:12<00:55, 14.90it/s]Scoring choices:  17%|█▋        | 170/990 [00:12<00:52, 15.62it/s]Scoring choices:  17%|█▋        | 172/990 [00:12<00:50, 16.35it/s]Scoring choices:  18%|█▊        | 174/990 [00:12<00:47, 17.13it/s]Scoring choices:  18%|█▊        | 177/990 [00:12<00:43, 18.57it/s]Scoring choices:  18%|█▊        | 180/990 [00:12<00:41, 19.44it/s]Scoring choices:  18%|█▊        | 183/990 [00:12<00:41, 19.55it/s]Scoring choices:  19%|█▊        | 185/990 [00:12<00:41, 19.49it/s]Scoring choices:  19%|█▉        | 188/990 [00:13<00:39, 20.35it/s]Scoring choices:  19%|█▉        | 191/990 [00:13<00:37, 21.40it/s]Scoring choices:  20%|█▉        | 194/990 [00:13<00:36, 21.58it/s]Scoring choices:  20%|█▉        | 197/990 [00:13<00:38, 20.68it/s]Scoring choices:  20%|██        | 200/990 [00:13<00:38, 20.59it/s]Scoring choices:  21%|██        | 203/990 [00:13<00:39, 20.06it/s]Scoring choices:  21%|██        | 206/990 [00:13<00:38, 20.29it/s]Scoring choices:  21%|██        | 209/990 [00:14<00:37, 20.91it/s]Scoring choices:  21%|██▏       | 212/990 [00:14<00:35, 21.62it/s]Scoring choices:  22%|██▏       | 215/990 [00:14<00:34, 22.22it/s]Scoring choices:  22%|██▏       | 218/990 [00:14<00:33, 22.85it/s]Scoring choices:  22%|██▏       | 221/990 [00:14<00:32, 23.71it/s]Scoring choices:  23%|██▎       | 224/990 [00:14<00:31, 23.96it/s]Scoring choices:  23%|██▎       | 227/990 [00:14<00:33, 23.02it/s]Scoring choices:  23%|██▎       | 230/990 [00:14<00:34, 22.30it/s]Scoring choices:  24%|██▎       | 233/990 [00:15<00:34, 22.08it/s]Scoring choices:  24%|██▍       | 236/990 [00:15<00:33, 22.83it/s]Scoring choices:  24%|██▍       | 239/990 [00:15<00:32, 23.46it/s]Scoring choices:  24%|██▍       | 242/990 [00:15<00:32, 23.31it/s]Scoring choices:  25%|██▍       | 245/990 [00:15<00:31, 23.75it/s]Scoring choices:  25%|██▌       | 248/990 [00:15<00:31, 23.54it/s]Scoring choices:  25%|██▌       | 251/990 [00:15<00:31, 23.29it/s]Scoring choices:  26%|██▌       | 254/990 [00:15<00:29, 24.54it/s]Scoring choices:  26%|██▌       | 257/990 [00:16<00:29, 24.65it/s]Scoring choices:  26%|██▋       | 260/990 [00:16<00:29, 24.73it/s]Scoring choices:  27%|██▋       | 263/990 [00:16<00:29, 24.34it/s]Scoring choices:  27%|██▋       | 266/990 [00:16<00:30, 23.71it/s]Scoring choices:  27%|██▋       | 269/990 [00:16<00:29, 24.07it/s]Scoring choices:  27%|██▋       | 272/990 [00:16<00:31, 23.15it/s]Scoring choices:  28%|██▊       | 275/990 [00:16<00:31, 22.73it/s]Scoring choices:  28%|██▊       | 278/990 [00:16<00:31, 22.79it/s]Scoring choices:  28%|██▊       | 281/990 [00:17<00:30, 23.41it/s]Scoring choices:  29%|██▊       | 284/990 [00:17<00:30, 23.48it/s]Scoring choices:  29%|██▉       | 287/990 [00:17<00:31, 22.29it/s]Scoring choices:  29%|██▉       | 290/990 [00:17<00:31, 21.95it/s]Scoring choices:  30%|██▉       | 293/990 [00:17<00:31, 22.41it/s]Scoring choices:  30%|██▉       | 296/990 [00:17<00:29, 23.71it/s]Scoring choices:  30%|███       | 299/990 [00:17<00:29, 23.77it/s]Scoring choices:  31%|███       | 302/990 [00:18<00:28, 24.55it/s]Scoring choices:  31%|███       | 305/990 [00:18<00:27, 24.96it/s]Scoring choices:  31%|███       | 308/990 [00:18<00:27, 25.14it/s]Scoring choices:  31%|███▏      | 311/990 [00:18<00:28, 23.97it/s]Scoring choices:  32%|███▏      | 314/990 [00:18<00:30, 22.53it/s]Scoring choices:  32%|███▏      | 317/990 [00:18<00:28, 23.87it/s]Scoring choices:  32%|███▏      | 320/990 [00:18<00:27, 24.33it/s]Scoring choices:  33%|███▎      | 323/990 [00:18<00:29, 22.84it/s]Scoring choices:  33%|███▎      | 326/990 [00:19<00:30, 21.55it/s]Scoring choices:  33%|███▎      | 329/990 [00:19<00:32, 20.35it/s]Scoring choices:  34%|███▎      | 332/990 [00:19<00:32, 20.50it/s]Scoring choices:  34%|███▍      | 335/990 [00:19<00:30, 21.59it/s]Scoring choices:  34%|███▍      | 338/990 [00:19<00:28, 22.60it/s]Scoring choices:  34%|███▍      | 341/990 [00:19<00:28, 22.69it/s]Scoring choices:  35%|███▍      | 344/990 [00:19<00:27, 23.82it/s]Scoring choices:  35%|███▌      | 347/990 [00:19<00:26, 24.65it/s]Scoring choices:  35%|███▌      | 350/990 [00:20<00:28, 22.55it/s]Scoring choices:  36%|███▌      | 353/990 [00:20<00:27, 23.10it/s]Scoring choices:  36%|███▌      | 356/990 [00:20<00:26, 24.26it/s]Scoring choices:  36%|███▋      | 359/990 [00:20<00:26, 24.23it/s]Scoring choices:  37%|███▋      | 362/990 [00:20<00:25, 24.75it/s]Scoring choices:  37%|███▋      | 366/990 [00:20<00:24, 25.95it/s]Scoring choices:  37%|███▋      | 369/990 [00:20<00:25, 24.27it/s]Scoring choices:  38%|███▊      | 372/990 [00:20<00:24, 25.02it/s]Scoring choices:  38%|███▊      | 375/990 [00:21<00:24, 24.90it/s]Scoring choices:  38%|███▊      | 378/990 [00:21<00:23, 25.64it/s]Scoring choices:  38%|███▊      | 381/990 [00:21<00:24, 24.81it/s]Scoring choices:  39%|███▉      | 384/990 [00:21<00:24, 24.46it/s]Scoring choices:  39%|███▉      | 387/990 [00:21<00:24, 24.75it/s]Scoring choices:  39%|███▉      | 390/990 [00:21<00:24, 24.13it/s]Scoring choices:  40%|███▉      | 393/990 [00:21<00:24, 24.56it/s]Scoring choices:  40%|████      | 396/990 [00:21<00:24, 23.97it/s]Scoring choices:  40%|████      | 399/990 [00:22<00:23, 24.65it/s]Scoring choices:  41%|████      | 402/990 [00:22<00:24, 24.21it/s]Scoring choices:  41%|████      | 405/990 [00:22<00:23, 24.39it/s]Scoring choices:  41%|████      | 408/990 [00:22<00:24, 24.22it/s]Scoring choices:  42%|████▏     | 411/990 [00:22<00:25, 22.93it/s]Scoring choices:  42%|████▏     | 414/990 [00:22<00:24, 23.50it/s]Scoring choices:  42%|████▏     | 417/990 [00:22<00:25, 22.44it/s]Scoring choices:  42%|████▏     | 420/990 [00:23<00:25, 22.06it/s]Scoring choices:  43%|████▎     | 423/990 [00:23<00:26, 21.62it/s]Scoring choices:  43%|████▎     | 426/990 [00:23<00:25, 22.27it/s]Scoring choices:  43%|████▎     | 429/990 [00:23<00:25, 22.29it/s]Scoring choices:  44%|████▎     | 432/990 [00:23<00:26, 20.91it/s]Scoring choices:  44%|████▍     | 435/990 [00:23<00:24, 22.27it/s]Scoring choices:  44%|████▍     | 438/990 [00:23<00:25, 21.91it/s]Scoring choices:  45%|████▍     | 441/990 [00:23<00:23, 22.89it/s]Scoring choices:  45%|████▍     | 444/990 [00:24<00:22, 23.90it/s]Scoring choices:  45%|████▌     | 447/990 [00:24<00:22, 24.56it/s]Scoring choices:  45%|████▌     | 450/990 [00:24<00:22, 24.45it/s]Scoring choices:  46%|████▌     | 453/990 [00:24<00:21, 24.70it/s]Scoring choices:  46%|████▌     | 456/990 [00:24<00:25, 20.54it/s]Scoring choices:  46%|████▋     | 459/990 [00:24<00:25, 20.92it/s]Scoring choices:  47%|████▋     | 462/990 [00:24<00:23, 22.34it/s]Scoring choices:  47%|████▋     | 465/990 [00:25<00:22, 23.00it/s]Scoring choices:  47%|████▋     | 468/990 [00:25<00:22, 23.36it/s]Scoring choices:  48%|████▊     | 471/990 [00:25<00:22, 23.42it/s]Scoring choices:  48%|████▊     | 474/990 [00:25<00:21, 23.80it/s]Scoring choices:  48%|████▊     | 477/990 [00:25<00:21, 24.42it/s]Scoring choices:  48%|████▊     | 480/990 [00:25<00:21, 23.68it/s]Scoring choices:  49%|████▉     | 483/990 [00:25<00:20, 24.45it/s]Scoring choices:  49%|████▉     | 486/990 [00:25<00:20, 24.75it/s]Scoring choices:  49%|████▉     | 489/990 [00:25<00:19, 25.39it/s]Scoring choices:  50%|████▉     | 492/990 [00:26<00:19, 25.26it/s]Scoring choices:  50%|█████     | 495/990 [00:26<00:20, 24.41it/s]Scoring choices:  50%|█████     | 498/990 [00:26<00:19, 25.13it/s]Scoring choices:  51%|█████     | 502/990 [00:26<00:18, 26.37it/s]Scoring choices:  51%|█████     | 505/990 [00:26<00:18, 26.09it/s]Scoring choices:  51%|█████▏    | 508/990 [00:26<00:18, 25.49it/s]Scoring choices:  52%|█████▏    | 511/990 [00:26<00:19, 25.09it/s]Scoring choices:  52%|█████▏    | 514/990 [00:26<00:19, 24.58it/s]Scoring choices:  52%|█████▏    | 517/990 [00:27<00:19, 24.34it/s]Scoring choices:  53%|█████▎    | 520/990 [00:27<00:20, 23.31it/s]Scoring choices:  53%|█████▎    | 523/990 [00:27<00:19, 23.40it/s]Scoring choices:  53%|█████▎    | 526/990 [00:27<00:18, 24.45it/s]Scoring choices:  53%|█████▎    | 529/990 [00:27<00:18, 25.34it/s]Scoring choices:  54%|█████▍    | 533/990 [00:27<00:17, 26.29it/s]Scoring choices:  54%|█████▍    | 536/990 [00:27<00:17, 26.37it/s]Scoring choices:  54%|█████▍    | 539/990 [00:27<00:17, 26.32it/s]Scoring choices:  55%|█████▍    | 542/990 [00:28<00:18, 24.82it/s]Scoring choices:  55%|█████▌    | 545/990 [00:28<00:17, 25.16it/s]Scoring choices:  55%|█████▌    | 548/990 [00:28<00:17, 25.77it/s]Scoring choices:  56%|█████▌    | 551/990 [00:28<00:17, 25.81it/s]Scoring choices:  56%|█████▌    | 554/990 [00:28<00:17, 24.97it/s]Scoring choices:  56%|█████▋    | 557/990 [00:28<00:17, 25.17it/s]Scoring choices:  57%|█████▋    | 560/990 [00:28<00:17, 24.45it/s]Scoring choices:  57%|█████▋    | 563/990 [00:28<00:17, 25.07it/s]Scoring choices:  57%|█████▋    | 566/990 [00:29<00:16, 25.48it/s]Scoring choices:  57%|█████▋    | 569/990 [00:29<00:15, 26.41it/s]Scoring choices:  58%|█████▊    | 572/990 [00:29<00:16, 25.96it/s]Scoring choices:  58%|█████▊    | 575/990 [00:29<00:15, 26.04it/s]Scoring choices:  58%|█████▊    | 578/990 [00:29<00:15, 26.48it/s]Scoring choices:  59%|█████▊    | 581/990 [00:29<00:15, 25.84it/s]Scoring choices:  59%|█████▉    | 584/990 [00:29<00:16, 25.35it/s]Scoring choices:  59%|█████▉    | 588/990 [00:29<00:15, 26.43it/s]Scoring choices:  60%|█████▉    | 591/990 [00:29<00:14, 26.64it/s]Scoring choices:  60%|██████    | 594/990 [00:30<00:14, 26.74it/s]Scoring choices:  60%|██████    | 597/990 [00:30<00:15, 25.25it/s]Scoring choices:  61%|██████    | 600/990 [00:30<00:16, 24.23it/s]Scoring choices:  61%|██████    | 603/990 [00:30<00:16, 24.06it/s]Scoring choices:  61%|██████    | 606/990 [00:30<00:16, 23.36it/s]Scoring choices:  62%|██████▏   | 609/990 [00:30<00:15, 23.84it/s]Scoring choices:  62%|██████▏   | 612/990 [00:30<00:15, 25.07it/s]Scoring choices:  62%|██████▏   | 615/990 [00:30<00:14, 26.13it/s]Scoring choices:  62%|██████▏   | 618/990 [00:31<00:15, 24.79it/s]Scoring choices:  63%|██████▎   | 621/990 [00:31<00:15, 24.12it/s]Scoring choices:  63%|██████▎   | 624/990 [00:31<00:15, 24.20it/s]Scoring choices:  63%|██████▎   | 627/990 [00:31<00:15, 23.80it/s]Scoring choices:  64%|██████▎   | 630/990 [00:31<00:14, 24.82it/s]Scoring choices:  64%|██████▍   | 633/990 [00:31<00:15, 23.53it/s]Scoring choices:  64%|██████▍   | 636/990 [00:31<00:14, 23.97it/s]Scoring choices:  65%|██████▍   | 639/990 [00:31<00:14, 24.31it/s]Scoring choices:  65%|██████▍   | 642/990 [00:32<00:13, 25.33it/s]Scoring choices:  65%|██████▌   | 645/990 [00:32<00:13, 25.73it/s]Scoring choices:  65%|██████▌   | 648/990 [00:32<00:12, 26.59it/s]Scoring choices:  66%|██████▌   | 651/990 [00:32<00:12, 27.06it/s]Scoring choices:  66%|██████▌   | 654/990 [00:32<00:12, 27.35it/s]Scoring choices:  66%|██████▋   | 657/990 [00:32<00:12, 27.39it/s]Scoring choices:  67%|██████▋   | 660/990 [00:32<00:13, 25.36it/s]Scoring choices:  67%|██████▋   | 663/990 [00:32<00:12, 25.91it/s]Scoring choices:  67%|██████▋   | 666/990 [00:33<00:13, 24.79it/s]Scoring choices:  68%|██████▊   | 669/990 [00:33<00:13, 24.47it/s]Scoring choices:  68%|██████▊   | 672/990 [00:33<00:12, 25.40it/s]Scoring choices:  68%|██████▊   | 675/990 [00:33<00:12, 25.62it/s]Scoring choices:  68%|██████▊   | 678/990 [00:33<00:12, 24.76it/s]Scoring choices:  69%|██████▉   | 681/990 [00:33<00:12, 24.82it/s]Scoring choices:  69%|██████▉   | 685/990 [00:33<00:11, 26.23it/s]Scoring choices:  69%|██████▉   | 688/990 [00:33<00:11, 25.65it/s]Scoring choices:  70%|██████▉   | 691/990 [00:33<00:11, 25.78it/s]Scoring choices:  70%|███████   | 694/990 [00:34<00:11, 26.51it/s]Scoring choices:  70%|███████   | 697/990 [00:34<00:11, 25.55it/s]Scoring choices:  71%|███████   | 700/990 [00:34<00:11, 25.67it/s]Scoring choices:  71%|███████   | 703/990 [00:34<00:11, 24.09it/s]Scoring choices:  71%|███████▏  | 706/990 [00:34<00:11, 24.71it/s]Scoring choices:  72%|███████▏  | 710/990 [00:34<00:10, 25.73it/s]Scoring choices:  72%|███████▏  | 713/990 [00:34<00:10, 25.73it/s]Scoring choices:  72%|███████▏  | 716/990 [00:34<00:10, 25.95it/s]Scoring choices:  73%|███████▎  | 720/990 [00:35<00:09, 27.75it/s]Scoring choices:  73%|███████▎  | 723/990 [00:35<00:10, 24.83it/s]Scoring choices:  73%|███████▎  | 726/990 [00:35<00:10, 25.19it/s]Scoring choices:  74%|███████▎  | 729/990 [00:35<00:10, 25.52it/s]Scoring choices:  74%|███████▍  | 732/990 [00:35<00:09, 26.44it/s]Scoring choices:  74%|███████▍  | 735/990 [00:35<00:09, 26.48it/s]Scoring choices:  75%|███████▍  | 738/990 [00:35<00:09, 27.09it/s]Scoring choices:  75%|███████▍  | 741/990 [00:35<00:09, 27.61it/s]Scoring choices:  75%|███████▌  | 744/990 [00:35<00:08, 27.45it/s]Scoring choices:  75%|███████▌  | 747/990 [00:36<00:09, 25.16it/s]Scoring choices:  76%|███████▌  | 750/990 [00:36<00:09, 24.59it/s]Scoring choices:  76%|███████▌  | 753/990 [00:36<00:09, 25.61it/s]Scoring choices:  76%|███████▋  | 757/990 [00:36<00:08, 27.06it/s]Scoring choices:  77%|███████▋  | 760/990 [00:36<00:08, 27.67it/s]Scoring choices:  77%|███████▋  | 763/990 [00:36<00:08, 27.80it/s]Scoring choices:  77%|███████▋  | 766/990 [00:36<00:08, 26.80it/s]Scoring choices:  78%|███████▊  | 769/990 [00:36<00:08, 26.71it/s]Scoring choices:  78%|███████▊  | 772/990 [00:37<00:08, 26.56it/s]Scoring choices:  78%|███████▊  | 775/990 [00:37<00:07, 27.28it/s]Scoring choices:  79%|███████▊  | 778/990 [00:37<00:07, 27.16it/s]Scoring choices:  79%|███████▉  | 782/990 [00:37<00:07, 28.39it/s]Scoring choices:  79%|███████▉  | 785/990 [00:37<00:07, 28.54it/s]Scoring choices:  80%|███████▉  | 788/990 [00:37<00:07, 28.74it/s]Scoring choices:  80%|███████▉  | 791/990 [00:37<00:06, 28.84it/s]Scoring choices:  80%|████████  | 795/990 [00:37<00:06, 29.15it/s]Scoring choices:  81%|████████  | 798/990 [00:37<00:06, 28.44it/s]Scoring choices:  81%|████████  | 801/990 [00:38<00:06, 27.85it/s]Scoring choices:  81%|████████  | 804/990 [00:38<00:06, 27.70it/s]Scoring choices:  82%|████████▏ | 807/990 [00:38<00:06, 26.93it/s]Scoring choices:  82%|████████▏ | 810/990 [00:38<00:07, 25.55it/s]Scoring choices:  82%|████████▏ | 813/990 [00:38<00:07, 23.83it/s]Scoring choices:  82%|████████▏ | 816/990 [00:38<00:08, 19.93it/s]Scoring choices:  83%|████████▎ | 819/990 [00:38<00:09, 18.55it/s]Scoring choices:  83%|████████▎ | 821/990 [00:39<00:09, 18.08it/s]Scoring choices:  83%|████████▎ | 823/990 [00:39<00:09, 18.23it/s]Scoring choices:  83%|████████▎ | 825/990 [00:39<00:09, 17.93it/s]Scoring choices:  84%|████████▎ | 827/990 [00:39<00:09, 17.19it/s]Scoring choices:  84%|████████▎ | 829/990 [00:39<00:09, 17.54it/s]Scoring choices:  84%|████████▍ | 831/990 [00:39<00:09, 16.43it/s]Scoring choices:  84%|████████▍ | 833/990 [00:39<00:09, 17.21it/s]Scoring choices:  84%|████████▍ | 835/990 [00:39<00:09, 16.73it/s]Scoring choices:  85%|████████▍ | 837/990 [00:40<00:08, 17.19it/s]Scoring choices:  85%|████████▍ | 839/990 [00:40<00:08, 17.16it/s]Scoring choices:  85%|████████▍ | 841/990 [00:40<00:08, 16.73it/s]Scoring choices:  85%|████████▌ | 843/990 [00:40<00:08, 17.47it/s]Scoring choices:  85%|████████▌ | 845/990 [00:40<00:08, 17.24it/s]Scoring choices:  86%|████████▌ | 847/990 [00:40<00:08, 17.08it/s]Scoring choices:  86%|████████▌ | 849/990 [00:40<00:08, 16.96it/s]Scoring choices:  86%|████████▌ | 851/990 [00:40<00:08, 17.19it/s]Scoring choices:  86%|████████▌ | 853/990 [00:40<00:08, 16.81it/s]Scoring choices:  86%|████████▋ | 855/990 [00:41<00:07, 17.38it/s]Scoring choices:  87%|████████▋ | 857/990 [00:41<00:07, 17.93it/s]Scoring choices:  87%|████████▋ | 859/990 [00:41<00:07, 17.35it/s]Scoring choices:  87%|████████▋ | 861/990 [00:41<00:07, 17.50it/s]Scoring choices:  87%|████████▋ | 863/990 [00:41<00:07, 17.36it/s]Scoring choices:  87%|████████▋ | 865/990 [00:41<00:07, 17.31it/s]Scoring choices:  88%|████████▊ | 867/990 [00:41<00:07, 17.37it/s]Scoring choices:  88%|████████▊ | 869/990 [00:41<00:06, 17.77it/s]Scoring choices:  88%|████████▊ | 871/990 [00:41<00:06, 17.93it/s]Scoring choices:  88%|████████▊ | 873/990 [00:42<00:06, 18.02it/s]Scoring choices:  88%|████████▊ | 875/990 [00:42<00:06, 17.77it/s]Scoring choices:  89%|████████▊ | 877/990 [00:42<00:06, 17.29it/s]Scoring choices:  89%|████████▉ | 879/990 [00:42<00:06, 17.07it/s]Scoring choices:  89%|████████▉ | 881/990 [00:42<00:06, 17.83it/s]Scoring choices:  89%|████████▉ | 883/990 [00:42<00:06, 17.51it/s]Scoring choices:  89%|████████▉ | 885/990 [00:42<00:05, 17.95it/s]Scoring choices:  90%|████████▉ | 887/990 [00:42<00:05, 17.71it/s]Scoring choices:  90%|████████▉ | 889/990 [00:43<00:05, 17.82it/s]Scoring choices:  90%|█████████ | 891/990 [00:43<00:05, 18.25it/s]Scoring choices:  90%|█████████ | 893/990 [00:43<00:05, 17.40it/s]Scoring choices:  90%|█████████ | 895/990 [00:43<00:05, 17.40it/s]Scoring choices:  91%|█████████ | 898/990 [00:43<00:05, 18.05it/s]Scoring choices:  91%|█████████ | 900/990 [00:43<00:04, 18.50it/s]Scoring choices:  91%|█████████ | 902/990 [00:43<00:04, 17.75it/s]Scoring choices:  91%|█████████▏| 904/990 [00:43<00:04, 17.56it/s]Scoring choices:  92%|█████████▏| 907/990 [00:44<00:04, 17.79it/s]Scoring choices:  92%|█████████▏| 909/990 [00:44<00:04, 18.06it/s]Scoring choices:  92%|█████████▏| 911/990 [00:44<00:04, 17.98it/s]Scoring choices:  92%|█████████▏| 913/990 [00:44<00:04, 17.90it/s]Scoring choices:  92%|█████████▏| 915/990 [00:44<00:04, 18.22it/s]Scoring choices:  93%|█████████▎| 917/990 [00:44<00:04, 18.22it/s]Scoring choices:  93%|█████████▎| 919/990 [00:44<00:03, 18.38it/s]Scoring choices:  93%|█████████▎| 921/990 [00:44<00:03, 18.39it/s]Scoring choices:  93%|█████████▎| 923/990 [00:44<00:03, 18.43it/s]Scoring choices:  93%|█████████▎| 925/990 [00:45<00:03, 18.32it/s]Scoring choices:  94%|█████████▎| 927/990 [00:45<00:03, 18.41it/s]Scoring choices:  94%|█████████▍| 929/990 [00:45<00:03, 17.87it/s]Scoring choices:  94%|█████████▍| 931/990 [00:45<00:03, 17.37it/s]Scoring choices:  94%|█████████▍| 933/990 [00:45<00:03, 16.68it/s]Scoring choices:  94%|█████████▍| 935/990 [00:45<00:03, 16.44it/s]Scoring choices:  95%|█████████▍| 937/990 [00:45<00:03, 16.56it/s]Scoring choices:  95%|█████████▍| 940/990 [00:45<00:02, 18.11it/s]Scoring choices:  95%|█████████▌| 942/990 [00:45<00:02, 18.37it/s]Scoring choices:  95%|█████████▌| 944/990 [00:46<00:02, 18.38it/s]Scoring choices:  96%|█████████▌| 946/990 [00:46<00:02, 18.11it/s]Scoring choices:  96%|█████████▌| 949/990 [00:46<00:02, 18.45it/s]Scoring choices:  96%|█████████▌| 952/990 [00:46<00:02, 18.64it/s]Scoring choices:  96%|█████████▋| 954/990 [00:46<00:01, 18.81it/s]Scoring choices:  97%|█████████▋| 956/990 [00:46<00:01, 18.90it/s]Scoring choices:  97%|█████████▋| 958/990 [00:46<00:01, 18.98it/s]Scoring choices:  97%|█████████▋| 960/990 [00:46<00:01, 18.75it/s]Scoring choices:  97%|█████████▋| 963/990 [00:47<00:01, 18.48it/s]Scoring choices:  97%|█████████▋| 965/990 [00:47<00:01, 18.76it/s]Scoring choices:  98%|█████████▊| 967/990 [00:47<00:01, 18.47it/s]Scoring choices:  98%|█████████▊| 970/990 [00:47<00:01, 19.19it/s]Scoring choices:  98%|█████████▊| 972/990 [00:47<00:00, 19.22it/s]Scoring choices:  98%|█████████▊| 974/990 [00:47<00:00, 18.77it/s]Scoring choices:  99%|█████████▊| 976/990 [00:47<00:00, 18.84it/s]Scoring choices:  99%|█████████▉| 978/990 [00:47<00:00, 18.34it/s]Scoring choices:  99%|█████████▉| 981/990 [00:48<00:00, 19.49it/s]Scoring choices:  99%|█████████▉| 983/990 [00:48<00:00, 19.00it/s]Scoring choices: 100%|█████████▉| 986/990 [00:48<00:00, 19.03it/s]Scoring choices: 100%|█████████▉| 988/990 [00:48<00:00, 18.99it/s]Scoring choices: 100%|██████████| 990/990 [00:48<00:00, 20.41it/s]
+fatal: detected dubious ownership in repository at '/root/miniple-track-f'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /root/miniple-track-f
+{
+  "checkpoint": "VariABleS_TrackF/runs/m1_1b_s1337/final.pt",
+  "checkpoint_sha256": "39ddd8a584c86f9da8c9de4483de1a29c164632d0213d850271a6e56c569ef11",
+  "step": 6103,
+  "zero_shot": true,
+  "fewshot": 0,
+  "limit": null,
+  "batch_size": 16,
+  "seeds": {
+    "random_seed": 0,
+    "numpy_random_seed": 1234,
+    "torch_random_seed": 1234,
+    "fewshot_random_seed": 1234
+  },
+  "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+  "ita_bench_commit": "9e8bcd3cd8f77a81076a8c47f3ff7d67430bc2e9",
+  "dataset_revisions": {
+    "multiblimp": "de923efa8d2483d6b13364ee68e65308e990a991",
+    "piqa": "6751d4e78b80ffb283af2e36c2f69b3d3c9c6050",
+    "evalita_faq": "c78458ff3e660c06db8175550183cbe3febc39ae"
+  },
+  "truncated_requests": 0,
+  "tasks": {
+    "multiblimp_ita": {
+      "family": "multiblimp",
+      "language": "it",
+      "dataset": "jumelet/multiblimp",
+      "split": "train",
+      "expected_n": 2999,
+      "sample_len": 2999,
+      "saved_rows": 2999,
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "metrics": {
+        "name": "multiblimp_ita",
+        "alias": "multiblimp_ita",
+        "sample_len": 2999,
+        "acc,none": 0.9393131043681227,
+        "acc_stderr,none": 0.004360505488536623,
+        "acc_norm,none": 0.9259753251083694,
+        "acc_norm_stderr,none": 0.004781587935863836
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/multiblimp_ita.jsonl"
+    },
+    "itabench_piqa_it-it": {
+      "family": "piqa",
+      "language": "it",
+      "dataset": "sapienzanlp/piqa_italian",
+      "split": "validation",
+      "expected_n": 1713,
+      "sample_len": 1713,
+      "saved_rows": 1713,
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "metrics": {
+        "name": "itabench_piqa_it-it",
+        "alias": "itabench_piqa_it-it",
+        "sample_len": 1713,
+        "acc,none": 0.5907764156450671,
+        "acc_stderr,none": 0.011883381015969212,
+        "acc_norm,none": 0.6024518388791593,
+        "acc_norm_stderr,none": 0.01182780515201142
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/itabench_piqa_it-it.jsonl"
+    },
+    "evalita-mp_faq_prompt-1": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 401,
+      "saved_rows": 401,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-1",
+        "alias": "prompt-1",
+        "sample_len": 401,
+        "acc,none": 0.26184538653366585,
+        "acc_stderr,none": 0.02198194600602395
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-1.jsonl",
+      "prompt_variant": 1
+    },
+    "evalita-mp_faq_prompt-2": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 401,
+      "saved_rows": 401,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-2",
+        "alias": "prompt-2",
+        "sample_len": 401,
+        "acc,none": 0.26433915211970077,
+        "acc_stderr,none": 0.022049034263224458
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-2.jsonl",
+      "prompt_variant": 2
+    },
+    "evalita-mp_faq_prompt-5": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 401,
+      "saved_rows": 401,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-5",
+        "alias": "prompt-5",
+        "sample_len": 401,
+        "acc,none": 0.2718204488778055,
+        "acc_stderr,none": 0.022244892247978737
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-5.jsonl",
+      "prompt_variant": 5
+    },
+    "evalita-mp_faq_prompt-6": {
+      "family": "evalita_faq",
+      "language": "it",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "expected_n": 401,
+      "sample_len": 401,
+      "saved_rows": 401,
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "metrics": {
+        "name": "evalita-mp_faq_prompt-6",
+        "alias": "prompt-6",
+        "sample_len": 401,
+        "acc,none": 0.26184538653366585,
+        "acc_stderr,none": 0.02198194600602395
+      },
+      "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-6.jsonl",
+      "prompt_variant": 6
+    }
+  },
+  "benchmark_families": {
+    "multiblimp": {
+      "description": "Italian grammatical acceptability from minimal pairs",
+      "dataset": "jumelet/multiblimp",
+      "split": "train",
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "tasks": {
+        "multiblimp_ita": {
+          "family": "multiblimp",
+          "language": "it",
+          "dataset": "jumelet/multiblimp",
+          "split": "train",
+          "expected_n": 2999,
+          "sample_len": 2999,
+          "saved_rows": 2999,
+          "chance": 0.5,
+          "primary_metric": "acc_norm",
+          "metrics": {
+            "name": "multiblimp_ita",
+            "alias": "multiblimp_ita",
+            "sample_len": 2999,
+            "acc,none": 0.9393131043681227,
+            "acc_stderr,none": 0.004360505488536623,
+            "acc_norm,none": 0.9259753251083694,
+            "acc_norm_stderr,none": 0.004781587935863836
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/multiblimp_ita.jsonl"
+        }
+      }
+    },
+    "piqa": {
+      "description": "Italian physical commonsense reasoning (ITA-Bench)",
+      "dataset": "sapienzanlp/piqa_italian",
+      "split": "validation",
+      "chance": 0.5,
+      "primary_metric": "acc_norm",
+      "tasks": {
+        "itabench_piqa_it-it": {
+          "family": "piqa",
+          "language": "it",
+          "dataset": "sapienzanlp/piqa_italian",
+          "split": "validation",
+          "expected_n": 1713,
+          "sample_len": 1713,
+          "saved_rows": 1713,
+          "chance": 0.5,
+          "primary_metric": "acc_norm",
+          "metrics": {
+            "name": "itabench_piqa_it-it",
+            "alias": "itabench_piqa_it-it",
+            "sample_len": 1713,
+            "acc,none": 0.5907764156450671,
+            "acc_stderr,none": 0.011883381015969212,
+            "acc_norm,none": 0.6024518388791593,
+            "acc_norm_stderr,none": 0.01182780515201142
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/itabench_piqa_it-it.jsonl"
+        }
+      }
+    },
+    "evalita_faq": {
+      "description": "Italian FAQ multiple choice, scored as full answer-text continuations",
+      "dataset": "evalitahf/faq",
+      "split": "test_1",
+      "chance": 0.25,
+      "primary_metric": "acc",
+      "tasks": {
+        "evalita-mp_faq_prompt-1": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 401,
+          "saved_rows": 401,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-1",
+            "alias": "prompt-1",
+            "sample_len": 401,
+            "acc,none": 0.26184538653366585,
+            "acc_stderr,none": 0.02198194600602395
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-1.jsonl",
+          "prompt_variant": 1
+        },
+        "evalita-mp_faq_prompt-2": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 401,
+          "saved_rows": 401,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-2",
+            "alias": "prompt-2",
+            "sample_len": 401,
+            "acc,none": 0.26433915211970077,
+            "acc_stderr,none": 0.022049034263224458
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-2.jsonl",
+          "prompt_variant": 2
+        },
+        "evalita-mp_faq_prompt-5": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 401,
+          "saved_rows": 401,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-5",
+            "alias": "prompt-5",
+            "sample_len": 401,
+            "acc,none": 0.2718204488778055,
+            "acc_stderr,none": 0.022244892247978737
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-5.jsonl",
+          "prompt_variant": 5
+        },
+        "evalita-mp_faq_prompt-6": {
+          "family": "evalita_faq",
+          "language": "it",
+          "dataset": "evalitahf/faq",
+          "split": "test_1",
+          "expected_n": 401,
+          "sample_len": 401,
+          "saved_rows": 401,
+          "chance": 0.25,
+          "primary_metric": "acc",
+          "metrics": {
+            "name": "evalita-mp_faq_prompt-6",
+            "alias": "prompt-6",
+            "sample_len": 401,
+            "acc,none": 0.26184538653366585,
+            "acc_stderr,none": 0.02198194600602395
+          },
+          "samples_file": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples/evalita-mp_faq_prompt-6.jsonl",
+          "prompt_variant": 6
+        }
+      },
+      "scoring_note": "Uses the course-pinned official Evalita FAQ task configs. Each selected prompt sets doc_to_choice to the four full answer texts in fields A-D and doc_to_target to the correct answer text. The model scores answer-text likelihoods, not A/B/C/D label continuations.",
+      "prompt_macro_average": {
+        "prompt_count": 4,
+        "unique_questions_per_prompt": 401,
+        "prompt_evaluations": 1604,
+        "macro_average_acc": 0.2649625935162095,
+        "per_prompt_acc": {
+          "evalita-mp_faq_prompt-1": 0.26184538653366585,
+          "evalita-mp_faq_prompt-2": 0.26433915211970077,
+          "evalita-mp_faq_prompt-5": 0.2718204488778055,
+          "evalita-mp_faq_prompt-6": 0.26184538653366585
+        },
+        "uncertainty_note": "Each prompt variant uses the same 401 questions. Report prompt-specific standard errors; the prompt evaluations are repeated formulations, not independent samples."
+      }
+    }
+  },
+  "sample_dir": "VariABleS_TrackF/results/italian_benchmarks/m1_1b_s1337_no_hellaswag_samples",
+  "note": "Task 32 contains only the selected Italian tasks. Use full runs (limit=null) for reported results; Task 33 separately logs the course's English retention benchmarks."
+}
