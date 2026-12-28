@@ -3,17 +3,22 @@
 Update this file at the end of every work session: move finished items to "Done", record decisions with their date,
 and keep "Next" short and in order. Permanent facts belong in `fixed_context.md`; run details belong in `EXPERIMENT_LEDGER.md`.
 
-**Last updated:** 11 Dec 2026, afternoon (Sarah: all GPU work done, box destroyed, open tasks listed below); evening: task 67 (Vittorio); 12 Dec: tasks 49, 52, 53 and 55, TA's report template added (Vittorio)
+**Last updated:** 11 Dec 2026, afternoon (Sarah: all GPU work done, box destroyed, open tasks listed below); evening: task 67 (Vittorio); 12 Dec: tasks 49, 52, 53 and 55, TA's report template added (Vittorio); 28 Dec: 1B branch runs of M1 and M2 (seed 1337), trained, evaluated and analysed; box destroyed (Sarah)
 
 ## Pick up here
 
 1. Get the latest code: `git pull && git submodule update --init` (first time: clone with `--recurse-submodules`, see the top-level README).
 2. Read `fixed_context.md` (rules), then this file, then `data_research.md` (the Italian data findings).
 3. Check the tests still pass: `python -m unittest discover -s VariABleS_TrackF/tests` from the repo root.
-4. **All GPU work is done (11 Dec); no GPU is rented.** Training, evaluation and the snapshot curve are in git under
-   `results/` (ledger rows 18–32). Checkpoints: the six `final.pt` on Sarah's Mac, all 57 on the group Drive folder
-   `MiniPLE_TrackF` (check with `results/checkpoints_sha256.txt`). Per-question samples: two `.tgz` archives on the same Drive.
-   What is left is analysis and writing; nothing needs to be re-run.
+4. **All GPU work is done (28 Dec); no GPU is rented.** The 500M runs (11 Dec, ledger rows 18–32) and the 1B branch runs
+   (28 Dec, rows 33–38) are in git under `results/`. **1B results for the report: `results/tables/T_1b.md`** (CE and benchmarks next to
+   500M and M0), `results/statistics/1b/ce_scorecard.md` (the proposal's criteria on the 1B pair), `results/figures/1b/` (curves);
+   caveats in the section "1B branch runs" below. Checkpoints: the six 500M `final.pt` and the two 1B `final.pt` on Sarah's Mac;
+   on the group Drive folder `MiniPLE_TrackF/runs/` all 500M run folders and `m1_1b_s1337`, `m2_1b_s1337` (final + 9 snapshots each);
+   check finals with `results/checkpoints_sha256.txt` (1B snapshots not hashed: the box was gone first). Per-question samples:
+   `.tgz` archives on the same Drive (1B: `results_1b_with_samples_2026-12-28.tgz`). Nothing needs to be re-run.
+   **Open for the 1B results (no owner yet):** add them to the report (`main.tex` / `REPORT.md`: one seed, weights-only branch,
+   HellaSwag-it commit 10038db) and the slides; optionally label the 1B generations (`results/generations/m*_1b_s1337.json`).
 5. **Open tasks (11 Dec); pick one without an owner, put your name in `TASKS.md` and push:**
 
    | # | Task | Owner | Waits on | Still to do |
