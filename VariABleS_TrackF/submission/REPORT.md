@@ -43,16 +43,16 @@ Owners: Bozhidar, Vittorio (English replay)
 |---|---|---|
 | M0 | Supplied 50B English checkpoint, unchanged | control (evaluated only) |
 | M1 | M0 + continued pretraining on Italian only | main treatment |
-| M2 | M0 + same total token budget as M1, part Italian, part English replay ([TODO #28/#37: share]) | replay ablation |
+| M2 | M0 + same total token budget as M1, part Italian, part English replay (20% English: 99,942,400 English and 399,933,440 Italian tokens)| replay ablation |
 
-M1 and M2 use the same total budget ([TODO #41: tokens]), so neither is "trained longer"; M2 sees fewer Italian tokens.
+M1 and M2 use the same total budget (3,051 updates × 163,840 = 499,875,840 tokens per run), so neither is "trained longer"; M2 sees fewer Italian tokens.
 
 ### Training stage
 
 A new training stage, not a resume: only the model weights of M0 are loaded; the optimizer (Muon for hidden matrices, AdamW for
 embeddings and norms), the learning-rate schedule and the data order start fresh. The 50B run ended with its learning rate decayed
-to zero, so the stage re-warms it: warmup [TODO #40], stable phase, linear decay to zero (warmup-stable-decay schedule).
-Peak learning rates [TODO #40: chosen in the pilots]. Batch 20 × 4 accumulation × 2,048 tokens = 163,840 tokens per update.
+to zero, so the stage re-warms it: warmup over 153 updates (25M tokens), stable phase, linear decay to zero (warmup-stable-decay schedule).
+Peak learning rates 0.3× the original (AdamW 1.8e-4, Muon 2.4e-4), chosen in three 40M-token pilots at 1×, 0.3× and 0.1× (ledger L12–L14).. Batch 20 × 4 accumulation × 2,048 tokens = 163,840 tokens per update.
 Code: `VariABleS_TrackF/src/continue_pretraining.py`, reusing the course trainer's model, optimizer, loader and evaluation code unchanged.
 
 ### Italian data
@@ -87,17 +87,17 @@ Code: `VariABleS_TrackF/src/continue_pretraining.py`, reusing the course trainer
 ### Evaluation
 
 - **Italian held-out CE** (primary): full-vocabulary next-token cross-entropy on the Italian dev split during training (128 × 2,048
-  tokens, the same protocol as the course's English validation); the test split is used once at the end [TODO #45].
+  tokens, the same protocol as the course's English validation); the test split is used once at the end (all 2,441 sequences; ledger L31).
 - **English CE** on the frozen course validation set (unchanged).
 - Italian and English are compared only in **bits per byte**, because the tokenizer splits Italian into more pieces (see T3).
 - **English benchmarks:** HellaSwag (acc_norm), PIQA (acc), ARC-Easy (acc), ARC-Challenge (acc_norm), full sets, zero-shot,
   course-pinned harness.
-- **Four-family Italian benchmark suite (Task 31 group confirmation pending):** MultiBLiMP-ita, ITA-Bench HellaSwag-ita,
+- **Four-family Italian benchmark suite agreed by the group on 10 Dec:** MultiBLiMP-ita, ITA-Bench HellaSwag-ita,
   ITA-Bench PIQA-ita, and Evalita FAQ Italian prompts 1, 2, 5 and 6.
   Evalita FAQ uses the course-pinned official prompts 1, 2, 5 and 6; their task configs score full answer-text continuations
   with `acc`, not A/B/C/D label tokens. Each prompt uses the same 401 questions; report prompt-level scores and their unweighted
   mean, not a pooled n. See `planning/benchmarks.md` and `src/eval_italian_benchmarks.py`.
-- **Generations** from fixed prompts ([TODO #35: `prompts.json`]) to label typical errors.
+- **Generations** from fixed prompts (9 frozen prompts in `src/prompts.json`: 6 Italian, 3 English; course sampling settings, seed 1337) to label typical errors.
 
 ### T2: setup and lineage
 
@@ -127,26 +127,40 @@ Common to the six runs (from each run's `metrics.jsonl`): batches of 20 sequence
 
 ## Reproduction
 
-Owners:Bozhidar
+Owners: Bozhidar
+
+All commands run from the repository root. The exact scripts used on the GPU machine are in
+`results/box_65121585/scripts/` (`pipeline.sh` for M1, `m2.sh` for M2, `final_eval.sh` for the final evaluation).
 
 ```bash
 git clone --recurse-submodules https://github.com/sarah13logue/miniple-track-f.git && cd miniple-track-f
 python VariABleS_TrackF/src/download_italian.py --out-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1
 python VariABleS_TrackF/src/build_italian.py --slice-dir VariABleS_TrackF/data/fineweb2_ita_slice_v1 --out-dir VariABleS_TrackF/data/italian_v1
 python VariABleS_TrackF/src/tokenizer_stats.py --out VariABleS_TrackF/results/tokenizer_stats.json
-# [TODO #42/#43: exact training commands for M1 and M2]
-# Task 32: four-family Italian suite (MultiBLiMP-ita, ITA-Bench HellaSwag/PIQA-ita, Evalita FAQ)
+
+CK=miniple-challenge_original/baselines/50b/final_l3_mix.pt
+D=VariABleS_TrackF/data; R=$D/english_replay_noval
+# M1, seed 1337 (seeds 1338 and 1339 use $D/italian_v1_s1338 and _s1339, made with src/shuffle_italian_train.py)
+python VariABleS_TrackF/src/continue_pretraining.py --init-checkpoint $CK --italian-dir $D/italian_v1 \
+  --out-dir VariABleS_TrackF/runs/m1_s1337 --seed 1337 --total-tokens 500000000 --warmup-tokens 25000000 \
+  --decay-tokens 125000000 --lr 1.8e-4 --muon-lr 2.4e-4 --eval-every-tokens 8192000 --compile
+# M2: the same command with --out-dir .../m2_s1337 plus 20% English replay (cleaned files from src/build_clean_replay.py)
+#   --english-share 0.2 --english-replay $R/decay_l2_noval.bin --english-replay $R/decay_l3_qa_noval.bin \
+#   --english-replay $R/decay_l2_noval.bin --english-replay $R/decay_l3_style_noval.bin
+
+# Benchmarks (repeat for every checkpoint with its own output file)
 python VariABleS_TrackF/src/eval_italian_benchmarks.py --checkpoint <checkpoint.pt> --data-dir <course-validation-dir> --out VariABleS_TrackF/results/italian_benchmarks/m0.json
-# Task 33: course English retention benchmarks with per-question logs (scoring unchanged)
 python VariABleS_TrackF/src/eval_english_benchmarks.py --checkpoint <checkpoint.pt> --data-dir <course-validation-dir> --out VariABleS_TrackF/results/english_benchmarks/m0.json
-# Repeat both commands with M1 and M2 checkpoints and distinct output filenames.
+
+# Figures F1–F4 (CPU only): see the "Figures" section of the top-level README
 ```
 
-- Environment: [TODO #13: GPU, driver, CUDA, Python, PyTorch, FlashAttention, Liger versions from the ledger].
-- Checkpoint hashes: M0 [TODO #14]; M1, M2 [TODO #56].
+- Environment: NVIDIA GeForce RTX 3090 (24 GB), driver 595.91.07, CUDA 12.8, Python 3.12.3, PyTorch 2.8.0+cu128,
+  FlashAttention 2.8.3.post1, Liger 0.8.4 (ledger L6, `results/env_65121585/`).
+- Checkpoint hashes: M0 `957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898`; M1 and M2 in T2 and
+  `results/checkpoints_sha256.txt`.
 - Correctness checks: CPU tests (`python -m unittest discover -s VariABleS_TrackF/tests`); step-0 evaluation equals M0's own CE
-  [TODO #39]; M0 English CE reproduced as [TODO #15] vs the supplied 2.799718.
-
+  exactly (ledger L11); M0 English CE reproduced as 2.799646 vs the supplied 2.799718 (ledger L7).
 ## Results
 
 Owners: Vittorio
@@ -222,10 +236,12 @@ samples; report each prompt's own standard error and the unweighted prompt mean 
 See `planning/benchmarks.md` for dataset revisions, task versions, licences and the exact scoring definitions.
 
 ### Figures
+- **F1** English CE vs Italian dev CE, each run's path through its in-run evaluations: `results/figures/final/F1_P3_tradeoff.png`.
+- **F2** learning curves, Italian dev CE and English CE vs tokens, warmup and cooldown marked: `results/figures/final/F2_P1_P2_learning_curves.png`.
+- **F3** training loss split into Italian and English batches: `results/figures/final/F3_P4_training_loss_by_language.png`.
+- **F4** benchmark accuracy with chance lines and ±2 SE: `results/figures/final/F4_benchmarks.png`.
 
-- **F1** English CE vs Italian dev CE, with each run's path through its snapshots [TODO #50].
-- **F2** learning curves: Italian dev CE and English CE vs adaptation tokens, warmup and cooldown marked [TODO #50].
-- **F3** training objective split into Italian and English batches [TODO #50].
+Made with `src/plot_runs.py` (F1–F3) and `src/plot_benchmarks.py` (F4), each figure saved with its CSV data (commands in the top-level README).
 
 ### T3: tokenizer statistics (measured; `results/tokenizer_stats.json`)
 
