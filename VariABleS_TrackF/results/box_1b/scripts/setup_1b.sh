@@ -9,6 +9,8 @@ date; t0=$(date +%s)
 bash scripts/install.sh > /root/logs/install.log 2>&1
 echo "install done $(( $(date +%s)-t0 ))s"
 PY=/root/miniple-track-f/miniple-challenge_original/.venv/bin/python
+# 28 Dec: install.sh now pulls tokenizers 1.0.1 (no token_to_id); pin the 10 Dec versions so the data hashes match.
+$PY -m pip install -q tokenizers==0.23.3 pyarrow==26.0.1 >> /root/logs/install.log 2>&1
 S=VariABleS_TrackF/src; D=VariABleS_TrackF/data
 $PY -m pip install -r requirements-eval.txt > /root/logs/install_eval.log 2>&1 &
 ( $PY scripts/download_checkpoints.py --checkpoint 50b > /root/logs/ckpt.log 2>&1 && $PY scripts/verify_artifacts.py --checkpoints 50b >> /root/logs/ckpt.log 2>&1; echo "ckpt exit $?" >> /root/logs/ckpt.log ) &

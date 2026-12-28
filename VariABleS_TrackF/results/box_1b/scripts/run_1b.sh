@@ -19,7 +19,7 @@ stage "0 waiting for setup and snapshots"
 until grep -q "^all done" /root/logs/setup.log 2>/dev/null; do sleep 30; done
 grep -q "ckpt exit 0" /root/logs/ckpt.log || die "checkpoint download/verify failed"
 grep -q "replay exit 0" /root/logs/replay.log || die "replay build or prefix check failed (see /root/logs/replay.log)"
-grep -q "italian exit 0" /root/logs/italian.log || die "Italian build failed or hashes differ (see /root/logs/italian.log)"
+tail -n 1 /root/logs/italian.log | grep -q "italian exit 0" || die "Italian build failed or hashes differ (see /root/logs/italian.log)"
 until [ -f $SNAP/m1_s1337.pt ] && [ -f $SNAP/m2_s1337.pt ]; do sleep 60; done
 sleep 120  # let a Cloud Copy still writing the file finish; the SHA check below catches a partial file anyway
 ( cd $SNAP && sha256sum -c - ) <<'SUMS' | tee -a /root/logs/stages.log || die "snapshot SHA256 differs from results/checkpoints_sha256.txt"
