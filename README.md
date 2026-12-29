@@ -28,6 +28,8 @@ Our group's work for the MiniPLE challenge (Fundamentals of Data Science, Sapien
 | `VariABleS_TrackF/src/eval_english_benchmarks.py` | Task 33 wrapper for the course English HellaSwag, PIQA, ARC-Easy and ARC-Challenge evaluations; preserves course scoring and saves per-question JSONL |
 | `VariABleS_TrackF/src/eval_tasks/` | Local ITA-Bench HellaSwag/PIQA task YAMLs and source attribution/licence; Evalita FAQ uses the course-pinned built-in tasks |
 | `VariABleS_TrackF/src/continue_pretraining.py` | New training stage from the 50B weights: fresh optimizer/schedule, Italian + optional English replay, joint Italian/English evaluation |
+| `VariABleS_TrackF/src/plot_runs.py` | Figures F1–F3 from the runs' `metrics.jsonl` (see "Figures" below) |
+| `VariABleS_TrackF/src/plot_benchmarks.py` | Figure F4: benchmark bars with ±2 SE and chance lines (see "Figures" below) |
 | `VariABleS_TrackF/tests/` | CPU tests for our code |
 | `miniple-challenge_original/` | The course repository, unchanged (submodule) |
 
@@ -80,6 +82,38 @@ Add `--limit 8` only for a smoke test; never report limited results.
 
 The course launcher `miniple-challenge_original/scripts/train.sh` uses `miniple-challenge_original/.venv/bin/python` unless `PYTHON` is set. If your venv is
 elsewhere, run it as `PYTHON=/path/to/python bash scripts/train.sh`.
+
+## Figures (F1–F4)
+
+| Script | Makes |
+|---|---|
+| `VariABleS_TrackF/src/plot_runs.py` | F1 trade-off, F2 learning curves, F3 training loss by language (from each run's `metrics.jsonl`) |
+| `VariABleS_TrackF/src/plot_benchmarks.py` | F4 benchmark bars with ±2 SE and chance lines (from the benchmark JSONs) |
+
+CPU only. Every figure is saved as PNG and SVG with its data as CSV and a JSON manifest with input hashes.
+
+```bash
+pip install matplotlib
+python -m unittest discover -s VariABleS_TrackF/tests -p "test_plot*"   # 13 tests
+
+R=VariABleS_TrackF/results/runs
+python VariABleS_TrackF/src/plot_runs.py \
+  --run M1=$R/m1_s1337/metrics.jsonl --run M1=$R/m1_s1338/metrics.jsonl --run M1=$R/m1_s1339/metrics.jsonl \
+  --run M2=$R/m2_s1337/metrics.jsonl --run M2=$R/m2_s1338/metrics.jsonl --run M2=$R/m2_s1339/metrics.jsonl \
+  --out-dir VariABleS_TrackF/results/figures/final
+
+B=VariABleS_TrackF/results
+python VariABleS_TrackF/src/plot_benchmarks.py \
+  --english M0=$B/english_benchmarks/m0.json \
+  --english M1=$B/english_benchmarks/m1_s1337.json --english M1=$B/english_benchmarks/m1_s1338.json --english M1=$B/english_benchmarks/m1_s1339.json \
+  --english M2=$B/english_benchmarks/m2_s1337.json --english M2=$B/english_benchmarks/m2_s1338.json --english M2=$B/english_benchmarks/m2_s1339.json \
+  --italian M0=$B/italian_benchmarks/m0.json \
+  --italian M1=$B/italian_benchmarks/m1_s1337.json --italian M1=$B/italian_benchmarks/m1_s1338.json --italian M1=$B/italian_benchmarks/m1_s1339.json \
+  --italian M2=$B/italian_benchmarks/m2_s1337.json --italian M2=$B/italian_benchmarks/m2_s1338.json --italian M2=$B/italian_benchmarks/m2_s1339.json \
+  --out-dir VariABleS_TrackF/results/figures/final
+```
+
+The 1B curves (`results/figures/1b/`) use the same `plot_runs.py` with the 500M and 1B runs of seed 1337 (ledger row 38).
 
 ## Course updates
 
